@@ -1,0 +1,197 @@
+  dispositivo: cuda | NVIDIA L4
+  curvas del país: (48911, 249, 4) | curvas VM: (3300, 60, 4) | horizontales VM: 2,703
+
+==============================================================================
+1. PREENTRENAMIENTO + AJUSTE FINO POR FECHA DE CORTE (todo lo posterior a T queda invisible)
+==============================================================================
+     preentrenamiento corte 2020-01 | época 1/10 | pérdida 0.21161
+     preentrenamiento corte 2020-01 | época 6/10 | pérdida 0.02234
+     preentrenamiento corte 2020-01 | época 10/10 | pérdida 0.02129
+  ▸ corte 2020-01: preentrenado sobre 105,266 ventanas de 60 meses del país (76s)
+     ajuste fino nn_desde_cero: 588 pozos VM (curvas parciales incluidas) | pérdida final 0.03609 | 11s
+     ajuste fino nn_preentrenada: 588 pozos VM (curvas parciales incluidas) | pérdida final 0.02798 | 11s
+     petroleo  k= 3 h=12: test  60 | error futuro: nn_desde_cero 39.1% | nn_preentrenada 29.2% | ens_nn_pre_y_tipo 24.6%
+     petroleo  k= 3 h=24: test  60 | error futuro: nn_desde_cero 40.8% | nn_preentrenada 30.9% | ens_nn_pre_y_tipo 23.7%
+     petroleo  k= 3 h=36: test  60 | error futuro: nn_desde_cero 38.0% | nn_preentrenada 33.9% | ens_nn_pre_y_tipo 23.0%
+     petroleo  k= 6 h=12: test  50 | error futuro: nn_desde_cero 43.9% | nn_preentrenada 41.9% | ens_nn_pre_y_tipo 34.2%
+     petroleo  k= 6 h=24: test  50 | error futuro: nn_desde_cero 38.8% | nn_preentrenada 35.0% | ens_nn_pre_y_tipo 27.5%
+     petroleo  k= 6 h=36: test  50 | error futuro: nn_desde_cero 36.1% | nn_preentrenada 32.3% | ens_nn_pre_y_tipo 27.9%
+     petroleo  k=12 h=24: test  45 | error futuro: nn_desde_cero 26.2% | nn_preentrenada 23.4% | ens_nn_pre_y_tipo 17.2%
+     petroleo  k=12 h=36: test  45 | error futuro: nn_desde_cero 30.5% | nn_preentrenada 29.1% | ens_nn_pre_y_tipo 23.1%
+     gas       k= 3 h=12: test  41 | error futuro: nn_desde_cero 63.3% | nn_preentrenada 48.8% | ens_nn_pre_y_tipo 60.9%
+     gas       k= 3 h=24: test  41 | error futuro: nn_desde_cero 64.4% | nn_preentrenada 66.0% | ens_nn_pre_y_tipo 66.6%
+     gas       k= 3 h=36: test  41 | error futuro: nn_desde_cero 66.3% | nn_preentrenada 68.1% | ens_nn_pre_y_tipo 59.8%
+     gas       k= 6 h=12: test  42 | error futuro: nn_desde_cero 58.3% | nn_preentrenada 53.5% | ens_nn_pre_y_tipo 45.3%
+     gas       k= 6 h=24: test  42 | error futuro: nn_desde_cero 68.0% | nn_preentrenada 66.7% | ens_nn_pre_y_tipo 52.0%
+     gas       k= 6 h=36: test  42 | error futuro: nn_desde_cero 64.6% | nn_preentrenada 65.0% | ens_nn_pre_y_tipo 51.1%
+     gas       k=12 h=24: test  57 | error futuro: nn_desde_cero 49.0% | nn_preentrenada 54.3% | ens_nn_pre_y_tipo 34.3%
+     gas       k=12 h=36: test  57 | error futuro: nn_desde_cero 53.4% | nn_preentrenada 62.2% | ens_nn_pre_y_tipo 49.6%
+  corte 2020-01 completo en 1.6 min
+     preentrenamiento corte 2021-07 | época 1/10 | pérdida 0.20055
+     preentrenamiento corte 2021-07 | época 6/10 | pérdida 0.02246
+     preentrenamiento corte 2021-07 | época 10/10 | pérdida 0.02129
+  ▸ corte 2021-07: preentrenado sobre 111,721 ventanas de 60 meses del país (73s)
+     ajuste fino nn_desde_cero: 747 pozos VM (curvas parciales incluidas) | pérdida final 0.03905 | 11s
+     ajuste fino nn_preentrenada: 747 pozos VM (curvas parciales incluidas) | pérdida final 0.03012 | 11s
+     petroleo  k= 3 h=12: test  66 | error futuro: nn_desde_cero 32.0% | nn_preentrenada 31.8% | ens_nn_pre_y_tipo 29.7%
+     petroleo  k= 3 h=24: test  66 | error futuro: nn_desde_cero 32.9% | nn_preentrenada 30.4% | ens_nn_pre_y_tipo 24.9%
+     petroleo  k= 3 h=36: test  66 | error futuro: nn_desde_cero 33.9% | nn_preentrenada 31.0% | ens_nn_pre_y_tipo 30.6%
+     petroleo  k= 6 h=12: test  44 | error futuro: nn_desde_cero 57.0% | nn_preentrenada 25.8% | ens_nn_pre_y_tipo 24.8%
+     petroleo  k= 6 h=24: test  44 | error futuro: nn_desde_cero 41.3% | nn_preentrenada 19.8% | ens_nn_pre_y_tipo 21.0%
+     petroleo  k= 6 h=36: test  44 | error futuro: nn_desde_cero 42.4% | nn_preentrenada 22.8% | ens_nn_pre_y_tipo 22.1%
+     petroleo  k=12 h=24: test  27 | error futuro: nn_desde_cero 28.4% | nn_preentrenada 35.6% | ens_nn_pre_y_tipo 26.4%
+     petroleo  k=12 h=36: test  27 | error futuro: nn_desde_cero 27.8% | nn_preentrenada 30.4% | ens_nn_pre_y_tipo 21.4%
+     gas       k= 3 h=12: test  15 | error futuro: nn_desde_cero 72.4% | nn_preentrenada 51.4% | ens_nn_pre_y_tipo 23.6%
+     gas       k= 3 h=24: test  15 | error futuro: nn_desde_cero 73.3% | nn_preentrenada 58.7% | ens_nn_pre_y_tipo 44.7%
+     gas       k= 3 h=36: test  15 | error futuro: nn_desde_cero 75.0% | nn_preentrenada 59.5% | ens_nn_pre_y_tipo 61.1%
+  corte 2021-07 completo en 1.6 min
+     preentrenamiento corte 2023-01 | época 1/10 | pérdida 0.18158
+     preentrenamiento corte 2023-01 | época 6/10 | pérdida 0.02081
+     preentrenamiento corte 2023-01 | época 10/10 | pérdida 0.01995
+  ▸ corte 2023-01: preentrenado sobre 140,286 ventanas de 60 meses del país (92s)
+     ajuste fino nn_desde_cero: 1,175 pozos VM (curvas parciales incluidas) | pérdida final 0.03710 | 18s
+     ajuste fino nn_preentrenada: 1,175 pozos VM (curvas parciales incluidas) | pérdida final 0.02947 | 18s
+     petroleo  k= 3 h=12: test 107 | error futuro: nn_desde_cero 27.4% | nn_preentrenada 35.3% | ens_nn_pre_y_tipo 31.1%
+     petroleo  k= 3 h=24: test 107 | error futuro: nn_desde_cero 32.4% | nn_preentrenada 34.5% | ens_nn_pre_y_tipo 32.3%
+     petroleo  k= 3 h=36: test 107 | error futuro: nn_desde_cero 34.1% | nn_preentrenada 33.1% | ens_nn_pre_y_tipo 31.3%
+     petroleo  k= 6 h=12: test  85 | error futuro: nn_desde_cero 35.0% | nn_preentrenada 28.3% | ens_nn_pre_y_tipo 24.4%
+     petroleo  k= 6 h=24: test  85 | error futuro: nn_desde_cero 28.6% | nn_preentrenada 29.5% | ens_nn_pre_y_tipo 27.2%
+     petroleo  k= 6 h=36: test  85 | error futuro: nn_desde_cero 29.4% | nn_preentrenada 32.0% | ens_nn_pre_y_tipo 25.7%
+     petroleo  k=12 h=24: test 111 | error futuro: nn_desde_cero 26.2% | nn_preentrenada 25.5% | ens_nn_pre_y_tipo 20.7%
+     petroleo  k=12 h=36: test 111 | error futuro: nn_desde_cero 27.2% | nn_preentrenada 26.8% | ens_nn_pre_y_tipo 19.5%
+     gas       k= 3 h=12: test  36 | error futuro: nn_desde_cero 44.6% | nn_preentrenada 22.3% | ens_nn_pre_y_tipo 21.3%
+     gas       k= 3 h=24: test  36 | error futuro: nn_desde_cero 49.1% | nn_preentrenada 23.3% | ens_nn_pre_y_tipo 25.9%
+     gas       k= 3 h=36: test  36 | error futuro: nn_desde_cero 49.9% | nn_preentrenada 31.5% | ens_nn_pre_y_tipo 20.5%
+     gas       k= 6 h=12: test  56 | error futuro: nn_desde_cero 43.1% | nn_preentrenada 25.9% | ens_nn_pre_y_tipo 19.6%
+     gas       k= 6 h=24: test  56 | error futuro: nn_desde_cero 41.1% | nn_preentrenada 28.4% | ens_nn_pre_y_tipo 16.0%
+     gas       k= 6 h=36: test  56 | error futuro: nn_desde_cero 40.1% | nn_preentrenada 33.6% | ens_nn_pre_y_tipo 22.0%
+     gas       k=12 h=24: test  39 | error futuro: nn_desde_cero 32.1% | nn_preentrenada 19.2% | ens_nn_pre_y_tipo 16.8%
+     gas       k=12 h=36: test  39 | error futuro: nn_desde_cero 35.2% | nn_preentrenada 23.5% | ens_nn_pre_y_tipo 19.4%
+  corte 2023-01 completo en 2.1 min
+     preentrenamiento corte 2024-01 | época 1/10 | pérdida 0.18345
+     preentrenamiento corte 2024-01 | época 6/10 | pérdida 0.02075
+     preentrenamiento corte 2024-01 | época 10/10 | pérdida 0.01983
+  ▸ corte 2024-01: preentrenado sobre 142,109 ventanas de 60 meses del país (93s)
+     ajuste fino nn_desde_cero: 1,487 pozos VM (curvas parciales incluidas) | pérdida final 0.03723 | 22s
+     ajuste fino nn_preentrenada: 1,487 pozos VM (curvas parciales incluidas) | pérdida final 0.02993 | 22s
+     petroleo  k= 3 h=12: test 126 | error futuro: nn_desde_cero 29.3% | nn_preentrenada 31.4% | ens_nn_pre_y_tipo 30.0%
+     petroleo  k= 3 h=24: test 126 | error futuro: nn_desde_cero 29.5% | nn_preentrenada 34.2% | ens_nn_pre_y_tipo 32.3%
+     petroleo  k= 3 h=36: test 126 | error futuro: nn_desde_cero 32.6% | nn_preentrenada 36.1% | ens_nn_pre_y_tipo 38.8%
+     petroleo  k= 6 h=12: test  84 | error futuro: nn_desde_cero 30.6% | nn_preentrenada 26.4% | ens_nn_pre_y_tipo 24.8%
+     petroleo  k= 6 h=24: test  84 | error futuro: nn_desde_cero 28.0% | nn_preentrenada 26.7% | ens_nn_pre_y_tipo 22.8%
+     petroleo  k= 6 h=36: test  84 | error futuro: nn_desde_cero 30.2% | nn_preentrenada 28.9% | ens_nn_pre_y_tipo 25.8%
+     petroleo  k=12 h=24: test 128 | error futuro: nn_desde_cero 23.0% | nn_preentrenada 24.9% | ens_nn_pre_y_tipo 18.4%
+     petroleo  k=12 h=36: test 128 | error futuro: nn_desde_cero 23.0% | nn_preentrenada 23.9% | ens_nn_pre_y_tipo 15.0%
+     gas       k= 3 h=12: test  41 | error futuro: nn_desde_cero 52.8% | nn_preentrenada 35.4% | ens_nn_pre_y_tipo 24.4%
+     gas       k= 3 h=24: test  41 | error futuro: nn_desde_cero 41.5% | nn_preentrenada 37.7% | ens_nn_pre_y_tipo 32.9%
+     gas       k= 3 h=36: test  41 | error futuro: nn_desde_cero 47.0% | nn_preentrenada 45.5% | ens_nn_pre_y_tipo 26.2%
+     gas       k= 6 h=12: test  55 | error futuro: nn_desde_cero 39.9% | nn_preentrenada 32.1% | ens_nn_pre_y_tipo 24.7%
+     gas       k= 6 h=24: test  55 | error futuro: nn_desde_cero 47.7% | nn_preentrenada 48.8% | ens_nn_pre_y_tipo 27.8%
+     gas       k= 6 h=36: test  55 | error futuro: nn_desde_cero 56.5% | nn_preentrenada 56.1% | ens_nn_pre_y_tipo 30.0%
+     gas       k=12 h=24: test  27 | error futuro: nn_desde_cero 61.5% | nn_preentrenada 37.4% | ens_nn_pre_y_tipo 19.0%
+     gas       k=12 h=36: test  27 | error futuro: nn_desde_cero 67.1% | nn_preentrenada 39.6% | ens_nn_pre_y_tipo 18.9%
+  corte 2024-01 completo en 2.3 min
+
+==============================================================================
+2. COMPARACIÓN CON LAS LÍNEAS BASE DE LA CELDA 8 (mismos pozos, mismas fechas)
+==============================================================================
+
+  ERROR SOBRE EL VOLUMEN FUTURO (%):
+metodo          arps  curva_tipo_area  ens_nn_pre_y_tipo  lightgbm_k_meses  nn_desde_cero  nn_preentrenada
+fluido   k  h                                                                                             
+gas      3  12  32.9             41.7               34.7              26.6           56.0             37.8
+            24  37.6             47.5               42.7              34.1           54.2             44.9
+            36  38.9             49.2               38.9              34.9           56.9             50.2
+         6  12  26.0             27.8               28.5              29.0           46.1             35.7
+            24  32.6             25.9               30.1              24.4           50.8             46.2
+            36  38.7             25.5               32.9              26.5           52.7             50.3
+         12 24  28.7             18.0               25.4              23.3           46.4             39.5
+            36  35.6             30.1               33.3              42.6           50.6             44.9
+petroleo 3  12  25.3             29.5               29.4              29.1           30.9             32.2
+            24  25.6             30.8               29.5              24.9           32.9             33.0
+            36  27.8             36.1               32.4              28.5           34.2             33.9
+         6  12  19.5             22.3               26.4              19.1           39.0             29.9
+            24  36.5             22.8               24.8              21.2           32.5             28.0
+            36  44.2             22.4               25.6              25.9           33.1             29.5
+         12 24  24.9             18.6               19.7              16.4           25.1             25.8
+            36  32.6             20.8               18.4              19.2           26.0             26.3
+
+  ERROR SOBRE EL ACUMULADO TOTAL (%):
+metodo          arps  curva_tipo_area  ens_nn_pre_y_tipo  lightgbm_k_meses  nn_desde_cero  nn_preentrenada
+fluido   k  h                                                                                             
+gas      3  12  26.5             33.0               30.0              21.2           43.6             30.8
+            24  32.5             44.4               36.9              31.2           47.5             40.4
+            36  36.2             46.1               36.0              32.9           51.7             44.8
+         6  12  11.7             13.5               13.6              13.0           21.9             18.2
+            24  22.6             18.9               21.9              17.7           36.5             33.4
+            36  28.8             20.5               25.9              20.1           41.7             38.8
+         12 24   9.9              7.4                9.9               9.3           17.7             14.4
+            36  18.2             15.5               17.2              22.0           26.3             22.4
+petroleo 3  12  19.2             22.0               22.9              21.2           23.3             24.1
+            24  22.1             25.8               23.7              21.4           27.3             27.0
+            36  23.9             31.5               27.8              24.6           28.9             28.6
+         6  12   8.1              9.0               10.2               7.5           15.7             11.9
+            24  21.4             13.9               15.0              12.7           19.6             16.7
+            36  27.9             16.1               17.2              17.1           22.3             19.9
+         12 24   8.0              6.6                6.7               5.5            8.4              8.1
+            36  13.7              9.6                8.5               8.7           11.5             11.7
+
+  SESGO DEL VOLUMEN FUTURO (%):
+metodo          arps  curva_tipo_area  ens_nn_pre_y_tipo  lightgbm_k_meses  nn_desde_cero  nn_preentrenada
+fluido   k  h                                                                                             
+gas      3  12 -25.8             19.8                7.8              34.0           -0.3             -5.6
+            24 -41.2             13.1               -7.8              21.3          -24.7            -26.3
+            36 -45.3             18.2              -11.7               7.3          -35.0            -35.0
+         6  12 -25.8              2.3              -12.7              27.6           -7.3            -28.4
+            24 -41.3             -7.7              -24.5              11.1          -24.0            -40.1
+            36 -47.4             -9.3              -29.4              -7.8          -33.2            -46.7
+         12 24  -9.4              0.7              -14.8              20.2          -30.1            -31.4
+            36 -13.6             -2.1              -21.4               7.6          -39.1            -40.5
+petroleo 3  12 -13.3             -0.5               -9.2              14.3          -28.2            -20.4
+            24 -11.8              2.7               -8.1              10.4          -30.6            -20.3
+            36 -11.7              5.3               -8.2              11.4          -33.1            -22.6
+         6  12  -9.8              5.8                1.9              12.2           -1.4             -5.9
+            24 -23.0              9.3                1.6               8.5           -8.3             -9.1
+            36 -29.6             12.5                0.8              12.0          -12.8            -13.1
+         12 24 -23.6              3.8               -6.4               0.3           -9.6            -18.2
+            36 -29.1              8.5               -5.5               5.1          -14.0            -20.6
+
+  Valor del preentrenamiento (error futuro: desde cero − preentrenada; positivo = el preentrenamiento ayuda):
+fluido    k   h 
+gas       3   12    18.2
+              24     9.3
+              36     6.7
+          6   12    10.4
+              24     4.6
+              36     2.4
+          12  24     6.9
+              36     5.7
+petroleo  3   12    -1.3
+              24    -0.2
+              36     0.3
+          6   12     9.1
+              24     4.4
+              36     3.6
+          12  24    -0.7
+              36    -0.3
+
+  Mejor método por caso (error futuro):
+  fluido  k  h            metodo  error_futuro_mediano  error_total_mediano
+     gas  3 12  lightgbm_k_meses                  26.6                 21.2
+     gas  3 24  lightgbm_k_meses                  34.1                 31.2
+     gas  3 36  lightgbm_k_meses                  34.9                 32.9
+     gas  6 12              arps                  26.0                 11.7
+     gas  6 24  lightgbm_k_meses                  24.4                 17.7
+     gas  6 36   curva_tipo_area                  25.5                 20.5
+     gas 12 24   curva_tipo_area                  18.0                  7.4
+     gas 12 36   curva_tipo_area                  30.1                 15.5
+petroleo  3 12              arps                  25.3                 19.2
+petroleo  3 24  lightgbm_k_meses                  24.9                 21.4
+petroleo  3 36              arps                  27.8                 23.9
+petroleo  6 12  lightgbm_k_meses                  19.1                  7.5
+petroleo  6 24  lightgbm_k_meses                  21.2                 12.7
+petroleo  6 36   curva_tipo_area                  22.4                 16.1
+petroleo 12 24  lightgbm_k_meses                  16.4                  5.5
+petroleo 12 36 ens_nn_pre_y_tipo                  18.4                  8.5
+
+✓ Celda 9 terminada en 7.8 min. Reporte: /content/drive/MyDrive/VacaMuerta/reports/tarea_B_redes.txt

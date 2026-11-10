@@ -1,0 +1,17 @@
+# datos y modelos: se regeneran con el notebook
+data_raw/
+data_parquet/
+data_clean/
+data_model/
+models/
+*.parquet
+*.npz
+*.zip
+*.shp
+*.pt
+*.txt.bak
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/

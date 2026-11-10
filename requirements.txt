@@ -1,0 +1,9 @@
+# Google Colab ya trae todo esto; el archivo sirve para otros entornos.
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+lightgbm
+torch
+requests

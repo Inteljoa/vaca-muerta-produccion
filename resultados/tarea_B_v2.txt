@@ -1,0 +1,287 @@
+  dispositivo: cuda | NVIDIA L4
+
+==============================================================================
+A. ENSAMBLES DE LAS LÍNEAS BASE (predicciones de la Celda 8, sin reentrenar)
+==============================================================================
+
+  ERROR VOLUMEN FUTURO (%):
+metodo          arps  curva_tipo  ens_arps_lgb  ens_arps_tipo  ens_arps_tipo_lgb  ens_tipo_lgb  lightgbm
+fluido   k  h                                                                                           
+gas      3  12  32.9        41.7          26.4           29.9               31.6          28.4      26.6
+            24  37.6        47.5          31.2           39.9               37.1          43.0      34.1
+            36  38.9        49.2          33.0           39.4               41.1          45.3      34.9
+         6  12  26.0        27.8          22.9           23.6               22.6          24.7      29.0
+            24  32.6        25.9          26.3           27.0               24.7          23.6      24.4
+            36  38.7        25.5          26.9           28.4               25.5          22.2      26.5
+         12 24  28.7        18.0          21.7           19.2               18.4          18.1      23.3
+            36  35.6        30.1          27.9           25.2               27.3          31.8      42.6
+petroleo 3  12  25.3        29.5          23.8           27.0               23.4          27.4      29.1
+            24  25.6        30.8          22.8           25.4               25.1          27.0      24.9
+            36  27.8        36.1          26.3           29.6               26.5          31.9      28.5
+         6  12  19.5        22.3          15.8           15.0               13.4          16.8      19.1
+            24  36.5        22.8          21.8           20.6               18.5          20.1      21.2
+            36  44.2        22.4          25.1           23.9               20.4          23.5      25.9
+         12 24  24.9        18.6          19.3           17.0               16.4          16.5      16.4
+            36  32.6        20.8          20.9           19.3               18.0          17.5      19.2
+
+  ERROR ACUMULADO TOTAL (%):
+metodo          arps  curva_tipo  ens_arps_lgb  ens_arps_tipo  ens_arps_tipo_lgb  ens_tipo_lgb  lightgbm
+fluido   k  h                                                                                           
+gas      3  12  26.5        33.0          21.1           25.1               25.8          23.2      21.2
+            24  32.5        44.4          28.7           35.8               34.5          39.5      31.2
+            36  36.2        46.1          29.6           34.9               36.9          41.7      32.9
+         6  12  11.7        13.5          10.5           12.0               10.9          12.7      13.0
+            24  22.6        18.9          17.0           19.2               17.5          17.4      17.7
+            36  28.8        20.5          21.4           22.1               19.8          16.5      20.1
+         12 24   9.9         7.4           8.7            7.3                7.0           7.5       9.3
+            36  18.2        15.5          13.8           13.0               14.3          16.1      22.0
+petroleo 3  12  19.2        22.0          18.2           19.8               18.0          20.7      21.2
+            24  22.1        25.8          19.3           21.5               21.0          23.2      21.4
+            36  23.9        31.5          22.8           25.5               23.8          27.3      24.6
+         6  12   8.1         9.0           5.5            5.8                5.4           6.6       7.5
+            24  21.4        13.9          12.7           11.9               11.2          12.0      12.7
+            36  27.9        16.1          16.4           16.2               13.9          16.1      17.1
+         12 24   8.0         6.6           6.1            5.5                5.3           5.8       5.5
+            36  13.7         9.6           9.1            8.7                8.2           8.2       8.7
+
+  SESGO FUTURO (%):
+metodo          arps  curva_tipo  ens_arps_lgb  ens_arps_tipo  ens_arps_tipo_lgb  ens_tipo_lgb  lightgbm
+fluido   k  h                                                                                           
+gas      3  12 -25.8        19.8           1.0           -4.5                7.4          27.1      34.0
+            24 -41.2        13.1         -15.5          -17.8               -6.5          17.4      21.3
+            36 -45.3        18.2         -23.3          -19.0              -11.1          12.9       7.3
+         6  12 -25.8         2.3           3.1           -8.2                3.8          15.2      27.6
+            24 -41.3        -7.7         -13.8          -21.8              -11.5           1.2      11.1
+            36 -47.4        -9.3         -25.8          -26.3              -20.1          -8.4      -7.8
+         12 24  -9.4         0.7           8.3           -0.7                6.8          11.1      20.2
+            36 -13.6        -2.1           0.1           -3.9                0.4           3.3       7.6
+petroleo 3  12 -13.3        -0.5           0.3           -6.6                0.3           7.1      14.3
+            24 -11.8         2.7          -0.7           -4.3                0.5           6.7      10.4
+            36 -11.7         5.3          -0.4           -3.1                1.6           8.3      11.4
+         6  12  -9.8         5.8           2.7            0.3                4.5           9.5      12.2
+            24 -23.0         9.3          -5.5           -4.3                0.1           9.2       8.5
+            36 -29.6        12.5          -7.1           -6.2               -0.1          12.4      12.0
+         12 24 -23.6         3.8          -7.7           -5.4               -3.1           2.3       0.3
+            36 -29.1         8.5          -7.6           -5.3               -1.5           7.0       5.1
+
+==============================================================================
+B. RED v2: predice log(acumulado_m / acumulado_k) con la curva normalizada por el propio pozo
+==============================================================================
+
+  ▸ corte 2020-01: preentrenado sobre 107,474 ventanas | pérdida época 1 → 10: 0.5563 → 0.2685 | 75s
+     ajuste fino red_v2_desde_cero: 570 pozos | pérdida final 0.0870
+     ajuste fino red_v2_preentrenada: 570 pozos | pérdida final 0.0482
+     petroleo  k= 3 h=12: test  60 | error futuro: red_v2_desde_cero 36.1% | red_v2_preentrenada 27.4% | ens_red_tipo 19.3% | ens_red_lgb 21.4% | ens_red_arps_tipo_lgb 19.0%
+     petroleo  k= 3 h=24: test  60 | error futuro: red_v2_desde_cero 36.5% | red_v2_preentrenada 36.4% | ens_red_tipo 25.8% | ens_red_lgb 29.2% | ens_red_arps_tipo_lgb 18.1%
+     petroleo  k= 3 h=36: test  60 | error futuro: red_v2_desde_cero 25.7% | red_v2_preentrenada 26.5% | ens_red_tipo 25.1% | ens_red_lgb 21.5% | ens_red_arps_tipo_lgb 20.9%
+     petroleo  k= 6 h=12: test  50 | error futuro: red_v2_desde_cero 22.0% | red_v2_preentrenada 23.0% | ens_red_tipo 27.5% | ens_red_lgb 16.2% | ens_red_arps_tipo_lgb 17.5%
+     petroleo  k= 6 h=24: test  50 | error futuro: red_v2_desde_cero 24.4% | red_v2_preentrenada 26.8% | ens_red_tipo 25.1% | ens_red_lgb 16.4% | ens_red_arps_tipo_lgb 15.9%
+     petroleo  k= 6 h=36: test  50 | error futuro: red_v2_desde_cero 22.9% | red_v2_preentrenada 22.8% | ens_red_tipo 24.4% | ens_red_lgb 16.9% | ens_red_arps_tipo_lgb 17.0%
+     petroleo  k=12 h=24: test  45 | error futuro: red_v2_desde_cero 21.2% | red_v2_preentrenada 16.0% | ens_red_tipo 15.7% | ens_red_lgb 17.1% | ens_red_arps_tipo_lgb 20.6%
+     petroleo  k=12 h=36: test  45 | error futuro: red_v2_desde_cero 22.6% | red_v2_preentrenada 21.3% | ens_red_tipo 17.3% | ens_red_lgb 16.4% | ens_red_arps_tipo_lgb 22.4%
+     gas       k= 3 h=12: test  41 | error futuro: red_v2_desde_cero 39.6% | red_v2_preentrenada 38.2% | ens_red_tipo 43.0% | ens_red_lgb 31.3% | ens_red_arps_tipo_lgb 46.0%
+     gas       k= 3 h=24: test  41 | error futuro: red_v2_desde_cero 41.7% | red_v2_preentrenada 39.9% | ens_red_tipo 55.5% | ens_red_lgb 52.8% | ens_red_arps_tipo_lgb 63.2%
+     gas       k= 3 h=36: test  41 | error futuro: red_v2_desde_cero 46.2% | red_v2_preentrenada 35.8% | ens_red_tipo 50.4% | ens_red_lgb 49.4% | ens_red_arps_tipo_lgb 55.6%
+     gas       k= 6 h=12: test  42 | error futuro: red_v2_desde_cero 30.1% | red_v2_preentrenada 29.0% | ens_red_tipo 30.9% | ens_red_lgb 18.9% | ens_red_arps_tipo_lgb 22.4%
+     gas       k= 6 h=24: test  42 | error futuro: red_v2_desde_cero 37.1% | red_v2_preentrenada 28.8% | ens_red_tipo 36.0% | ens_red_lgb 26.2% | ens_red_arps_tipo_lgb 27.9%
+     gas       k= 6 h=36: test  42 | error futuro: red_v2_desde_cero 32.1% | red_v2_preentrenada 32.9% | ens_red_tipo 34.3% | ens_red_lgb 27.2% | ens_red_arps_tipo_lgb 25.0%
+     gas       k=12 h=24: test  57 | error futuro: red_v2_desde_cero 27.5% | red_v2_preentrenada 21.8% | ens_red_tipo 23.9% | ens_red_lgb 19.0% | ens_red_arps_tipo_lgb 18.9%
+     gas       k=12 h=36: test  57 | error futuro: red_v2_desde_cero 30.7% | red_v2_preentrenada 29.9% | ens_red_tipo 34.2% | ens_red_lgb 35.9% | ens_red_arps_tipo_lgb 31.0%
+  corte 2020-01 completo en 1.6 min
+
+  ▸ corte 2021-07: preentrenado sobre 133,652 ventanas | pérdida época 1 → 10: 0.5392 → 0.2797 | 91s
+     ajuste fino red_v2_desde_cero: 745 pozos | pérdida final 0.0991
+     ajuste fino red_v2_preentrenada: 745 pozos | pérdida final 0.0694
+     petroleo  k= 3 h=12: test  66 | error futuro: red_v2_desde_cero 23.2% | red_v2_preentrenada 23.9% | ens_red_tipo 21.1% | ens_red_lgb 31.5% | ens_red_arps_tipo_lgb 24.1%
+     petroleo  k= 3 h=24: test  66 | error futuro: red_v2_desde_cero 25.1% | red_v2_preentrenada 24.5% | ens_red_tipo 20.5% | ens_red_lgb 26.5% | ens_red_arps_tipo_lgb 21.2%
+     petroleo  k= 3 h=36: test  66 | error futuro: red_v2_desde_cero 28.7% | red_v2_preentrenada 27.2% | ens_red_tipo 25.1% | ens_red_lgb 20.4% | ens_red_arps_tipo_lgb 21.9%
+     petroleo  k= 6 h=12: test  44 | error futuro: red_v2_desde_cero 17.2% | red_v2_preentrenada 17.2% | ens_red_tipo 15.2% | ens_red_lgb 22.1% | ens_red_arps_tipo_lgb 12.9%
+     petroleo  k= 6 h=24: test  44 | error futuro: red_v2_desde_cero 10.6% | red_v2_preentrenada 19.2% | ens_red_tipo 11.6% | ens_red_lgb 15.2% | ens_red_arps_tipo_lgb 12.8%
+     petroleo  k= 6 h=36: test  44 | error futuro: red_v2_desde_cero 27.9% | red_v2_preentrenada 27.4% | ens_red_tipo 16.6% | ens_red_lgb 18.9% | ens_red_arps_tipo_lgb 15.9%
+     petroleo  k=12 h=24: test  27 | error futuro: red_v2_desde_cero 20.7% | red_v2_preentrenada 12.9% | ens_red_tipo 14.8% | ens_red_lgb 7.0% | ens_red_arps_tipo_lgb 9.8%
+     petroleo  k=12 h=36: test  27 | error futuro: red_v2_desde_cero 17.4% | red_v2_preentrenada 12.0% | ens_red_tipo 11.7% | ens_red_lgb 13.5% | ens_red_arps_tipo_lgb 10.8%
+     gas       k= 3 h=12: test  15 | error futuro: red_v2_desde_cero 24.8% | red_v2_preentrenada 38.6% | ens_red_tipo 19.8% | ens_red_lgb 17.5% | ens_red_arps_tipo_lgb 16.3%
+     gas       k= 3 h=24: test  15 | error futuro: red_v2_desde_cero 45.1% | red_v2_preentrenada 53.4% | ens_red_tipo 36.3% | ens_red_lgb 51.1% | ens_red_arps_tipo_lgb 37.8%
+     gas       k= 3 h=36: test  15 | error futuro: red_v2_desde_cero 54.2% | red_v2_preentrenada 58.6% | ens_red_tipo 62.0% | ens_red_lgb 48.9% | ens_red_arps_tipo_lgb 56.7%
+  corte 2021-07 completo en 1.9 min
+
+  ▸ corte 2023-01: preentrenado sobre 143,124 ventanas | pérdida época 1 → 10: 0.5576 → 0.2732 | 98s
+     ajuste fino red_v2_desde_cero: 1,147 pozos | pérdida final 0.0688
+     ajuste fino red_v2_preentrenada: 1,147 pozos | pérdida final 0.0575
+     petroleo  k= 3 h=12: test 107 | error futuro: red_v2_desde_cero 32.4% | red_v2_preentrenada 33.3% | ens_red_tipo 28.2% | ens_red_lgb 22.9% | ens_red_arps_tipo_lgb 26.6%
+     petroleo  k= 3 h=24: test 107 | error futuro: red_v2_desde_cero 35.6% | red_v2_preentrenada 41.9% | ens_red_tipo 36.8% | ens_red_lgb 31.8% | ens_red_arps_tipo_lgb 28.7%
+     petroleo  k= 3 h=36: test 107 | error futuro: red_v2_desde_cero 36.6% | red_v2_preentrenada 43.0% | ens_red_tipo 33.7% | ens_red_lgb 32.2% | ens_red_arps_tipo_lgb 26.9%
+     petroleo  k= 6 h=12: test  85 | error futuro: red_v2_desde_cero 18.5% | red_v2_preentrenada 18.9% | ens_red_tipo 18.1% | ens_red_lgb 18.5% | ens_red_arps_tipo_lgb 14.2%
+     petroleo  k= 6 h=24: test  85 | error futuro: red_v2_desde_cero 20.9% | red_v2_preentrenada 26.7% | ens_red_tipo 24.6% | ens_red_lgb 24.1% | ens_red_arps_tipo_lgb 23.9%
+     petroleo  k= 6 h=36: test  85 | error futuro: red_v2_desde_cero 22.8% | red_v2_preentrenada 32.0% | ens_red_tipo 25.1% | ens_red_lgb 30.0% | ens_red_arps_tipo_lgb 25.4%
+     petroleo  k=12 h=24: test 111 | error futuro: red_v2_desde_cero 17.4% | red_v2_preentrenada 18.3% | ens_red_tipo 18.4% | ens_red_lgb 15.7% | ens_red_arps_tipo_lgb 17.0%
+     petroleo  k=12 h=36: test 111 | error futuro: red_v2_desde_cero 15.4% | red_v2_preentrenada 17.9% | ens_red_tipo 18.2% | ens_red_lgb 19.1% | ens_red_arps_tipo_lgb 18.2%
+     gas       k= 3 h=12: test  36 | error futuro: red_v2_desde_cero 18.0% | red_v2_preentrenada 23.8% | ens_red_tipo 28.6% | ens_red_lgb 18.9% | ens_red_arps_tipo_lgb 26.2%
+     gas       k= 3 h=24: test  36 | error futuro: red_v2_desde_cero 18.2% | red_v2_preentrenada 37.4% | ens_red_tipo 32.6% | ens_red_lgb 24.8% | ens_red_arps_tipo_lgb 20.9%
+     gas       k= 3 h=36: test  36 | error futuro: red_v2_desde_cero 23.9% | red_v2_preentrenada 30.2% | ens_red_tipo 33.8% | ens_red_lgb 20.4% | ens_red_arps_tipo_lgb 20.7%
+     gas       k= 6 h=12: test  56 | error futuro: red_v2_desde_cero 17.5% | red_v2_preentrenada 20.7% | ens_red_tipo 18.4% | ens_red_lgb 24.5% | ens_red_arps_tipo_lgb 21.6%
+     gas       k= 6 h=24: test  56 | error futuro: red_v2_desde_cero 22.2% | red_v2_preentrenada 16.3% | ens_red_tipo 17.6% | ens_red_lgb 18.2% | ens_red_arps_tipo_lgb 19.7%
+     gas       k= 6 h=36: test  56 | error futuro: red_v2_desde_cero 21.8% | red_v2_preentrenada 20.7% | ens_red_tipo 19.6% | ens_red_lgb 21.5% | ens_red_arps_tipo_lgb 23.7%
+     gas       k=12 h=24: test  39 | error futuro: red_v2_desde_cero 23.2% | red_v2_preentrenada 15.5% | ens_red_tipo 13.7% | ens_red_lgb 21.4% | ens_red_arps_tipo_lgb 21.0%
+     gas       k=12 h=36: test  39 | error futuro: red_v2_desde_cero 26.2% | red_v2_preentrenada 23.1% | ens_red_tipo 20.6% | ens_red_lgb 25.4% | ens_red_arps_tipo_lgb 21.3%
+  corte 2023-01 completo en 2.3 min
+
+  ▸ corte 2024-01: preentrenado sobre 145,194 ventanas | pérdida época 1 → 10: 0.5582 → 0.2677 | 99s
+     ajuste fino red_v2_desde_cero: 1,459 pozos | pérdida final 0.0736
+     ajuste fino red_v2_preentrenada: 1,459 pozos | pérdida final 0.0542
+     petroleo  k= 3 h=12: test 126 | error futuro: red_v2_desde_cero 38.4% | red_v2_preentrenada 36.6% | ens_red_tipo 34.6% | ens_red_lgb 30.1% | ens_red_arps_tipo_lgb 28.0%
+     petroleo  k= 3 h=24: test 126 | error futuro: red_v2_desde_cero 38.9% | red_v2_preentrenada 40.2% | ens_red_tipo 40.0% | ens_red_lgb 31.1% | ens_red_arps_tipo_lgb 28.4%
+     petroleo  k= 3 h=36: test 126 | error futuro: red_v2_desde_cero 55.0% | red_v2_preentrenada 37.6% | ens_red_tipo 44.2% | ens_red_lgb 34.9% | ens_red_arps_tipo_lgb 33.3%
+     petroleo  k= 6 h=12: test  84 | error futuro: red_v2_desde_cero 24.2% | red_v2_preentrenada 22.4% | ens_red_tipo 19.2% | ens_red_lgb 19.4% | ens_red_arps_tipo_lgb 14.2%
+     petroleo  k= 6 h=24: test  84 | error futuro: red_v2_desde_cero 28.9% | red_v2_preentrenada 21.9% | ens_red_tipo 20.3% | ens_red_lgb 21.6% | ens_red_arps_tipo_lgb 17.3%
+     petroleo  k= 6 h=36: test  84 | error futuro: red_v2_desde_cero 38.3% | red_v2_preentrenada 22.6% | ens_red_tipo 21.6% | ens_red_lgb 23.9% | ens_red_arps_tipo_lgb 20.6%
+     petroleo  k=12 h=24: test 128 | error futuro: red_v2_desde_cero 17.0% | red_v2_preentrenada 16.6% | ens_red_tipo 16.6% | ens_red_lgb 14.8% | ens_red_arps_tipo_lgb 13.9%
+     petroleo  k=12 h=36: test 128 | error futuro: red_v2_desde_cero 16.4% | red_v2_preentrenada 15.2% | ens_red_tipo 14.8% | ens_red_lgb 14.1% | ens_red_arps_tipo_lgb 15.1%
+     gas       k= 3 h=12: test  41 | error futuro: red_v2_desde_cero 22.9% | red_v2_preentrenada 21.8% | ens_red_tipo 24.2% | ens_red_lgb 20.2% | ens_red_arps_tipo_lgb 21.1%
+     gas       k= 3 h=24: test  41 | error futuro: red_v2_desde_cero 25.6% | red_v2_preentrenada 25.9% | ens_red_tipo 29.1% | ens_red_lgb 24.3% | ens_red_arps_tipo_lgb 25.5%
+     gas       k= 3 h=36: test  41 | error futuro: red_v2_desde_cero 28.9% | red_v2_preentrenada 25.9% | ens_red_tipo 28.6% | ens_red_lgb 22.4% | ens_red_arps_tipo_lgb 28.9%
+     gas       k= 6 h=12: test  55 | error futuro: red_v2_desde_cero 13.7% | red_v2_preentrenada 14.1% | ens_red_tipo 16.2% | ens_red_lgb 20.4% | ens_red_arps_tipo_lgb 21.3%
+     gas       k= 6 h=24: test  55 | error futuro: red_v2_desde_cero 16.0% | red_v2_preentrenada 16.3% | ens_red_tipo 14.8% | ens_red_lgb 15.3% | ens_red_arps_tipo_lgb 22.1%
+     gas       k= 6 h=36: test  55 | error futuro: red_v2_desde_cero 13.0% | red_v2_preentrenada 17.2% | ens_red_tipo 15.6% | ens_red_lgb 14.9% | ens_red_arps_tipo_lgb 20.5%
+     gas       k=12 h=24: test  27 | error futuro: red_v2_desde_cero 11.7% | red_v2_preentrenada 13.9% | ens_red_tipo 12.0% | ens_red_lgb 13.8% | ens_red_arps_tipo_lgb 14.0%
+     gas       k=12 h=36: test  27 | error futuro: red_v2_desde_cero 19.7% | red_v2_preentrenada 13.7% | ens_red_tipo 14.3% | ens_red_lgb 15.4% | ens_red_arps_tipo_lgb 16.0%
+  corte 2024-01 completo en 2.4 min
+
+==============================================================================
+C. COMPARACIÓN FINAL DE LA TAREA B (mismos pozos, mismas fechas de corte)
+==============================================================================
+
+  ERROR VOLUMEN FUTURO (%):
+metodo          arps  curva_tipo  ens_arps_lgb  ens_arps_tipo  ens_arps_tipo_lgb  ens_red_arps_tipo_lgb  ens_red_lgb  ens_red_tipo  ens_tipo_lgb  lightgbm  red_v1_preentrenada  red_v2_desde_cero  red_v2_preentrenada
+fluido   k  h                                                                                                                                                                                                          
+gas      3  12  32.9        41.7          26.4           29.9               31.6                   29.6         23.0          30.7          28.4      26.6                 37.8               26.9                 29.3
+            24  37.6        47.5          31.2           39.9               37.1                   37.3         36.2          39.0          43.0      34.1                 44.9               30.8                 36.4
+            36  38.9        49.2          33.0           39.4               41.1                   38.0         33.1          40.5          45.3      34.9                 50.2               35.8                 33.8
+         6  12  26.0        27.8          22.9           23.6               22.6                   21.7         21.5          21.0          24.7      29.0                 35.7               19.6                 20.6
+            24  32.6        25.9          26.3           27.0               24.7                   22.8         19.4          21.6          23.6      24.4                 46.2               24.1                 19.7
+            36  38.7        25.5          26.9           28.4               25.5                   22.9         20.7          22.2          22.2      26.5                 50.3               21.5                 22.8
+         12 24  28.7        18.0          21.7           19.2               18.4                   18.5         18.6          18.1          18.1      23.3                 39.5               22.7                 18.1
+            36  35.6        30.1          27.9           25.2               27.3                   24.6         28.1          25.5          31.8      42.6                 44.9               26.9                 24.2
+petroleo 3  12  25.3        29.5          23.8           27.0               23.4                   25.4         26.8          27.6          27.4      29.1                 32.2               33.4                 31.7
+            24  25.6        30.8          22.8           25.4               25.1                   25.5         30.1          33.1          27.0      24.9                 33.0               35.0                 37.2
+            36  27.8        36.1          26.3           29.6               26.5                   27.2         29.2          34.4          31.9      28.5                 33.9               39.8                 35.4
+         6  12  19.5        22.3          15.8           15.0               13.4                   14.6         19.0          19.7          16.8      19.1                 29.9               20.8                 20.5
+            24  36.5        22.8          21.8           20.6               18.5                   18.4         20.4          21.1          20.1      21.2                 28.0               22.4                 23.9
+            36  44.2        22.4          25.1           23.9               20.4                   20.7         23.7          22.4          23.5      25.9                 29.5               28.6                 26.4
+         12 24  24.9        18.6          19.3           17.0               16.4                   15.6         14.8          17.0          16.5      16.4                 25.8               18.1                 16.8
+            36  32.6        20.8          20.9           19.3               18.0                   16.9         16.1          16.1          17.5      19.2                 26.3               17.0                 16.7
+
+  ERROR ACUMULADO TOTAL (%):
+metodo          arps  curva_tipo  ens_arps_lgb  ens_arps_tipo  ens_arps_tipo_lgb  ens_red_arps_tipo_lgb  ens_red_lgb  ens_red_tipo  ens_tipo_lgb  lightgbm  red_v1_preentrenada  red_v2_desde_cero  red_v2_preentrenada
+fluido   k  h                                                                                                                                                                                                          
+gas      3  12  26.5        33.0          21.1           25.1               25.8                   24.0         19.0          25.9          23.2      21.2                 30.8               22.8                 23.6
+            24  32.5        44.4          28.7           35.8               34.5                   33.5         31.0          36.8          39.5      31.2                 40.4               28.2                 31.9
+            36  36.2        46.1          29.6           34.9               36.9                   33.8         30.3          37.6          41.7      32.9                 44.8               32.2                 30.7
+         6  12  11.7        13.5          10.5           12.0               10.9                   10.4         10.1          10.2          12.7      13.0                 18.2                9.7                  9.9
+            24  22.6        18.9          17.0           19.2               17.5                   15.9         13.7          14.7          17.4      17.7                 33.4               17.5                 14.4
+            36  28.8        20.5          21.4           22.1               19.8                   18.4         16.0          17.4          16.5      20.1                 38.8               16.8                 17.7
+         12 24   9.9         7.4           8.7            7.3                7.0                    7.4          7.4           7.2           7.5       9.3                 14.4                9.2                  7.0
+            36  18.2        15.5          13.8           13.0               14.3                   13.8         14.3          13.5          16.1      22.0                 22.4               13.6                 13.0
+petroleo 3  12  19.2        22.0          18.2           19.8               18.0                   19.1         19.8          21.1          20.7      21.2                 24.1               25.5                 23.8
+            24  22.1        25.8          19.3           21.5               21.0                   21.6         25.1          27.3          23.2      21.4                 27.0               29.1                 30.9
+            36  23.9        31.5          22.8           25.5               23.8                   24.0         25.8          30.5          27.3      24.6                 28.6               34.6                 31.0
+         6  12   8.1         9.0           5.5            5.8                5.4                    5.7          7.9           7.9           6.6       7.5                 11.9                8.4                  8.1
+            24  21.4        13.9          12.7           11.9               11.2                   10.8         12.3          12.9          12.0      12.7                 16.7               13.2                 14.7
+            36  27.9        16.1          16.4           16.2               13.9                   13.6         16.0          15.9          16.1      17.1                 19.9               19.3                 18.3
+         12 24   8.0         6.6           6.1            5.5                5.3                    5.1          5.0           5.8           5.8       5.5                  8.1                6.1                  5.5
+            36  13.7         9.6           9.1            8.7                8.2                    7.6          7.6           7.2           8.2       8.7                 11.7                7.9                  7.5
+
+  SESGO FUTURO (%):
+metodo          arps  curva_tipo  ens_arps_lgb  ens_arps_tipo  ens_arps_tipo_lgb  ens_red_arps_tipo_lgb  ens_red_lgb  ens_red_tipo  ens_tipo_lgb  lightgbm  red_v1_preentrenada  red_v2_desde_cero  red_v2_preentrenada
+fluido   k  h                                                                                                                                                                                                          
+gas      3  12 -25.8        19.8           1.0           -4.5                7.4                    9.1         23.4          17.3          27.1      34.0                 -5.6               18.8                 13.4
+            24 -41.2        13.1         -15.5          -17.8               -6.5                   -5.0          9.1           6.2          17.4      21.3                -26.3               -4.9                 -0.7
+            36 -45.3        18.2         -23.3          -19.0              -11.1                  -10.5         -1.7           3.9          12.9       7.3                -35.0               -8.1                 -8.5
+         6  12 -25.8         2.3           3.1           -8.2                3.8                    3.1         13.5           1.4          15.2      27.6                -28.4               -3.1                 -0.6
+            24 -41.3        -7.7         -13.8          -21.8              -11.5                  -11.1         -0.4          -9.0           1.2      11.1                -40.1              -16.3                -10.8
+            36 -47.4        -9.3         -25.8          -26.3              -20.1                  -17.8         -9.5         -10.2          -8.4      -7.8                -46.7              -13.7                -11.5
+         12 24  -9.4         0.7           8.3           -0.7                6.8                    3.8          7.1          -2.0          11.1      20.2                -31.4              -11.5                 -5.8
+            36 -13.6        -2.1           0.1           -3.9                0.4                   -3.2         -3.9          -8.0           3.3       7.6                -40.5              -11.5                -14.3
+petroleo 3  12 -13.3        -0.5           0.3           -6.6                0.3                    3.2         13.4           6.0           7.1      14.3                -20.4                6.2                 12.1
+            24 -11.8         2.7          -0.7           -4.3                0.5                    7.2         19.7          15.4           6.7      10.4                -20.3               17.0                 29.4
+            36 -11.7         5.3          -0.4           -3.1                1.6                    7.9         19.9          16.5           8.3      11.4                -22.6               24.6                 28.8
+         6  12  -9.8         5.8           2.7            0.3                4.5                    5.9         11.1           7.7           9.5      12.2                 -5.9                7.5                  9.0
+            24 -23.0         9.3          -5.5           -4.3                0.1                    4.6         13.1          13.6           9.2       8.5                 -9.1               12.9                 17.6
+            36 -29.6        12.5          -7.1           -6.2               -0.1                    5.3         16.9          17.2          12.4      12.0                -13.1               23.5                 21.7
+         12 24 -23.6         3.8          -7.7           -5.4               -3.1                   -3.8         -2.8          -1.1           2.3       0.3                -18.2               -6.2                 -6.9
+            36 -29.1         8.5          -7.6           -5.3               -1.5                   -3.3         -2.0          -0.4           7.0       5.1                -20.6               -1.9                 -9.6
+
+  Red v1 → v2 (error futuro, puntos ganados por el cambio a cocientes):
+fluido    k   h 
+gas       3   12     8.5
+              24     8.5
+              36    16.4
+          6   12    15.1
+              24    26.5
+              36    27.5
+          12  24    21.4
+              36    20.7
+petroleo  3   12     0.5
+              24    -4.1
+              36    -1.5
+          6   12     9.4
+              24     4.1
+              36     3.1
+          12  24     9.0
+              36     9.5
+
+  Valor del preentrenamiento en la v2 (desde cero − preentrenada):
+fluido    k   h 
+gas       3   12   -2.4
+              24   -5.7
+              36    2.0
+          6   12   -1.0
+              24    4.4
+              36   -1.3
+          12  24    4.6
+              36    2.7
+petroleo  3   12    1.7
+              24   -2.2
+              36    4.3
+          6   12    0.3
+              24   -1.5
+              36    2.2
+          12  24    1.3
+              36    0.3
+
+  Mejor método por caso:
+  fluido  k  h                metodo  error_futuro_mediano  error_total_mediano  sesgo_futuro
+     gas  3 12           ens_red_lgb                  23.0                 19.0          23.4
+     gas  3 24     red_v2_desde_cero                  30.8                 28.2          -4.9
+     gas  3 36          ens_arps_lgb                  33.0                 29.6         -23.3
+     gas  6 12     red_v2_desde_cero                  19.6                  9.7          -3.1
+     gas  6 24           ens_red_lgb                  19.4                 13.7          -0.4
+     gas  6 36           ens_red_lgb                  20.7                 16.0          -9.5
+     gas 12 24            curva_tipo                  18.0                  7.4           0.7
+     gas 12 36   red_v2_preentrenada                  24.2                 13.0         -14.3
+petroleo  3 12     ens_arps_tipo_lgb                  23.4                 18.0           0.3
+petroleo  3 24          ens_arps_lgb                  22.8                 19.3          -0.7
+petroleo  3 36          ens_arps_lgb                  26.3                 22.8          -0.4
+petroleo  6 12     ens_arps_tipo_lgb                  13.4                  5.4           4.5
+petroleo  6 24 ens_red_arps_tipo_lgb                  18.4                 10.8           4.6
+petroleo  6 36     ens_arps_tipo_lgb                  20.4                 13.9          -0.1
+petroleo 12 24           ens_red_lgb                  14.8                  5.0          -2.8
+petroleo 12 36          ens_red_tipo                  16.1                  7.2          -0.4
+
+  Ranking global (promedio del error futuro en los 16 casos; menor es mejor):
+metodo
+ens_red_arps_tipo_lgb    23.7
+ens_red_lgb              23.8
+ens_arps_tipo_lgb        24.4
+ens_arps_lgb             24.5
+ens_red_tipo             25.6
+ens_arps_tipo            25.7
+red_v2_preentrenada      25.9
+ens_tipo_lgb             26.1
+red_v2_desde_cero        26.4
+lightgbm                 26.6
+curva_tipo               29.3
+arps                     31.7
+red_v1_preentrenada      36.8
+
+✓ Celda 10 terminada en 8.3 min. Reporte: /content/drive/MyDrive/VacaMuerta/reports/tarea_B_v2.txt

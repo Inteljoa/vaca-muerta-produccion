@@ -1,0 +1,459 @@
+  pozos VM: 3,300 | horizontales (rama ≥ 500 m): 2,703 | curvas de 60 meses
+  orígenes (fechas de corte): 2020-01, 2021-07, 2023-01, 2024-01 | k = [3, 6, 12] | h = [12, 24, 36]
+
+==============================================================================
+1. EXPERIMENTOS POR FLUIDO, k, h Y FECHA DE CORTE
+==============================================================================
+  petroleo  k= 3 h=12 corte 2020-01: test  60 | train  251 | error futuro: arps 22.7% | curva_tipo_area 23.8% | lightgbm_k_meses 32.3% | 3s
+  petroleo  k= 3 h=12 corte 2021-07: test  66 | train  385 | error futuro: arps 21.7% | curva_tipo_area 21.7% | lightgbm_k_meses 41.9% | 9s
+  petroleo  k= 3 h=12 corte 2023-01: test 107 | train  609 | error futuro: arps 28.7% | curva_tipo_area 32.9% | lightgbm_k_meses 21.5% | 7s
+  petroleo  k= 3 h=12 corte 2024-01: test 126 | train  822 | error futuro: arps 25.5% | curva_tipo_area 33.4% | lightgbm_k_meses 27.4% | 12s
+  petroleo  k= 3 h=24 corte 2020-01: test  60 | train  171 | error futuro: arps 24.4% | curva_tipo_area 25.5% | lightgbm_k_meses 25.1% | 1s
+  petroleo  k= 3 h=24 corte 2021-07: test  66 | train  301 | error futuro: arps 18.6% | curva_tipo_area 23.0% | lightgbm_k_meses 30.4% | 2s
+  petroleo  k= 3 h=24 corte 2023-01: test 107 | train  429 | error futuro: arps 27.5% | curva_tipo_area 32.8% | lightgbm_k_meses 25.3% | 2s
+  petroleo  k= 3 h=24 corte 2024-01: test 126 | train  609 | error futuro: arps 28.3% | curva_tipo_area 35.8% | lightgbm_k_meses 21.5% | 5s
+  petroleo  k= 3 h=36 corte 2020-01: test  60 | train  110 | error futuro: arps 26.7% | curva_tipo_area 26.2% | lightgbm_k_meses 29.8% | 0s
+  petroleo  k= 3 h=36 corte 2021-07: test  66 | train  206 | error futuro: arps 18.4% | curva_tipo_area 26.8% | lightgbm_k_meses 23.0% | 1s
+  petroleo  k= 3 h=36 corte 2023-01: test 107 | train  358 | error futuro: arps 27.8% | curva_tipo_area 34.5% | lightgbm_k_meses 31.5% | 1s
+  petroleo  k= 3 h=36 corte 2024-01: test 126 | train  429 | error futuro: arps 33.3% | curva_tipo_area 47.2% | lightgbm_k_meses 28.3% | 1s
+  petroleo  k= 6 h=12 corte 2020-01: test  50 | train  251 | error futuro: arps 19.8% | curva_tipo_area 29.5% | lightgbm_k_meses 19.2% | 1s
+  petroleo  k= 6 h=12 corte 2021-07: test  44 | train  385 | error futuro: arps 14.5% | curva_tipo_area 21.4% | lightgbm_k_meses 20.9% | 1s
+  petroleo  k= 6 h=12 corte 2023-01: test  85 | train  609 | error futuro: arps 21.6% | curva_tipo_area 17.8% | lightgbm_k_meses 17.5% | 2s
+  petroleo  k= 6 h=12 corte 2024-01: test  84 | train  822 | error futuro: arps 19.8% | curva_tipo_area 22.8% | lightgbm_k_meses 19.7% | 7s
+  petroleo  k= 6 h=24 corte 2020-01: test  50 | train  171 | error futuro: arps 29.1% | curva_tipo_area 28.5% | lightgbm_k_meses 16.5% | 1s
+  petroleo  k= 6 h=24 corte 2021-07: test  44 | train  301 | error futuro: arps 26.2% | curva_tipo_area 16.5% | lightgbm_k_meses 12.6% | 1s
+  petroleo  k= 6 h=24 corte 2023-01: test  85 | train  429 | error futuro: arps 41.6% | curva_tipo_area 24.8% | lightgbm_k_meses 24.7% | 2s
+  petroleo  k= 6 h=24 corte 2024-01: test  84 | train  609 | error futuro: arps 41.1% | curva_tipo_area 20.6% | lightgbm_k_meses 24.9% | 2s
+  petroleo  k= 6 h=36 corte 2020-01: test  50 | train  110 | error futuro: arps 36.1% | curva_tipo_area 23.5% | lightgbm_k_meses 24.7% | 0s
+  petroleo  k= 6 h=36 corte 2021-07: test  44 | train  206 | error futuro: arps 31.0% | curva_tipo_area 17.1% | lightgbm_k_meses 21.5% | 1s
+  petroleo  k= 6 h=36 corte 2023-01: test  85 | train  358 | error futuro: arps 48.9% | curva_tipo_area 24.2% | lightgbm_k_meses 24.2% | 1s
+  petroleo  k= 6 h=36 corte 2024-01: test  84 | train  429 | error futuro: arps 51.0% | curva_tipo_area 22.8% | lightgbm_k_meses 30.6% | 5s
+  petroleo  k=12 h=24 corte 2020-01: test  45 | train  171 | error futuro: arps 35.6% | curva_tipo_area 18.8% | lightgbm_k_meses 18.1% | 1s
+  petroleo  k=12 h=24 corte 2021-07: test  27 | train  301 | error futuro: arps 22.8% | curva_tipo_area 17.1% | lightgbm_k_meses 10.7% | 1s
+  petroleo  k=12 h=24 corte 2023-01: test 111 | train  429 | error futuro: arps 23.0% | curva_tipo_area 20.1% | lightgbm_k_meses 16.9% | 2s
+  petroleo  k=12 h=24 corte 2024-01: test 128 | train  609 | error futuro: arps 23.2% | curva_tipo_area 17.6% | lightgbm_k_meses 16.6% | 3s
+  petroleo  k=12 h=36 corte 2020-01: test  45 | train  110 | error futuro: arps 49.9% | curva_tipo_area 27.1% | lightgbm_k_meses 18.4% | 1s
+  petroleo  k=12 h=36 corte 2021-07: test  27 | train  206 | error futuro: arps 31.2% | curva_tipo_area 14.1% | lightgbm_k_meses 16.4% | 1s
+  petroleo  k=12 h=36 corte 2023-01: test 111 | train  358 | error futuro: arps 31.8% | curva_tipo_area 22.6% | lightgbm_k_meses 20.2% | 2s
+  petroleo  k=12 h=36 corte 2024-01: test 128 | train  429 | error futuro: arps 27.4% | curva_tipo_area 18.3% | lightgbm_k_meses 19.2% | 6s
+  gas       k= 3 h=12 corte 2020-01: test  41 | train  194 | error futuro: arps 50.2% | curva_tipo_area 62.2% | lightgbm_k_meses 41.3% | 1s
+  gas       k= 3 h=12 corte 2021-07: test  15 | train  270 | error futuro: arps 32.2% | curva_tipo_area 20.2% | lightgbm_k_meses 16.0% | 1s
+  gas       k= 3 h=12 corte 2023-01: test  36 | train  356 | error futuro: arps 24.5% | curva_tipo_area 37.3% | lightgbm_k_meses 17.2% | 1s
+  gas       k= 3 h=12 corte 2024-01: test  41 | train  439 | error futuro: arps 23.4% | curva_tipo_area 32.8% | lightgbm_k_meses 24.1% | 1s
+  gas       k= 3 h=24 corte 2020-01: test  41 | train   92 | error futuro: arps 54.9% | curva_tipo_area 78.6% | lightgbm_k_meses 52.8% | 0s
+  gas       k= 3 h=24 corte 2021-07: test  15 | train  236 | error futuro: arps 30.9% | curva_tipo_area 24.1% | lightgbm_k_meses 48.6% | 1s
+  gas       k= 3 h=24 corte 2023-01: test  36 | train  272 | error futuro: arps 31.3% | curva_tipo_area 39.5% | lightgbm_k_meses 25.4% | 1s
+  gas       k= 3 h=24 corte 2024-01: test  41 | train  356 | error futuro: arps 28.4% | curva_tipo_area 32.1% | lightgbm_k_meses 17.6% | 1s
+  gas       k= 3 h=36 corte 2020-01: test  41 | train   44 | error futuro: arps 54.5% | curva_tipo_area 74.3% | lightgbm_k_meses 56.2% | 0s
+  gas       k= 3 h=36 corte 2021-07: test  15 | train  137 | error futuro: arps 36.9% | curva_tipo_area 57.5% | lightgbm_k_meses 39.5% | 0s
+  gas       k= 3 h=36 corte 2023-01: test  36 | train  264 | error futuro: arps 32.6% | curva_tipo_area 30.4% | lightgbm_k_meses 21.6% | 1s
+  gas       k= 3 h=36 corte 2024-01: test  41 | train  272 | error futuro: arps 29.8% | curva_tipo_area 37.6% | lightgbm_k_meses 23.8% | 1s
+  gas       k= 6 h=12 corte 2020-01: test  42 | train  194 | error futuro: arps 19.6% | curva_tipo_area 33.7% | lightgbm_k_meses 33.9% | 1s
+  gas       k= 6 h=12 corte 2023-01: test  56 | train  356 | error futuro: arps 26.2% | curva_tipo_area 28.3% | lightgbm_k_meses 27.9% | 4s
+  gas       k= 6 h=12 corte 2024-01: test  55 | train  439 | error futuro: arps 30.5% | curva_tipo_area 22.7% | lightgbm_k_meses 26.4% | 4s
+  gas       k= 6 h=24 corte 2020-01: test  42 | train   92 | error futuro: arps 27.8% | curva_tipo_area 44.6% | lightgbm_k_meses 32.3% | 0s
+  gas       k= 6 h=24 corte 2023-01: test  56 | train  272 | error futuro: arps 31.0% | curva_tipo_area 16.9% | lightgbm_k_meses 26.7% | 1s
+  gas       k= 6 h=24 corte 2024-01: test  55 | train  356 | error futuro: arps 37.9% | curva_tipo_area 20.9% | lightgbm_k_meses 16.0% | 1s
+  gas       k= 6 h=36 corte 2020-01: test  42 | train   44 | error futuro: arps 35.9% | curva_tipo_area 40.3% | lightgbm_k_meses 28.9% | 0s
+  gas       k= 6 h=36 corte 2023-01: test  56 | train  264 | error futuro: arps 39.8% | curva_tipo_area 21.7% | lightgbm_k_meses 26.6% | 1s
+  gas       k= 6 h=36 corte 2024-01: test  55 | train  272 | error futuro: arps 39.6% | curva_tipo_area 18.2% | lightgbm_k_meses 24.7% | 1s
+  gas       k=12 h=24 corte 2020-01: test  57 | train   92 | error futuro: arps 28.9% | curva_tipo_area 23.5% | lightgbm_k_meses 17.2% | 1s
+  gas       k=12 h=24 corte 2023-01: test  39 | train  272 | error futuro: arps 22.4% | curva_tipo_area 14.9% | lightgbm_k_meses 38.6% | 1s
+  gas       k=12 h=24 corte 2024-01: test  27 | train  356 | error futuro: arps 37.4% | curva_tipo_area 11.0% | lightgbm_k_meses 14.1% | 1s
+  gas       k=12 h=36 corte 2020-01: test  57 | train   44 | error futuro: arps 31.1% | curva_tipo_area 37.8% | lightgbm_k_meses 39.7% | 2s
+  gas       k=12 h=36 corte 2023-01: test  39 | train  264 | error futuro: arps 33.8% | curva_tipo_area 24.1% | lightgbm_k_meses 49.3% | 3s
+  gas       k=12 h=36 corte 2024-01: test  27 | train  272 | error futuro: arps 47.5% | curva_tipo_area 22.3% | lightgbm_k_meses 38.9% | 1s
+
+==============================================================================
+2. RESUMEN (promedio ponderado por pozos entre fechas de corte)
+==============================================================================
+
+  PETROLEO (error en % sobre el volumen FUTURO, meses k+1..h; total = acumulado a h):
+k   h   metodo                                
+3   12  arps              error_futuro_mediano     25.3
+                          sesgo_futuro            -13.3
+                          error_total_mediano      19.2
+                          pct_total_dentro_20      52.6
+                          pozos_test              359.0
+        curva_tipo_area   error_futuro_mediano     29.5
+                          sesgo_futuro             -0.5
+                          error_total_mediano      22.0
+                          pct_total_dentro_20      44.0
+                          cobertura_P10_P90        73.5
+                          pozos_test              359.0
+        lightgbm_k_meses  error_futuro_mediano     29.1
+                          sesgo_futuro             14.3
+                          error_total_mediano      21.2
+                          pct_total_dentro_20      48.7
+                          cobertura_P10_P90        52.6
+                          pozos_test              359.0
+    24  arps              error_futuro_mediano     25.6
+                          sesgo_futuro            -11.8
+                          error_total_mediano      22.1
+                          pct_total_dentro_20      49.3
+                          pozos_test              359.0
+        curva_tipo_area   error_futuro_mediano     30.8
+                          sesgo_futuro              2.7
+                          error_total_mediano      25.8
+                          pct_total_dentro_20      37.3
+                          cobertura_P10_P90        71.6
+                          pozos_test              359.0
+        lightgbm_k_meses  error_futuro_mediano     24.9
+                          sesgo_futuro             10.4
+                          error_total_mediano      21.4
+                          pct_total_dentro_20      46.8
+                          cobertura_P10_P90        55.2
+                          pozos_test              359.0
+    36  arps              error_futuro_mediano     27.8
+                          sesgo_futuro            -11.7
+                          error_total_mediano      23.9
+                          pct_total_dentro_20      45.7
+                          pozos_test              359.0
+        curva_tipo_area   error_futuro_mediano     36.1
+                          sesgo_futuro              5.3
+                          error_total_mediano      31.5
+                          pct_total_dentro_20      34.3
+                          cobertura_P10_P90        71.3
+                          pozos_test              359.0
+        lightgbm_k_meses  error_futuro_mediano     28.5
+                          sesgo_futuro             11.4
+                          error_total_mediano      24.6
+                          pct_total_dentro_20      40.4
+                          cobertura_P10_P90        51.8
+                          pozos_test              359.0
+6   12  arps              error_futuro_mediano     19.5
+                          sesgo_futuro             -9.8
+                          error_total_mediano       8.1
+                          pct_total_dentro_20      85.6
+                          pozos_test              263.0
+        curva_tipo_area   error_futuro_mediano     22.3
+                          sesgo_futuro              5.8
+                          error_total_mediano       9.0
+                          pct_total_dentro_20      85.9
+                          cobertura_P10_P90        73.4
+                          pozos_test              263.0
+        lightgbm_k_meses  error_futuro_mediano     19.1
+                          sesgo_futuro             12.2
+                          error_total_mediano       7.5
+                          pct_total_dentro_20      87.1
+                          cobertura_P10_P90        58.2
+                          pozos_test              263.0
+    24  arps              error_futuro_mediano     36.5
+                          sesgo_futuro            -23.0
+                          error_total_mediano      21.4
+                          pct_total_dentro_20      49.4
+                          pozos_test              263.0
+        curva_tipo_area   error_futuro_mediano     22.8
+                          sesgo_futuro              9.3
+                          error_total_mediano      13.9
+                          pct_total_dentro_20      66.2
+                          cobertura_P10_P90        73.0
+                          pozos_test              263.0
+        lightgbm_k_meses  error_futuro_mediano     21.2
+                          sesgo_futuro              8.5
+                          error_total_mediano      12.7
+                          pct_total_dentro_20      69.6
+                          cobertura_P10_P90        52.5
+                          pozos_test              263.0
+    36  arps              error_futuro_mediano     44.2
+                          sesgo_futuro            -29.6
+                          error_total_mediano      27.9
+                          pct_total_dentro_20      36.5
+                          pozos_test              263.0
+        curva_tipo_area   error_futuro_mediano     22.4
+                          sesgo_futuro             12.5
+                          error_total_mediano      16.1
+                          pct_total_dentro_20      59.7
+                          cobertura_P10_P90        73.4
+                          pozos_test              263.0
+        lightgbm_k_meses  error_futuro_mediano     25.9
+                          sesgo_futuro             12.0
+                          error_total_mediano      17.1
+                          pct_total_dentro_20      57.8
+                          cobertura_P10_P90        55.1
+                          pozos_test              263.0
+12  24  arps              error_futuro_mediano     24.9
+                          sesgo_futuro            -23.6
+                          error_total_mediano       8.0
+                          pct_total_dentro_20      86.5
+                          pozos_test              311.0
+        curva_tipo_area   error_futuro_mediano     18.6
+                          sesgo_futuro              3.8
+                          error_total_mediano       6.6
+                          pct_total_dentro_20      91.6
+                          cobertura_P10_P90        78.1
+                          pozos_test              311.0
+        lightgbm_k_meses  error_futuro_mediano     16.4
+                          sesgo_futuro              0.3
+                          error_total_mediano       5.5
+                          pct_total_dentro_20      95.2
+                          cobertura_P10_P90        58.5
+                          pozos_test              311.0
+    36  arps              error_futuro_mediano     32.6
+                          sesgo_futuro            -29.1
+                          error_total_mediano      13.7
+                          pct_total_dentro_20      65.6
+                          pozos_test              311.0
+        curva_tipo_area   error_futuro_mediano     20.8
+                          sesgo_futuro              8.5
+                          error_total_mediano       9.6
+                          pct_total_dentro_20      82.3
+                          cobertura_P10_P90        81.4
+                          pozos_test              311.0
+        lightgbm_k_meses  error_futuro_mediano     19.2
+                          sesgo_futuro              5.1
+                          error_total_mediano       8.7
+                          pct_total_dentro_20      84.9
+                          cobertura_P10_P90        57.9
+                          pozos_test              311.0
+
+  GAS (error en % sobre el volumen FUTURO, meses k+1..h; total = acumulado a h):
+k   h   metodo                                
+3   12  arps              error_futuro_mediano     32.9
+                          sesgo_futuro            -25.8
+                          error_total_mediano      26.5
+                          pct_total_dentro_20      42.1
+                          pozos_test              133.0
+        curva_tipo_area   error_futuro_mediano     41.7
+                          sesgo_futuro             19.8
+                          error_total_mediano      33.0
+                          pct_total_dentro_20      36.1
+                          cobertura_P10_P90        75.9
+                          pozos_test              133.0
+        lightgbm_k_meses  error_futuro_mediano     26.6
+                          sesgo_futuro             34.0
+                          error_total_mediano      21.2
+                          pct_total_dentro_20      51.9
+                          cobertura_P10_P90        53.4
+                          pozos_test              133.0
+    24  arps              error_futuro_mediano     37.6
+                          sesgo_futuro            -41.2
+                          error_total_mediano      32.5
+                          pct_total_dentro_20      33.1
+                          pozos_test              133.0
+        curva_tipo_area   error_futuro_mediano     47.5
+                          sesgo_futuro             13.1
+                          error_total_mediano      44.4
+                          pct_total_dentro_20      28.6
+                          cobertura_P10_P90        82.0
+                          pozos_test              133.0
+        lightgbm_k_meses  error_futuro_mediano     34.1
+                          sesgo_futuro             21.3
+                          error_total_mediano      31.2
+                          pct_total_dentro_20      41.4
+                          cobertura_P10_P90        66.2
+                          pozos_test              133.0
+    36  arps              error_futuro_mediano     38.9
+                          sesgo_futuro            -45.3
+                          error_total_mediano      36.2
+                          pct_total_dentro_20      29.3
+                          pozos_test              133.0
+        curva_tipo_area   error_futuro_mediano     49.2
+                          sesgo_futuro             18.2
+                          error_total_mediano      46.1
+                          pct_total_dentro_20      23.3
+                          cobertura_P10_P90        82.7
+                          pozos_test              133.0
+        lightgbm_k_meses  error_futuro_mediano     34.9
+                          sesgo_futuro              7.3
+                          error_total_mediano      32.9
+                          pct_total_dentro_20      36.8
+                          cobertura_P10_P90        75.9
+                          pozos_test              133.0
+6   12  arps              error_futuro_mediano     26.0
+                          sesgo_futuro            -25.8
+                          error_total_mediano      11.7
+                          pct_total_dentro_20      65.4
+                          pozos_test              153.0
+        curva_tipo_area   error_futuro_mediano     27.8
+                          sesgo_futuro              2.3
+                          error_total_mediano      13.5
+                          pct_total_dentro_20      66.7
+                          cobertura_P10_P90        76.5
+                          pozos_test              153.0
+        lightgbm_k_meses  error_futuro_mediano     29.0
+                          sesgo_futuro             27.6
+                          error_total_mediano      13.0
+                          pct_total_dentro_20      67.3
+                          cobertura_P10_P90        56.2
+                          pozos_test              153.0
+    24  arps              error_futuro_mediano     32.6
+                          sesgo_futuro            -41.3
+                          error_total_mediano      22.6
+                          pct_total_dentro_20      47.1
+                          pozos_test              153.0
+        curva_tipo_area   error_futuro_mediano     25.9
+                          sesgo_futuro             -7.7
+                          error_total_mediano      18.9
+                          pct_total_dentro_20      60.1
+                          cobertura_P10_P90        81.7
+                          pozos_test              153.0
+        lightgbm_k_meses  error_futuro_mediano     24.4
+                          sesgo_futuro             11.1
+                          error_total_mediano      17.7
+                          pct_total_dentro_20      56.2
+                          cobertura_P10_P90        61.4
+                          pozos_test              153.0
+    36  arps              error_futuro_mediano     38.7
+                          sesgo_futuro            -47.4
+                          error_total_mediano      28.8
+                          pct_total_dentro_20      36.6
+                          pozos_test              153.0
+        curva_tipo_area   error_futuro_mediano     25.5
+                          sesgo_futuro             -9.3
+                          error_total_mediano      20.5
+                          pct_total_dentro_20      55.6
+                          cobertura_P10_P90        81.7
+                          pozos_test              153.0
+        lightgbm_k_meses  error_futuro_mediano     26.5
+                          sesgo_futuro             -7.8
+                          error_total_mediano      20.1
+                          pct_total_dentro_20      49.7
+                          cobertura_P10_P90        67.3
+                          pozos_test              153.0
+12  24  arps              error_futuro_mediano     28.7
+                          sesgo_futuro             -9.4
+                          error_total_mediano       9.9
+                          pct_total_dentro_20      73.2
+                          pozos_test              123.0
+        curva_tipo_area   error_futuro_mediano     18.0
+                          sesgo_futuro              0.7
+                          error_total_mediano       7.4
+                          pct_total_dentro_20      81.3
+                          cobertura_P10_P90        82.1
+                          pozos_test              123.0
+        lightgbm_k_meses  error_futuro_mediano     23.3
+                          sesgo_futuro             20.2
+                          error_total_mediano       9.3
+                          pct_total_dentro_20      75.6
+                          cobertura_P10_P90        64.2
+                          pozos_test              123.0
+    36  arps              error_futuro_mediano     35.6
+                          sesgo_futuro            -13.6
+                          error_total_mediano      18.2
+                          pct_total_dentro_20      55.3
+                          pozos_test              123.0
+        curva_tipo_area   error_futuro_mediano     30.1
+                          sesgo_futuro             -2.1
+                          error_total_mediano      15.5
+                          pct_total_dentro_20      57.7
+                          cobertura_P10_P90        70.7
+                          pozos_test              123.0
+        lightgbm_k_meses  error_futuro_mediano     42.6
+                          sesgo_futuro              7.6
+                          error_total_mediano      22.0
+                          pct_total_dentro_20      45.5
+                          cobertura_P10_P90        55.3
+                          pozos_test              123.0
+
+==============================================================================
+3. VALOR DE LA INFORMACIÓN: error del acumulado a 12 y 24 meses según cuántos meses ya produjo el pozo
+==============================================================================
+  k = 0 corresponde a la Tarea A (antes de producir): test final estricto, ensamble → petróleo 26,6% | gas 28,7% (error en Q12).
+
+==============================================================================
+2b. RESUMEN CORREGIDO (promedio ponderado por pozos)
+==============================================================================
+
+  ERROR SOBRE EL VOLUMEN FUTURO (%):
+metodo          arps  curva_tipo_area  lightgbm_k_meses
+fluido   k  h                                          
+gas      3  12  32.9             41.7              26.6
+            24  37.6             47.5              34.1
+            36  38.9             49.2              34.9
+         6  12  26.0             27.8              29.0
+            24  32.6             25.9              24.4
+            36  38.7             25.5              26.5
+         12 24  28.7             18.0              23.3
+            36  35.6             30.1              42.6
+petroleo 3  12  25.3             29.5              29.1
+            24  25.6             30.8              24.9
+            36  27.8             36.1              28.5
+         6  12  19.5             22.3              19.1
+            24  36.5             22.8              21.2
+            36  44.2             22.4              25.9
+         12 24  24.9             18.6              16.4
+            36  32.6             20.8              19.2
+
+  ERROR SOBRE EL ACUMULADO TOTAL (%):
+metodo          arps  curva_tipo_area  lightgbm_k_meses
+fluido   k  h                                          
+gas      3  12  26.5             33.0              21.2
+            24  32.5             44.4              31.2
+            36  36.2             46.1              32.9
+         6  12  11.7             13.5              13.0
+            24  22.6             18.9              17.7
+            36  28.8             20.5              20.1
+         12 24   9.9              7.4               9.3
+            36  18.2             15.5              22.0
+petroleo 3  12  19.2             22.0              21.2
+            24  22.1             25.8              21.4
+            36  23.9             31.5              24.6
+         6  12   8.1              9.0               7.5
+            24  21.4             13.9              12.7
+            36  27.9             16.1              17.1
+         12 24   8.0              6.6               5.5
+            36  13.7              9.6               8.7
+
+  SESGO DEL VOLUMEN FUTURO (%):
+metodo          arps  curva_tipo_area  lightgbm_k_meses
+fluido   k  h                                          
+gas      3  12 -25.8             19.8              34.0
+            24 -41.2             13.1              21.3
+            36 -45.3             18.2               7.3
+         6  12 -25.8              2.3              27.6
+            24 -41.3             -7.7              11.1
+            36 -47.4             -9.3              -7.8
+         12 24  -9.4              0.7              20.2
+            36 -13.6             -2.1               7.6
+petroleo 3  12 -13.3             -0.5              14.3
+            24 -11.8              2.7              10.4
+            36 -11.7              5.3              11.4
+         6  12  -9.8              5.8              12.2
+            24 -23.0              9.3               8.5
+            36 -29.6             12.5              12.0
+         12 24 -23.6              3.8               0.3
+            36 -29.1              8.5               5.1
+
+  COBERTURA P10–P90 (%):
+metodo          curva_tipo_area  lightgbm_k_meses
+fluido   k  h                                    
+gas      3  12             75.9              53.4
+            24             82.0              66.2
+            36             82.7              75.9
+         6  12             76.5              56.2
+            24             81.7              61.4
+            36             81.7              67.3
+         12 24             82.1              64.2
+            36             70.7              55.3
+petroleo 3  12             73.5              52.6
+            24             71.6              55.2
+            36             71.3              51.8
+         6  12             73.4              58.2
+            24             73.0              52.5
+            36             73.4              55.1
+         12 24             78.1              58.5
+            36             81.4              57.9
+
+==============================================================================
+3. VALOR DE LA INFORMACIÓN: error del acumulado total según meses ya producidos (mejor método)
+==============================================================================
+  k = 0 es la Tarea A (antes de producir): petróleo 26,6% | gas 28,7% (error en Q12, test final estricto).
+k              3     6     12
+fluido   h                   
+gas      12  21.2  11.7   NaN
+         24  31.2  17.7   7.4
+         36  32.9  20.1  15.5
+petroleo 12  19.2   7.5   NaN
+         24  21.4  12.7   5.5
+         36  23.9  16.1   8.7
+
+  método ganador en cada caso:
+k                          3                 6                 12
+fluido   h                                                       
+gas      12  lightgbm_k_meses              arps               NaN
+         24  lightgbm_k_meses  lightgbm_k_meses   curva_tipo_area
+         36  lightgbm_k_meses  lightgbm_k_meses   curva_tipo_area
+petroleo 12              arps  lightgbm_k_meses               NaN
+         24  lightgbm_k_meses  lightgbm_k_meses  lightgbm_k_meses
+         36              arps   curva_tipo_area  lightgbm_k_meses

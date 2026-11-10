@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaca Muerta, pozo a pozo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: columna de lectura de ~68ch; las figuras se ensanchan hasta 1000px; cada capítulo abre con su número y una franja de estratos */
+:root {
+  --bg: #f4f5f3;
+  --surface: #fcfcfb;
+  --ink: #13181b;
+  --ink-2: #4a5257;
+  --muted: #747b80;
+  --rule: #dfe2df;
+  --axis: #c4c7c3;
+  --accent: #1d5d8a;
+  --strata-1: #e6e9e5;
+  --strata-2: #d9ded9;
+  --strata-hi: #1d5d8a;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --pos: #e34948;
+  --neg: #2a78d6;
+  --muted-bar: #b7bcb8;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --ui: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1113; --surface: #161a1c; --ink: #eceeed; --ink-2: #c0c5c7; --muted: #8d9498;
+    --rule: #293033; --axis: #3c4346; --accent: #7db2de;
+    --strata-1: #1c2224; --strata-2: #242c2f; --strata-hi: #3f87c4;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --pos: #e66767; --neg: #3987e5; --muted-bar: #4a5154;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1113; --surface: #161a1c; --ink: #eceeed; --ink-2: #c0c5c7; --muted: #8d9498;
+  --rule: #293033; --axis: #3c4346; --accent: #7db2de;
+  --strata-1: #1c2224; --strata-2: #242c2f; --strata-hi: #3f87c4;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --pos: #e66767; --neg: #3987e5; --muted-bar: #4a5154;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.62; }
+.page { max-width: 1000px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 96px; display: flex; flex-direction: column; gap: 56px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prose { max-width: 68ch; display: flex; flex-direction: column; gap: 14px; }
+.prose p, .prose ul, .prose ol { margin: 0; }
+.prose ul, .prose ol { padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.5rem, 7vw, 4.4rem); font-weight: 800; font-stretch: 118%; line-height: 1.02; letter-spacing: -0.015em; }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 750; font-stretch: 112%; line-height: 1.12; }
+h3 { font-size: 1.05rem; font-weight: 650; font-stretch: 104%; line-height: 1.3; }
+.eyebrow { font-family: var(--ui); font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.22rem; line-height: 1.5; color: var(--ink-2); max-width: 60ch; margin: 0; }
+.mono { font-family: var(--mono); font-size: 0.88em; }
+
+header.hero { display: flex; flex-direction: column; gap: 18px; }
+.strata-band { display: grid; grid-template-columns: repeat(6, 1fr); height: 10px; border-radius: 3px; overflow: hidden; max-width: 360px; }
+.strata-band span:nth-child(odd) { background: var(--strata-1); }
+.strata-band span:nth-child(even) { background: var(--strata-2); }
+.strata-band span:last-child { background: var(--strata-hi); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tile .n { font-family: var(--display); font-weight: 750; font-stretch: 110%; font-size: 2.3rem; line-height: 1; }
+.tile .d { font-family: var(--ui); font-size: 13.5px; line-height: 1.42; color: var(--ink-2); }
+
+section.chapter { display: flex; flex-direction: column; gap: 22px; }
+.chap-head { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--rule); padding-top: 22px; }
+.chap-head .num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+
+.summary { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0; max-width: 72ch; }
+.summary li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.summary li:first-child { border-top: 1px solid var(--rule); }
+.summary .k { font-family: var(--ui); font-size: 13px; font-weight: 650; color: var(--muted); letter-spacing: 0.02em; padding-top: 3px; }
+@media (max-width: 560px) { .summary li { grid-template-columns: 1fr; gap: 4px; } }
+
+.fig { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.fig .sub { font-family: var(--ui); font-size: 13px; color: var(--muted); margin: 0; line-height: 1.45; }
+.fig .note { font-family: var(--ui); font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.45; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.panel { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.panel h4 { margin: 0; font-family: var(--ui); font-size: 13.5px; font-weight: 650; color: var(--ink-2); }
+.chart { width: 100%; min-width: 0; }
+.chart svg { display: block; overflow: visible; }
+svg text { font-family: var(--ui); }
+svg .tick { font-size: 11.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+svg .endlab { font-size: 12.5px; fill: var(--ink-2); }
+svg .endval { font-size: 12.5px; fill: var(--ink); font-weight: 650; }
+svg .anno { font-size: 11.5px; fill: var(--ink-2); }
+svg .hit { fill: transparent; }
+svg .hit:focus { outline: none; stroke: var(--ink); stroke-width: 1.5; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: var(--ui); font-size: 13px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+.legend i.sq { height: 10px; width: 10px; border-radius: 3px; }
+
+.bars { display: flex; flex-direction: column; gap: 2px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) 3.8rem; gap: 10px; align-items: center; font-family: var(--ui); font-size: 13.5px; padding-block: 4px; border-radius: 4px; }
+.bar-row:hover { background: var(--strata-1); }
+.bar-row .lab { color: var(--ink-2); line-height: 1.25; min-width: 0; }
+.bar-row .lab.strong { color: var(--ink); font-weight: 650; }
+.track { position: relative; height: 14px; }
+.bar { position: absolute; top: 0; height: 14px; border-radius: 0 4px 4px 0; }
+.bar.neg { border-radius: 4px 0 0 4px; }
+.zero { position: absolute; top: -5px; bottom: -5px; width: 1px; background: var(--axis); }
+.bar-row .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+@media (max-width: 560px) { .bar-row { grid-template-columns: minmax(0, 8.8rem) minmax(0, 1fr) 3.4rem; font-size: 12.5px; } }
+
+details { font-family: var(--ui); font-size: 13.5px; }
+details summary { cursor: pointer; color: var(--accent); font-weight: 600; width: fit-content; }
+.tblwrap { overflow-x: auto; margin-top: 10px; }
+table { border-collapse: collapse; font-family: var(--ui); font-size: 13.5px; font-variant-numeric: tabular-nums; min-width: 100%; }
+th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+
+.column { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 18px; align-items: stretch; }
+.strat { display: flex; flex-direction: column; border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); }
+.strat div { flex: 1; min-height: 34px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+.strat div:nth-child(odd) { background: var(--strata-1); }
+.strat div:nth-child(even) { background: var(--strata-2); }
+.strat div.hi { background: var(--strata-hi); color: #ffffff; font-weight: 500; }
+.strat-tbl td, .strat-tbl th { white-space: normal; }
+@media (max-width: 520px) { .column { grid-template-columns: 4.6rem minmax(0, 1fr); gap: 12px; } }
+
+.lessons { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.lesson { border-top: 2px solid var(--ink); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lesson h3 { font-size: 1rem; }
+.lesson p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+
+dl.gloss { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 10px 18px; margin: 0; max-width: 78ch; }
+dl.gloss dt { font-family: var(--ui); font-weight: 650; font-size: 14.5px; }
+dl.gloss dd { margin: 0; font-size: 15.5px; color: var(--ink-2); }
+@media (max-width: 560px) { dl.gloss { grid-template-columns: 1fr; gap: 2px 0; } dl.gloss dd { margin-bottom: 10px; } }
+
+.byline { font-family: var(--ui); font-size: 14.5px; color: var(--ink-2); margin: 0; }
+.byline strong { color: var(--ink); font-weight: 650; }
+.author-note { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; max-width: 72ch; }
+.author-note p { margin: 0; }
+.contact { display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--ui); font-size: 14px; overflow-wrap: anywhere; }
+footer { font-family: var(--ui); font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+#tip { position: fixed; z-index: 30; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--ui); font-size: 12.5px; line-height: 1.4; padding: 7px 10px; border-radius: 6px; max-width: 280px; white-space: pre-line; }
+@media (prefers-reduced-motion: no-preference) { .bar { transition: width .3s ease; } }
+</style>
+
+<div id="tip" hidden></div>
+<main class="page">
+
+<header class="hero">
+  <div class="strata-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="eyebrow">Análisis independiente · datos abiertos de la Secretaría de Energía · noviembre de 2026</p>
+  <h1>Vaca Muerta, pozo a pozo</h1>
+  <p class="lede">Cuánto va a producir un pozo de shale, antes de perforarlo y durante sus primeros meses, usando solo datos públicos. Y con qué error real, medido sobre pozos que los modelos nunca vieron.</p>
+  <p class="byline">Por <strong>Joaquín Federico Emanuel Sánchez</strong> · Fowren Analytics (proyecto personal) · Jujuy, Argentina</p>
+  <div class="tiles">
+    <div class="tile"><span class="n">26,6 %</span><span class="d">Error mediano del petróleo del primer año, estimado antes de producir, en 370 pozos de 2024–2025.</span></div>
+    <div class="tile"><span class="n">5,4 %</span><span class="d">El mismo error cuando el pozo ya lleva seis meses produciendo.</span></div>
+    <div class="tile"><span class="n">81 %</span><span class="d">Pozos que cayeron dentro del rango P10–P90 calibrado. El objetivo era 80 %.</span></div>
+    <div class="tile"><span class="n">−23 %</span><span class="d">Caída del petróleo del primer año por metro de rama horizontal entre 2020 y 2025.</span></div>
+  </div>
+</header>
+
+<aside class="author-note" aria-labelledby="h-nota">
+  <span class="eyebrow" id="h-nota">Nota del autor</span>
+  <p>Este es un trabajo prototipo. La idea surgió al ver una entrevista al CEO de YPF, en la que contaba que la empresa necesita muchos analistas de datos especializados en machine learning y deep learning, porque genera muchísimos datos para analizar.</p>
+  <p>Lo hice para presentárselo a YPF y mostrar que el machine learning y las redes neuronales pueden encontrar información que un análisis estadístico tradicional no muestra. Usa solo datos públicos de la Secretaría de Energía y no tiene ningún dato interno de una empresa. Fowren Analytics es el nombre de mi proyecto personal, no una empresa constituida.</p>
+  <div class="contact">
+    <a href="mailto:inteligenciajoa@gmail.com">inteligenciajoa@gmail.com</a>
+    <a href="https://www.linkedin.com/in/joaquin-f-e-sanchez-97a121290">LinkedIn</a>
+    <a href="tel:+5492966446149">+54 9 2966 44-6149</a>
+  </div>
+</aside>
+
+<section class="chapter" aria-labelledby="h-resumen">
+  <div class="chap-head"><span class="num">Resumen</span><h2 id="h-resumen">Seis resultados</h2></div>
+  <ul class="summary">
+    <li><span class="k">Antes de producir</span><span>Para pozos horizontales de 2024–2025, el modelo estima el petróleo del primer año (Q12) con un error mediano de 26,6 %, contra 29,6 % y 34,3 % de dos líneas base. Cada estimación viene con un rango P10–P90 que contuvo al 81 % de los pozos reales.</span></li>
+    <li><span class="k">Con producción</span><span>Con tres meses de historia el error del primer año baja a 18 %, y con seis meses a 5,4 %. Para el acumulado a tres años hacen falta unos doce meses de historia para quedar en 7 %.</span></li>
+    <li><span class="k">Mejor método</span><span>Ningún método gana en todos los casos. El promedio de cuatro (curva de Arps, curva tipo del área, gradient boosting y una red neuronal) es el más preciso, porque sus sesgos van en direcciones opuestas y se compensan.</span></li>
+    <li><span class="k">Cómo se mide</span><span>El mismo modelo da un R² de 0,76 si el test intercala pozos de todas las épocas y de 0,16 si el test son los pozos más nuevos. El error porcentual pasa de 23 % a 26 %. Para decidir dónde y cómo perforar, la segunda medición es la que vale.</span></li>
+    <li><span class="k">Tecnología</span><span>Desde 2014 las ramas pasaron de 1.100 m a 3.000 m y las etapas de fractura de 14 a 51. El petróleo del primer año por pozo se estancó desde 2021, y el petróleo por metro de rama cayó 23 % desde su máximo de 2020.</span></li>
+    <li><span class="k">Geología</span><span>Con todo lo demás fijo, colocar la rama en la base de la formación (unidad U1, el intervalo más rico en materia orgánica) se asocia con cerca de 10 % más petróleo que hacerlo en la unidad siguiente (U2).</span></li>
+  </ul>
+</section>
+
+<section class="chapter" aria-labelledby="h-datos">
+  <div class="chap-head"><span class="num">01</span><h2 id="h-datos">Los datos</h2></div>
+  <div class="prose">
+    <p>Todo sale de cuatro conjuntos públicos de la Secretaría de Energía: la producción mensual de cada pozo (Capítulo IV), los datos de fractura hidráulica (Adjunto IV), las trayectorias de los pozos de Vaca Muerta y el padrón de pozos. Juntos suman <strong>17,7 millones de registros mensuales</strong> de 85.883 pozos del país entre enero de 2006 y septiembre de 2026.</p>
+    <p>El universo de modelado son <strong>3.300 pozos no convencionales de Vaca Muerta</strong> que arrancaron desde 2006, de los cuales 2.703 son horizontales con rama de al menos 500 m. El 88,7 % tiene datos de fractura, el 47 % trayectoria completa y prácticamente todos tienen coordenadas.</p>
+    <p>Antes de modelar se corrigieron errores de carga con reglas explícitas y registradas: coordenadas con latitud y longitud invertidas, presiones de bombeo imposibles (hasta 209.641 psi, cuando lo típico ronda 11.500), profundidades de cientos de kilómetros, fracturas con fecha futura y días de producción mayores a 31. El último mes del dataset, todavía incompleto, se descartó.</p>
+    <p>Las unidades se verificaron contra las cifras públicas: la suma de todos los pozos da 642 mil barriles diarios de petróleo en 2006, un piso de 488 mil en 2017 y 803 mil en 2025. Vaca Muerta aportó 502 mil barriles diarios en 2025, el 62 % del país.</p>
+  </div>
+</section>
+
+<section class="chapter" aria-labelledby="h-cambio">
+  <div class="chap-head"><span class="num">02</span><h2 id="h-cambio">Qué cambió en Vaca Muerta</h2></div>
+  <div class="prose">
+    <p>Cada año los pozos se perforan más largos y se fracturan más fuerte. Esa deriva tecnológica es el principal desafío para cualquier modelo que aprenda del pasado: un pozo de 2025 se parece poco a uno de 2016.</p>
+  </div>
+  <figure class="fig">
+    <h3>Las ramas se triplicaron y las etapas se cuadruplicaron desde 2014</h3>
+    <p class="sub">Pozos horizontales de Vaca Muerta, mediana por año de fractura. 2026 incluye hasta septiembre.</p>
+    <div class="grid3">
+      <div class="panel"><h4>Largo de rama (m)</h4><div class="chart" id="c-rama"></div></div>
+      <div class="panel"><h4>Etapas de fractura</h4><div class="chart" id="c-etapas"></div></div>
+      <div class="panel"><h4>Arena por metro de rama (t/m)</h4><div class="chart" id="c-arena"></div></div>
+    </div>
+    <details><summary>Ver los datos</summary><div class="tblwrap"><table>
+      <thead><tr><th>Año</th><th>Pozos</th><th>Rama (m)</th><th>Etapas</th><th>Espaciado (m)</th><th>Arena (t/m)</th></tr></thead>
+      <tbody id="t-tec"></tbody></table></div></details>
+  </figure>
+
+  <figure class="fig">
+    <h3>Más rama, pero menos petróleo por metro desde 2020</h3>
+    <p class="sub">Pozos petroleros de Vaca Muerta, mediana por año de arranque. Q12 = petróleo acumulado en los primeros 12 meses.</p>
+    <div class="grid2">
+      <div class="panel"><h4>Q12 por pozo (mil m³)</h4><div class="chart" id="c-q12"></div></div>
+      <div class="panel"><h4>Q12 por cada 1.000 m de rama (mil m³)</h4><div class="chart" id="c-q12m"></div></div>
+    </div>
+    <p class="note">La caída por metro puede tener varias causas que este análisis no separa todavía: desarrollo en zonas menos productivas, interferencia entre pozos vecinos, pozos más próximos entre sí, restricciones de producción o rendimientos decrecientes de las ramas muy largas.</p>
+    <details><summary>Ver los datos</summary><div class="tblwrap"><table>
+      <thead><tr><th>Año</th><th>Pozos</th><th>Q12 (mil m³)</th><th>Rama (m)</th><th>Q12 por 1.000 m</th></tr></thead>
+      <tbody id="t-prod"></tbody></table></div></details>
+  </figure>
+
+  <figure class="fig">
+    <h3>La rama en la base de la formación rinde más</h3>
+    <p class="sub">Unidades de navegación de Vaca Muerta según el instructivo oficial de la Secretaría de Energía (Res. 319/93), de la base (U1) al techo (U6). Efecto estimado con SHAP sobre el modelo de petróleo, con el resto de las variables fijas.</p>
+    <div class="column">
+      <div class="strat" aria-hidden="true">
+        <div>U6</div><div>U5</div><div>U4</div><div>U3</div><div>U2</div><div class="hi">U1</div>
+      </div>
+      <div class="tblwrap" style="margin:0"><table class="strat-tbl">
+        <thead><tr><th>Unidad</th><th>Parte de la formación</th><th>Pozos</th><th>Efecto en Q12</th></tr></thead>
+        <tbody>
+          <tr><td>U4 a U6</td><td>Vaca Muerta superior</td><td>22</td><td>sin datos suficientes</td></tr>
+          <tr><td>U3</td><td>Medio, parte alta</td><td>41</td><td>sin datos suficientes</td></tr>
+          <tr><td>U2</td><td>Medio, parte baja</td><td>821</td><td>−4,5 %</td></tr>
+          <tr><td><strong>U1</strong></td><td><strong>Inferior, la "cocina"</strong></td><td>772</td><td><strong>+5,1 %</strong></td></tr>
+        </tbody></table></div>
+    </div>
+    <p class="note">La diferencia U1 contra U2 es de unos 10 puntos. El dato solo existe para la mitad de los pozos y la elección de la capa puede estar asociada al área o a la operadora, así que es una pista fuerte para investigar más que una conclusión cerrada. Coincide con la literatura que ubica en el intervalo basal, de 30 a 35 m y con 8 a 10 % de carbono orgánico, los mejores resultados productivos.</p>
+  </figure>
+
+  <div class="prose">
+    <p><strong>El efecto de los pozos vecinos.</strong> En la correlación simple, los pozos con más vecinos previos cerca producen <em>más</em>. Es una confusión: esos pozos están en las mejores zonas y son más recientes. Dentro del modelo, con área y año fijos, el signo se da vuelta: más lejos del pozo previo más cercano, más petróleo. El efecto es chico, del orden del 2 %.</p>
+  </div>
+</section>
+
+<section class="chapter" aria-labelledby="h-a">
+  <div class="chap-head"><span class="num">03 · Tarea A</span><h2 id="h-a">Estimar un pozo antes de que produzca</h2></div>
+  <div class="prose">
+    <p>La pregunta es la de la planificación: con la ubicación, la operadora, el diseño de la perforación y la fractura, y lo que produjeron los pozos vecinos, ¿cuánto va a producir este pozo en su primer año?</p>
+    <p>La evaluación final se hizo <strong>una sola vez</strong>, al terminar el desarrollo, sobre 455 pozos que arrancaron entre noviembre de 2024 y octubre de 2025 y que no se usaron para nada antes. El modelo se entrenó solo con pozos cuyo primer año ya se conocía en ese momento, como pasaría en la realidad.</p>
+    <p>La decisión que más mejoró el modelo fue predecir la <strong>producción por metro de rama</strong> y multiplicarla después por el largo planificado. La productividad por metro es mucho más estable en el tiempo que la producción total, así que el modelo dejó de subestimar los pozos nuevos (el sesgo pasó de −11 % a cerca de 0).</p>
+  </div>
+  <figure class="fig">
+    <h3>En petróleo, el modelo le gana a las dos líneas base; en gas empata</h3>
+    <p class="sub">Error mediano del Q12 en el test final. Las líneas base asignan a cada pozo la mediana histórica de su área, total o por metro de rama.</p>
+    <div class="grid2">
+      <div class="panel"><h4>Petróleo · 370 pozos</h4><div class="bars" id="b-a-pet"></div></div>
+      <div class="panel"><h4>Gas · 68 pozos</h4><div class="bars" id="b-a-gas"></div></div>
+    </div>
+    <p class="note">Rango P10–P90 calibrado con el último año de entrenamiento (calibración conformal): contuvo al 81,4 % de los pozos de petróleo, con un P90 2,6 veces mayor que el P10. En gas contuvo al 75 %.</p>
+  </figure>
+
+  <figure class="fig">
+    <h3>El mismo modelo, tres maneras de medirlo</h3>
+    <p class="sub">592 pozos de gas, el universo de la tesis de maestría de referencia (UTDT, 2026), que reporta R² = 0,754. Solo cambia cómo se elige el conjunto de prueba.</p>
+    <div class="grid2">
+      <div class="panel"><h4>R² en escala original</h4><div class="bars" id="b-r2"></div></div>
+      <div class="panel"><h4>Error mediano</h4><div class="bars" id="b-err"></div></div>
+    </div>
+    <p class="note">Con el test intercalado, el modelo predice pozos de 2020 habiendo visto pozos de 2021 a 2024 del mismo yacimiento. El R² sube porque ese test mezcla pozos viejos y chicos con nuevos y grandes, y distinguirlos es fácil. El error porcentual casi no cambia entre las tres mediciones.</p>
+  </figure>
+
+  <figure class="fig">
+    <h3>En 2025 el modelo sobreestimó el núcleo petrolero</h3>
+    <p class="sub">Sesgo del modelo final por yacimiento en el test (yacimientos con al menos 8 pozos). Positivo: los pozos produjeron menos de lo que predecía la historia.</p>
+    <div class="legend"><span><i class="sq" style="background:var(--pos)"></i>Produjeron menos de lo previsto</span><span><i class="sq" style="background:var(--neg)"></i>Produjeron más de lo previsto</span></div>
+    <div class="bars" id="b-area"></div>
+    <p class="note">La Amarga Chica, Loma Colorada y Bajada del Palo Este rindieron entre 30 % y 70 % menos de lo esperado en 2025. Es coherente con la caída de productividad por metro y es la pregunta concreta que este trabajo deja abierta.</p>
+  </figure>
+</section>
+
+<section class="chapter" aria-labelledby="h-b">
+  <div class="chap-head"><span class="num">04 · Tarea B</span><h2 id="h-b">Pronosticar con los primeros meses</h2></div>
+  <div class="prose">
+    <p>Una vez que el pozo empieza a producir, cada mes aporta información. La pregunta pasa a ser: con <em>k</em> meses de historia, ¿cuánto va a acumular a los 12, 24 y 36 meses?</p>
+    <p>La evaluación simula la operación real: en cuatro fechas de corte (enero de 2020, julio de 2021, enero de 2023 y enero de 2024) se pronosticaron los pozos que tenían 3, 6 o 12 meses de historia, usando solo lo observado antes de cada fecha. La métrica principal es el error sobre el volumen futuro, sin contar lo ya producido.</p>
+  </div>
+  <figure class="fig">
+    <h3>Seis meses de producción bastan para estimar el primer año con 5 % de error</h3>
+    <p class="sub">Error mediano del acumulado total según los meses de producción ya observados, con el mejor método en cada caso. El punto hueco en 0 meses es la Tarea A.</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Petróleo</span><span><i style="background:var(--s2)"></i>Gas</span></div>
+    <div class="grid2">
+      <div class="panel"><h4>Acumulado a 12 meses</h4><div class="chart" id="c-vi12"></div></div>
+      <div class="panel"><h4>Acumulado a 36 meses</h4><div class="chart" id="c-vi36"></div></div>
+    </div>
+    <details><summary>Ver los datos</summary><div class="tblwrap"><table>
+      <thead><tr><th>Fluido y horizonte</th><th>0 meses</th><th>3 meses</th><th>6 meses</th><th>12 meses</th></tr></thead>
+      <tbody>
+        <tr><td>Petróleo, 12 meses</td><td>26,6 %</td><td>18,0 %</td><td>5,4 %</td><td>—</td></tr>
+        <tr><td>Petróleo, 24 meses</td><td>—</td><td>19,3 %</td><td>10,8 %</td><td>5,0 %</td></tr>
+        <tr><td>Petróleo, 36 meses</td><td>—</td><td>22,8 %</td><td>13,6 %</td><td>7,2 %</td></tr>
+        <tr><td>Gas, 12 meses</td><td>28,7 %</td><td>19,0 %</td><td>9,7 %</td><td>—</td></tr>
+        <tr><td>Gas, 24 meses</td><td>—</td><td>28,2 %</td><td>13,7 %</td><td>7,0 %</td></tr>
+        <tr><td>Gas, 36 meses</td><td>—</td><td>29,6 %</td><td>16,0 %</td><td>13,0 %</td></tr>
+      </tbody></table></div></details>
+  </figure>
+
+  <figure class="fig">
+    <h3>El promedio de los cuatro métodos es el más preciso</h3>
+    <p class="sub">Error mediano sobre el volumen futuro, promedio de 16 casos (petróleo y gas; 3, 6 y 12 meses de historia; horizontes de 12, 24 y 36 meses).</p>
+    <div class="legend"><span><i class="sq" style="background:var(--s1)"></i>Ensamble</span><span><i class="sq" style="background:var(--s2)"></i>Método individual</span><span><i class="sq" style="background:var(--s3)"></i>Red neuronal</span></div>
+    <div class="bars" id="b-rank"></div>
+    <p class="note">Arps, la curva de declinación clásica, subestima entre 10 % y 47 % y empeora con el horizonte. LightGBM sobreestima entre 5 % y 34 %. Promediados, el sesgo del ensamble en petróleo queda entre −0,1 % y +4,5 %.</p>
+  </figure>
+
+  <div class="prose">
+    <p><strong>La red neuronal.</strong> Es un Transformer preentrenado tapando y reconstruyendo tramos de 145.000 curvas de producción de todo el país, y ajustado después en Vaca Muerta. La primera versión predecía el volumen absoluto de cada mes y perdía contra todo, con un sesgo de −20 % a −47%. La segunda normaliza cada pozo por su propia producción inicial y predice cuántas veces va a crecer el acumulado. Con ese cambio ganó entre 15 y 27 puntos en gas y entre 3 y 10 en petróleo, y pasó a competir con los mejores métodos individuales.</p>
+    <p>El preentrenamiento sobre todo el país ayudó a la primera versión (entre 2 y 18 puntos), pero con el objetivo bien planteado su aporte quedó cerca de cero. Las curvas del país son mayormente de pozos convencionales maduros, que declinan distinto; preentrenar solo con pozos no convencionales es la prueba pendiente.</p>
+  </div>
+</section>
+
+<section class="chapter" aria-labelledby="h-metodo">
+  <div class="chap-head"><span class="num">05</span><h2 id="h-metodo">Cómo se evitó engañarse</h2></div>
+  <div class="prose">
+    <p>Este trabajo continúa uno anterior sobre clasificación de rocas con registros de pozo (concurso FORCE 2020, 118 pozos del Mar del Norte). Las lecciones de ese proyecto se aplicaron acá sin cambios.</p>
+  </div>
+  <div class="lessons">
+    <div class="lesson"><h3>Separar por pozo y por tiempo</h3><p>En FORCE, mezclar filas de un mismo pozo entre entrenamiento y prueba inflaba el acierto 26 puntos. Acá, intercalar pozos en el tiempo infla el R² de 0,16 a 0,76. Todo se evaluó con cortes temporales, con 12 meses de brecha, y aparte dejando afuera yacimientos enteros.</p></div>
+    <div class="lesson"><h3>Desconfiar de los atajos</h3><p>En FORCE, sacar las coordenadas del pozo subió el acierto 20 puntos. Acá, las variables de área sobreajustaban en gas: quitarlas mejoró 12 de 15 pliegues. Cada grupo de variables se evaluó con ablaciones pareadas y varias semillas.</p></div>
+    <div class="lesson"><h3>Normalizar dentro de cada unidad</h3><p>En FORCE, cuantizar cada medición en 9 niveles dentro de cada pozo llevó la red convolucional de 64,8 % a 70,2 %. Acá, normalizar la curva de cada pozo por su propia producción le dio a la red entre 3 y 27 puntos.</p></div>
+    <div class="lesson"><h3>Exigir que el modelo respete la física</h3><p>Con SHAP se verificó que más etapas, más arena y más agua aumenten la producción. El efecto de los pozos vecinos tiene el signo físico correcto solo cuando se controlan área y año.</p></div>
+    <div class="lesson"><h3>Usar el test final una sola vez</h3><p>Los modelos se eligieron con validación cruzada temporal. El test de 2024–2025 se evaluó al final, con el modelo ya congelado. Una variante que dio mejor en ese test se reporta como observación, no como resultado.</p></div>
+    <div class="lesson"><h3>Dar rangos calibrados</h3><p>Un número solo no alcanza para decidir. Los rangos P10–P90 se calibraron con un método conformal y se verificó su cobertura en pozos nuevos: 81 % en petróleo.</p></div>
+  </div>
+</section>
+
+<section class="chapter" aria-labelledby="h-limites">
+  <div class="chap-head"><span class="num">06</span><h2 id="h-limites">Límites y próximos pasos</h2></div>
+  <div class="prose">
+    <ul>
+      <li><strong>Sin datos petrofísicos.</strong> Los registros públicos no traen presión, carbono orgánico ni porosidad. La geología entra solo a través de la ubicación, el área y la capa de navegación.</li>
+      <li><strong>Gas con pocos pozos.</strong> Hay 600 pozos horizontales de gas y la ventana gasífera es muy heterogénea. Cuando un yacimiento excepcional como Fortín de Piedra o Sierra Chata queda fuera del entrenamiento, el modelo lo subestima hasta en un 60 %.</li>
+      <li><strong>Trayectorias incompletas.</strong> La capa de navegación existe para el 47 % de los pozos y para menos de la mitad de los pozos de 2024 en adelante.</li>
+      <li><strong>Próximo análisis.</strong> Separar las causas de la caída de productividad por metro: interferencia entre pozos de un mismo pad, espaciado, manejo de producción y zonas nuevas. Incorporar el mapa de ventanas de fluido de la provincia de Neuquén y preentrenar la red solo con curvas no convencionales.</li>
+      <li><strong>Operación.</strong> El proceso completo se reconstruye desde los datos públicos en alrededor de una hora, así que puede actualizarse cada mes con los pozos nuevos.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" aria-labelledby="h-glos">
+  <div class="chap-head"><span class="num">Glosario</span><h2 id="h-glos">Términos usados</h2></div>
+  <dl class="gloss">
+    <dt>Q12, Q24, Q36</dt><dd>Producción acumulada en los primeros 12, 24 o 36 meses desde el primer mes con producción. Petróleo en metros cúbicos; gas en miles de metros cúbicos.</dd>
+    <dt>Rama horizontal</dt><dd>Tramo horizontal del pozo dentro de la formación, donde se hace la fractura. Hoy mide unos 3.000 m.</dd>
+    <dt>Etapas de fractura</dt><dd>Cantidad de tramos de la rama que se fracturan por separado con agua y arena a alta presión.</dd>
+    <dt>Unidad de navegación</dt><dd>Capa de Vaca Muerta dentro de la cual se colocó la rama horizontal (U1 en la base, U6 en el techo).</dd>
+    <dt>Curva de Arps</dt><dd>Curva de declinación clásica de la industria: el caudal cae siguiendo una hipérbola ajustada a cada pozo.</dd>
+    <dt>Curva tipo</dt><dd>Comportamiento típico de los pozos de un área: cuántas veces crece el acumulado entre un mes y otro.</dd>
+    <dt>P10–P90</dt><dd>Rango dentro del cual se espera que caiga el resultado real en el 80 % de los casos.</dd>
+    <dt>Error mediano</dt><dd>La mitad de los pozos tiene un error porcentual menor que este valor.</dd>
+    <dt>R²</dt><dd>Fracción de la variación entre pozos que el modelo explica. Depende mucho de cuán distintos son los pozos del conjunto de prueba.</dd>
+    <dt>SHAP</dt><dd>Método que descompone cada predicción en el aporte de cada variable, con las demás fijas.</dd>
+  </dl>
+</section>
+
+<footer>
+  <span>Fuentes: Secretaría de Energía de la Nación, datos abiertos en datos.gob.ar — <a href="https://datos.gob.ar/dataset/energia-produccion-petroleo-gas-por-pozo-capitulo-iv">producción por pozo (Capítulo IV)</a>, <a href="https://datos.gob.ar/dataset/energia-datos-fractura-pozos-hidrocarburos-adjunto-iv">fractura (Adjunto IV)</a>, <a href="https://datos.gob.ar/dataset/energia-trayectorias-pozo-vaca-muerta">trayectorias de Vaca Muerta</a>. Tesis de referencia: Fernández Gazzaniga, <a href="https://repositorio.utdt.edu/handle/20.500.13098/14415">Predicción de productividad inicial en pozos de shale gas de Vaca Muerta mediante machine learning</a>, UTDT, 2026.</span>
+  <span>Procesamiento en Python (pandas, LightGBM, PyTorch) sobre Google Colab. Datos de producción hasta septiembre de 2026.</span>
+  <span>Autor: Joaquín Federico Emanuel Sánchez · Fowren Analytics (proyecto personal) · Jujuy, Argentina · <a href="mailto:inteligenciajoa@gmail.com">inteligenciajoa@gmail.com</a> · <a href="https://www.linkedin.com/in/joaquin-f-e-sanchez-97a121290">LinkedIn</a> · <a href="tel:+5492966446149">+54 9 2966 44-6149</a></span>
+</footer>
+</main>
+
+<script>
+const nf = (v, d = 1) => v.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const tip = document.getElementById('tip');
+function showTip(text, x, y) {
+  tip.textContent = text; tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  let left = x + 14, top = y + 14;
+  if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+  if (top + r.height > innerHeight - 8) top = y - r.height - 14;
+  tip.style.left = Math.max(8, left) + 'px'; tip.style.top = Math.max(8, top) + 'px';
+}
+document.addEventListener('pointermove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (t) showTip(t.dataset.tip, e.clientX, e.clientY); else tip.hidden = true;
+});
+document.addEventListener('focusin', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (t) { const r = t.getBoundingClientRect(); showTip(t.dataset.tip, r.right, r.top); }
+});
+document.addEventListener('focusout', () => { tip.hidden = true; });
+
+function bars(id, rows, { min = 0, max, fmt = v => nf(v) + ' %' } = {}) {
+  const el = document.getElementById(id);
+  const span = max - min, zp = (0 - min) / span * 100;
+  rows.forEach(r => {
+    const row = document.createElement('div'); row.className = 'bar-row'; row.tabIndex = 0;
+    row.dataset.tip = r.tip || (r.label + ': ' + fmt(r.value));
+    const lab = document.createElement('div'); lab.className = 'lab' + (r.strong ? ' strong' : ''); lab.textContent = r.label;
+    const tr = document.createElement('div'); tr.className = 'track';
+    if (min < 0) { const z = document.createElement('div'); z.className = 'zero'; z.style.left = zp + '%'; tr.appendChild(z); }
+    const b = document.createElement('div'); b.className = 'bar' + (r.value < 0 ? ' neg' : '');
+    const w = Math.abs(r.value) / span * 100;
+    b.style.left = (r.value < 0 ? zp - w : (min < 0 ? zp : 0)) + '%';
+    b.style.width = w + '%';
+    b.style.background = 'var(' + (r.color || '--s1') + ')';
+    tr.appendChild(b);
+    const v = document.createElement('div'); v.className = 'val'; v.textContent = fmt(r.value);
+    row.append(lab, tr, v); el.appendChild(row);
+  });
+}
+
+function lineChart(id, cfg) {
+  const el = document.getElementById(id);
+  let lastW = 0;
+  const draw = () => {
+    const W = Math.round(el.clientWidth);
+    if (!W || W === lastW) return; lastW = W;
+    const narrow = W < 300;
+    const H = cfg.height || 190;
+    const m = { l: cfg.ml || 40, r: cfg.mr || (narrow ? 44 : 56), t: 18, b: 26 };
+    const [x0, x1] = cfg.xDomain, [y0, y1] = cfg.yDomain;
+    const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+    const Y = v => m.t + (1 - (v - y0) / (y1 - y0)) * (H - m.t - m.b);
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.aria)}">`;
+    cfg.yTicks.forEach(t => {
+      s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" style="stroke:var(${t === y0 ? '--axis' : '--rule'});stroke-width:1"/>`;
+      s += `<text x="${m.l - 7}" y="${Y(t) + 4}" text-anchor="end" class="tick">${esc(cfg.yFmt(t))}</text>`;
+    });
+    cfg.xTicks.forEach(t => { s += `<text x="${X(t)}" y="${H - 6}" text-anchor="middle" class="tick">${esc(cfg.xFmt(t))}</text>`; });
+    const ends = [];
+    cfg.series.forEach(se => {
+      const pts = se.pts;
+      s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p.x).toFixed(1) + ' ' + Y(p.y).toFixed(1)).join(' ')}" style="fill:none;stroke:var(${se.color});stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>`;
+      pts.forEach(p => {
+        const h = p.hollow;
+        s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4" style="fill:var(${h ? '--surface' : se.color});stroke:var(${h ? se.color : '--surface'});stroke-width:2"/>`;
+      });
+      const last = pts[pts.length - 1];
+      ends.push({ x: X(last.x), y: Y(last.y), text: se.endText(last.y) });
+    });
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    ends.forEach(e => { s += `<text x="${e.x + 8}" y="${e.y + 4}" class="endval">${esc(e.text)}</text>`; });
+    (cfg.annos || []).forEach(a => { s += `<text x="${X(a.x)}" y="${Y(a.y) - 10}" text-anchor="middle" class="anno">${esc(a.text)}</text>`; });
+    cfg.series.forEach(se => se.pts.forEach(p => {
+      s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="12" class="hit" tabindex="0" data-tip="${esc(se.name + '\n' + cfg.tipX(p.x) + ': ' + cfg.tipY(p.y) + (p.note ? '\n' + p.note : ''))}"/>`;
+    }));
+    el.innerHTML = s + '</svg>';
+  };
+  draw();
+  new ResizeObserver(draw).observe(el);
+}
+
+/* ---------- Tecnología ---------- */
+const TEC = [
+  [2014, 15, 1112.9, 14, 81.8, 2.57], [2015, 46, 1244.4, 15, 77.4, 2.84], [2016, 104, 1412.6, 18, 78.8, 2.87],
+  [2017, 133, 1650.0, 22, 78.0, 2.77], [2018, 170, 2006.5, 27, 78.3, 2.99], [2019, 183, 2207.0, 32, 69.4, 3.65],
+  [2020, 80, 2326.5, 32, 65.6, 3.59], [2021, 243, 2551.0, 38, 65.9, 3.46], [2022, 285, 2584.0, 41, 62.6, 3.63],
+  [2023, 334, 2764.0, 44, 60.4, 3.78], [2024, 356, 2921.5, 48, 60.6, 3.91], [2025, 457, 3034.6, 50, 60.4, 3.92],
+  [2026, 253, 3041.0, 51, 60.1, 3.86]
+];
+document.getElementById('t-tec').innerHTML = TEC.map(r =>
+  `<tr><td>${r[0]}${r[0] === 2026 ? ' (parcial)' : ''}</td><td>${r[1]}</td><td>${nf(r[2], 0)}</td><td>${r[3]}</td><td>${nf(r[4], 1)}</td><td>${nf(r[5], 2)}</td></tr>`).join('');
+const yearAxis = { xDomain: [2014, 2026], xTicks: [2014, 2018, 2022, 2026], xFmt: v => String(v), tipX: v => v === 2026 ? '2026 (hasta septiembre)' : String(v) };
+const tecSeries = (col, name, color, fmtEnd) => [{
+  name, color, endText: fmtEnd,
+  pts: TEC.map(r => ({ x: r[0], y: r[col], hollow: r[0] === 2026, note: r[1] + ' pozos fracturados' }))
+}];
+lineChart('c-rama', { ...yearAxis, yDomain: [0, 3500], yTicks: [0, 1000, 2000, 3000], yFmt: v => nf(v, 0), tipY: v => nf(v, 0) + ' m',
+  series: tecSeries(2, 'Largo de rama', '--s1', v => nf(v, 0)), aria: 'Largo de rama mediano por año, de 1.113 m en 2014 a 3.041 m en 2026', ml: 44 });
+lineChart('c-etapas', { ...yearAxis, yDomain: [0, 60], yTicks: [0, 20, 40, 60], yFmt: v => String(v), tipY: v => v + ' etapas',
+  series: tecSeries(3, 'Etapas de fractura', '--s1', v => String(v)), aria: 'Etapas de fractura medianas por año, de 14 en 2014 a 51 en 2026' });
+lineChart('c-arena', { ...yearAxis, yDomain: [0, 4.5], yTicks: [0, 1.5, 3, 4.5], yFmt: v => nf(v, 1), tipY: v => nf(v, 2) + ' t/m',
+  series: tecSeries(5, 'Arena por metro', '--s1', v => nf(v, 1)), aria: 'Arena por metro de rama, de 2,6 t/m en 2014 a 3,9 t/m en 2026' });
+
+/* ---------- Productividad ---------- */
+const PROD = [
+  [2016, 76, 16.94, 1410.6, 13.31], [2017, 62, 17.47, 1476.3, 11.84], [2018, 85, 27.01, 2000.0, 13.56],
+  [2019, 109, 33.18, 2269.5, 16.43], [2020, 72, 34.46, 2207.0, 16.60], [2021, 175, 37.99, 2536.0, 15.82],
+  [2022, 204, 39.01, 2583.0, 15.24], [2023, 240, 37.45, 2705.3, 14.44], [2024, 321, 36.02, 2876.5, 13.03],
+  [2025, 342, 38.88, 3045.0, 12.81]
+];
+document.getElementById('t-prod').innerHTML = PROD.map(r =>
+  `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${nf(r[2], 1)}</td><td>${nf(r[3], 0)}</td><td>${nf(r[4], 1)}</td></tr>`).join('');
+const prodAxis = { xDomain: [2016, 2025], xTicks: [2016, 2019, 2022, 2025], xFmt: v => String(v), tipX: v => 'Arranque ' + v };
+lineChart('c-q12', { ...prodAxis, yDomain: [0, 45], yTicks: [0, 15, 30, 45], yFmt: v => String(v), tipY: v => nf(v, 1) + ' mil m³',
+  series: [{ name: 'Q12 mediano por pozo', color: '--s1', endText: v => nf(v, 1), pts: PROD.map(r => ({ x: r[0], y: r[2], note: r[1] + ' pozos · rama mediana ' + nf(r[3], 0) + ' m' })) }],
+  aria: 'Q12 mediano por pozo, de 16,9 mil m³ en 2016 a 38,9 mil m³ en 2025, estancado desde 2021' });
+lineChart('c-q12m', { ...prodAxis, yDomain: [0, 20], yTicks: [0, 5, 10, 15, 20], yFmt: v => String(v), tipY: v => nf(v, 1) + ' mil m³ por 1.000 m',
+  series: [{ name: 'Q12 por cada 1.000 m de rama', color: '--s1', endText: v => nf(v, 1), pts: PROD.map(r => ({ x: r[0], y: r[4], note: r[1] + ' pozos' })) }],
+  annos: [{ x: 2020, y: 16.6, text: 'máximo 16,6' }],
+  aria: 'Q12 por 1.000 m de rama: máximo de 16,6 en 2020 y 12,8 en 2025' });
+
+/* ---------- Tarea A ---------- */
+bars('b-a-pet', [
+  { label: 'Modelo final (ensamble)', value: 26.6, color: '--s1', strong: true, tip: 'Modelo final: error mediano 26,6 %\nSesgo +10,9 %' },
+  { label: 'Base: productividad por metro del área', value: 29.6, color: '--muted-bar', tip: 'Línea base por metro: 29,6 %\nSesgo +26,2 %' },
+  { label: 'Base: mediana del área (tesis)', value: 34.3, color: '--muted-bar', tip: 'Línea base de la tesis: 34,3 %\nSesgo −1,2 %' }
+], { max: 40 });
+bars('b-a-gas', [
+  { label: 'Base: mediana del área (tesis)', value: 27.6, color: '--muted-bar', tip: 'Línea base de la tesis: 27,6 %\nSesgo +9,1 %' },
+  { label: 'Modelo final (ensamble)', value: 28.7, color: '--s1', strong: true, tip: 'Modelo final: error mediano 28,7 %\nSesgo +7,6 %' },
+  { label: 'Base: productividad por metro del área', value: 36.1, color: '--muted-bar', tip: 'Línea base por metro: 36,1 %\nSesgo +26,5 %' }
+], { max: 40 });
+const PROTO = [
+  ['1 de cada 5, intercalado (como la tesis)', 0.759, 23.1],
+  ['Último 20 % de los pozos', 0.327, 22.6],
+  ['Último 20 % con 12 meses de brecha (uso real)', 0.158, 26.3]
+];
+bars('b-r2', PROTO.map(p => ({ label: p[0], value: p[1], color: '--s2', tip: p[0] + '\nR² = ' + nf(p[1], 2) })), { max: 1, fmt: v => nf(v, 2) });
+bars('b-err', PROTO.map(p => ({ label: p[0], value: p[2], color: '--s2', tip: p[0] + '\nError mediano ' + nf(p[2], 1) + ' %' })), { max: 30 });
+const AREAS = [
+  ['Loma Colorada', 34, 25799, 43539, 67.7], ['Puesto Parada NC', 11, 30872, 33313, 55.2], ['Bajada del Palo Este', 15, 41216, 68652, 39.4],
+  ['Loma Campana-LLL', 23, 49745, 46318, 32.2], ['La Amarga Chica', 51, 32512, 46671, 32.0], ['Aguada Cánepa', 8, 36918, 41442, 24.4],
+  ['Bajada del Palo Oeste', 29, 41795, 51420, 20.0], ['Bandurria Sur', 58, 36544, 40405, 8.2], ['La Angostura Sur I', 33, 41802, 43902, 0.7],
+  ['Rincón de Aranda', 22, 35923, 31511, -2.0], ['La Angostura Sur II', 10, 44405, 37886, -16.7], ['Loma Campana', 10, 63602, 48668, -20.1],
+  ['Lindero Atravesado Occidental', 9, 49119, 36593, -24.2], ['El Trapial Este', 12, 46743, 23620, -51.7]
+];
+bars('b-area', AREAS.map(a => ({
+  label: a[0], value: a[4], color: a[4] >= 0 ? '--pos' : '--neg',
+  tip: a[0] + ' · ' + a[1] + ' pozos\nQ12 real mediano: ' + nf(a[2] / 1000, 1) + ' mil m³\nPredicho mediano: ' + nf(a[3] / 1000, 1) + ' mil m³\nSesgo: ' + (a[4] > 0 ? '+' : '') + nf(a[4], 1) + ' %'
+})), { min: -60, max: 70, fmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), 0) + ' %' });
+
+/* ---------- Tarea B ---------- */
+const viTip = { tipX: v => v === 0 ? 'Antes de producir' : v + ' meses de historia', tipY: v => 'error ' + nf(v, 1) + ' %', yFmt: v => v + ' %' };
+lineChart('c-vi12', { ...viTip, xDomain: [0, 6], xTicks: [0, 3, 6], xFmt: v => v + ' m', yDomain: [0, 30], yTicks: [0, 10, 20, 30], height: 210,
+  series: [
+    { name: 'Petróleo, acumulado a 12 meses', color: '--s1', endText: v => nf(v, 1) + ' %', pts: [{ x: 0, y: 26.6, hollow: true, note: 'Tarea A, test final 2024–2025' }, { x: 3, y: 18.0 }, { x: 6, y: 5.4 }] },
+    { name: 'Gas, acumulado a 12 meses', color: '--s2', endText: v => nf(v, 1) + ' %', pts: [{ x: 0, y: 28.7, hollow: true, note: 'Tarea A, test final 2024–2025' }, { x: 3, y: 19.0 }, { x: 6, y: 9.7 }] }
+  ], aria: 'Error del acumulado a 12 meses: petróleo 26,6 % antes de producir, 18 % con 3 meses y 5,4 % con 6; gas 28,7 %, 19 % y 9,7 %' });
+lineChart('c-vi36', { ...viTip, xDomain: [3, 12], xTicks: [3, 6, 12], xFmt: v => v + ' m', yDomain: [0, 30], yTicks: [0, 10, 20, 30], height: 210,
+  series: [
+    { name: 'Petróleo, acumulado a 36 meses', color: '--s1', endText: v => nf(v, 1) + ' %', pts: [{ x: 3, y: 22.8 }, { x: 6, y: 13.6 }, { x: 12, y: 7.2 }] },
+    { name: 'Gas, acumulado a 36 meses', color: '--s2', endText: v => nf(v, 1) + ' %', pts: [{ x: 3, y: 29.6 }, { x: 6, y: 16.0 }, { x: 12, y: 13.0 }] }
+  ], aria: 'Error del acumulado a 36 meses: petróleo 22,8 %, 13,6 % y 7,2 % con 3, 6 y 12 meses; gas 29,6 %, 16 % y 13 %' });
+const RANK = [
+  ['Red + Arps + curva tipo + LightGBM', 23.7, '--s1'], ['Red + LightGBM', 23.8, '--s1'], ['Arps + curva tipo + LightGBM', 24.4, '--s1'],
+  ['Arps + LightGBM', 24.5, '--s1'], ['Red + curva tipo', 25.6, '--s1'], ['Arps + curva tipo', 25.7, '--s1'],
+  ['Red v2, preentrenada', 25.9, '--s3'], ['Curva tipo + LightGBM', 26.1, '--s1'], ['Red v2, desde cero', 26.4, '--s3'],
+  ['LightGBM', 26.6, '--s2'], ['Curva tipo del área', 29.3, '--s2'], ['Arps', 31.7, '--s2'], ['Red v1 (volúmenes absolutos)', 36.8, '--s3']
+];
+bars('b-rank', RANK.map((r, i) => ({ label: r[0], value: r[1], color: r[2], strong: i === 0,
+  tip: r[0] + '\nError futuro promedio: ' + nf(r[1], 1) + ' %\nPuesto ' + (i + 1) + ' de ' + RANK.length })), { max: 40 });
+</script>
+
+</html>

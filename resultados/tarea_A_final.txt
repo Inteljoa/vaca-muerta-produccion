@@ -1,0 +1,94 @@
+
+==============================================================================
+1. ¿DE DÓNDE SALE EL R² = 0,754 DE LA TESIS? Mismos pozos y mismo modelo, tres maneras de armar el test
+==============================================================================
+  universo tipo tesis: 592 pozos de gas con fractura y rama, sin el 1% superior de Q12 | arranques 2013-07 a 2024-10 (la tesis: 642)
+
+  A) tesis: 1 de cada 5 intercalado: train 474 | test 118 | test arranca 2014-04
+     base_area_mediana_tesis    R² log +0.277 | R² original +0.381 | error mediano  28.3% | sesgo +23.6%
+     base_area_por_metro        R² log +0.391 | R² original +0.558 | error mediano  24.2% | sesgo +20.5%
+     lightgbm_v0_completo       R² log +0.721 | R² original +0.759 | error mediano  23.1% | sesgo  +5.6%
+     lightgbm_v3_por_metro      R² log +0.734 | R² original +0.786 | error mediano  20.6% | sesgo  +6.4%
+     ENSAMBLE_v3_y_base_metro   R² log +0.622 | R² original +0.760 | error mediano  19.2% | sesgo +13.2%
+
+  B) último 20% (su "robustez"): train 473 | test 119 | test arranca 2023-06
+     base_area_mediana_tesis    R² log +0.205 | R² original +0.250 | error mediano  23.8% | sesgo +15.4%
+     base_area_por_metro        R² log +0.120 | R² original +0.028 | error mediano  26.1% | sesgo +34.3%
+     lightgbm_v0_completo       R² log +0.335 | R² original +0.327 | error mediano  22.6% | sesgo  -0.9%
+     lightgbm_v3_por_metro      R² log +0.363 | R² original +0.357 | error mediano  26.1% | sesgo  -1.0%
+     ENSAMBLE_v3_y_base_metro   R² log +0.470 | R² original +0.497 | error mediano  19.3% | sesgo +15.3%
+
+  C) último 20% + brecha 12 meses (uso real): train 390 | test 119 | test arranca 2023-06
+     base_area_mediana_tesis    R² log +0.156 | R² original +0.082 | error mediano  26.8% | sesgo  +6.1%
+     base_area_por_metro        R² log +0.070 | R² original -0.136 | error mediano  32.6% | sesgo +30.8%
+     lightgbm_v0_completo       R² log +0.269 | R² original +0.158 | error mediano  26.3% | sesgo  -4.8%
+     lightgbm_v3_por_metro      R² log +0.108 | R² original -0.122 | error mediano  28.7% | sesgo  -1.3%
+     ENSAMBLE_v3_y_base_metro   R² log +0.271 | R² original +0.106 | error mediano  28.9% | sesgo +13.6%
+
+  La tesis reporta: A) ensamble R² 0,754 / base 0,471 · B) ensamble 0,254 / base −0,034 (ambos en escala original).
+
+==============================================================================
+2. MODELO FINAL CONGELADO → EVALUACIÓN ÚNICA EN EL TEST FINAL (no se ajusta nada después de esto)
+==============================================================================
+  Modelo final pre-registrado: ENSAMBLE = promedio(LightGBM v3 por metro con monotonía, línea base por metro del área).
+  Intervalos: P10/P90 de LightGBM cuantílico (estructura v2) calibrados con conformal (último año del entrenamiento).
+
+  ▸ PETROLEO: test 370 pozos horizontales, arranques 2024-11 a 2025-10
+
+    ESTRICTO (solo pozos con Q12 conocido al arrancar el test): entrena con 1007 pozos (hasta 2023-11)
+       base_area_mediana_tesis    R² log -0.286 | R² original -0.364 | error mediano  34.3% | sesgo  -1.2%
+       base_area_por_metro        R² log -0.248 | R² original -0.352 | error mediano  29.6% | sesgo +26.2%
+       lightgbm_v0_completo       R² log +0.015 | R² original -0.076 | error mediano  27.2% | sesgo  -3.1%
+       lightgbm_v3_por_metro      R² log +0.047 | R² original -0.004 | error mediano  25.2% | sesgo  -2.6%
+       ENSAMBLE_v3_y_base_metro   R² log -0.007 | R² original +0.015 | error mediano  26.6% | sesgo +10.9%
+       intervalo P10–P90: cobertura cruda 67.3% → conformal 81.4% (ideal 80%) | ancho P90/P10 ×2.63 | entrena 596, calibra 239
+       sesgo del ensamble por yacimiento (≥ 8 pozos de test):
+                               pozos  q12_real_med  q12_pred_med  sesgo_pct
+area                                                                       
+BANDURRIA SUR                     58       36544.4       40404.7        8.2
+LA AMARGA CHICA                   51       32512.4       46671.0       32.0
+LOMA COLORADA                     34       25799.0       43539.1       67.7
+LA ANGOSTURA SUR I                33       41802.1       43901.5        0.7
+BAJADA DEL PALO OESTE             29       41795.3       51419.5       20.0
+LOMA CAMPANA-LLL                  23       49745.0       46317.5       32.2
+RINCON DE ARANDA                  22       35922.6       31510.6       -2.0
+BAJADA DEL PALO ESTE              15       41216.1       68651.7       39.4
+EL TRAPIAL ESTE                   12       46743.3       23619.6      -51.7
+PUESTO PARADA NC                  11       30871.7       33313.0       55.2
+LOMA CAMPANA                      10       63601.8       48668.3      -20.1
+LA ANGOSTURA SUR II               10       44404.5       37885.6      -16.7
+LINDERO ATRAVESADO OCCIDENTAL      9       49118.9       36592.6      -24.2
+AGUADA CÁNEPA                      8       36917.7       41442.4       24.4
+
+    todo dev (referencia retrospectiva): entrena con 1292 pozos (hasta 2024-10)
+       base_area_mediana_tesis    R² log -0.105 | R² original -0.128 | error mediano  31.0% | sesgo  -1.5%
+       base_area_por_metro        R² log +0.007 | R² original +0.190 | error mediano  22.9% | sesgo +15.6%
+       lightgbm_v0_completo       R² log +0.113 | R² original +0.092 | error mediano  24.7% | sesgo  -6.0%
+       lightgbm_v3_por_metro      R² log +0.101 | R² original +0.090 | error mediano  25.9% | sesgo  -8.4%
+       ENSAMBLE_v3_y_base_metro   R² log +0.134 | R² original +0.245 | error mediano  22.1% | sesgo  +2.9%
+       intervalo P10–P90: cobertura cruda 51.6% → conformal 74.1% (ideal 80%) | ancho P90/P10 ×2.24 | entrena 768, calibra 312
+
+  ▸ GAS: test 68 pozos horizontales, arranques 2024-12 a 2025-10
+
+    ESTRICTO (solo pozos con Q12 conocido al arrancar el test): entrena con 526 pozos (hasta 2023-12)
+       base_area_mediana_tesis    R² log +0.245 | R² original +0.355 | error mediano  27.6% | sesgo  +9.1%
+       base_area_por_metro        R² log -0.028 | R² original +0.053 | error mediano  36.1% | sesgo +26.5%
+       lightgbm_v0_completo       R² log +0.319 | R² original +0.241 | error mediano  23.1% | sesgo -12.7%
+       lightgbm_v3_por_metro      R² log +0.101 | R² original +0.070 | error mediano  27.1% | sesgo  -8.5%
+       ENSAMBLE_v3_y_base_metro   R² log +0.358 | R² original +0.244 | error mediano  28.7% | sesgo  +7.6%
+       intervalo P10–P90: cobertura cruda 52.9% → conformal 75.0% (ideal 80%) | ancho P90/P10 ×2.87 | entrena 356, calibra 90
+       sesgo del ensamble por yacimiento (≥ 8 pozos de test):
+                  pozos  q12_real_med  q12_pred_med  sesgo_pct
+area                                                          
+LA CALERA            27       64484.5       72996.8       26.0
+FORTIN DE PIEDRA     20       86374.4       94163.6       15.2
+
+    todo dev (referencia retrospectiva): entrena con 602 pozos (hasta 2024-10)
+       base_area_mediana_tesis    R² log +0.319 | R² original +0.454 | error mediano  27.6% | sesgo  +7.7%
+       base_area_por_metro        R² log +0.212 | R² original +0.300 | error mediano  28.7% | sesgo +21.1%
+       lightgbm_v0_completo       R² log +0.532 | R² original +0.409 | error mediano  17.3% | sesgo  -4.1%
+       lightgbm_v3_por_metro      R² log +0.336 | R² original +0.202 | error mediano  28.5% | sesgo  +0.6%
+       ENSAMBLE_v3_y_base_metro   R² log +0.419 | R² original +0.360 | error mediano  24.2% | sesgo +10.3%
+       intervalo P10–P90: cobertura cruda 64.7% → conformal 80.9% (ideal 80%) | ancho P90/P10 ×2.91 | entrena 425, calibra 95
+
+✓ Celda 7 terminada en 2.6 min. Reporte: /content/drive/MyDrive/VacaMuerta/reports/tarea_A_final.txt

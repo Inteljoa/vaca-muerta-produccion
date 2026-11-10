@@ -1,0 +1,270 @@
+
+==============================================================================
+1. PREPARACIÓN: navegación, tipos de dato, 9 niveles causales
+==============================================================================
+  unidad de navegación: {nan: 1644, 'U2 VM medio-bajo': 821, 'U1 VM inferior': 772, 'U3 VM medio-alto': 41, 'U4 VM superior': 15, 'U5 VM superior': 7}
+  9 niveles calculados respecto de los pozos de los 12 meses previos | cobertura q9_rama: 81.2%
+  variables del modelo completo: 61
+
+==============================================================================
+2. EXPERIMENTOS (dev únicamente; el test final no se toca)
+==============================================================================
+
+  ▸ petroleo | horizontales: 1,292 pozos | arranques 2014-01 a 2024-10
+     temporal T2: train  152 | valid  246 | R² completo -0.879 | base tesis -1.149 | 7s
+     temporal T3: train  383 | valid  254 | R² completo +0.135 | base tesis -1.354 | 15s
+     temporal T4: train  535 | valid  292 | R² completo +0.204 | base tesis -0.442 | 28s
+     temporal T5: train  768 | valid  286 | R² completo +0.208 | base tesis -0.034 | 46s
+     espacial E0: train 1033 | valid  259 | R² completo +0.654 | base tesis -0.014 | 67s
+     espacial E1: train 1033 | valid  259 | R² completo +0.518 | base tesis -0.036 | 66s
+     espacial E2: train 1034 | valid  258 | R² completo +0.442 | base tesis -0.015 | 66s
+     espacial E3: train 1034 | valid  258 | R² completo +0.364 | base tesis -0.150 | 65s
+     espacial E4: train 1034 | valid  258 | R² completo +0.447 | base tesis -0.008 | 68s
+
+  ▸ petroleo | todos: 1,712 pozos | arranques 2006-03 a 2024-10
+     temporal T1: train  192 | valid  251 | R² completo -1.543 | base tesis -1.589 | 0s
+     temporal T2: train  532 | valid  254 | R² completo -0.429 | base tesis -5.445 | 2s
+     temporal T3: train  771 | valid  258 | R² completo +0.463 | base tesis -2.307 | 3s
+     temporal T4: train  924 | valid  294 | R² completo +0.179 | base tesis -5.134 | 4s
+     temporal T5: train 1161 | valid  311 | R² completo -0.770 | base tesis -1.737 | 7s
+
+  ▸ gas | horizontales: 602 pozos | arranques 2014-01 a 2024-10
+     temporal T2: train   74 | valid  138 | R² completo -0.008 | base tesis +0.131 | 2s
+     temporal T3: train  266 | valid  135 | R² completo -1.076 | base tesis +0.047 | 10s
+     temporal T4: train  340 | valid  100 | R² completo -1.284 | base tesis +0.249 | 13s
+     temporal T5: train  425 | valid   85 | R² completo +0.241 | base tesis +0.011 | 18s
+     espacial E0: train  453 | valid  149 | R² completo -7.821 | base tesis -0.994 | 20s
+     espacial E1: train  488 | valid  114 | R² completo -0.269 | base tesis -0.091 | 28s
+     espacial E2: train  489 | valid  113 | R² completo -0.098 | base tesis -0.675 | 24s
+     espacial E3: train  489 | valid  113 | R² completo -2.182 | base tesis -0.221 | 24s
+     espacial E4: train  489 | valid  113 | R² completo +0.485 | base tesis -0.056 | 24s
+
+  ▸ gas | todos: 664 pozos | arranques 2007-07 a 2024-10
+     temporal T2: train  124 | valid  143 | R² completo -0.115 | base tesis +0.117 | 0s
+     temporal T3: train  319 | valid  137 | R² completo -0.625 | base tesis +0.066 | 1s
+     temporal T4: train  398 | valid  102 | R² completo -0.203 | base tesis +0.107 | 1s
+     temporal T5: train  485 | valid   86 | R² completo +0.434 | base tesis +0.155 | 2s
+
+==============================================================================
+3. RESUMEN (media ± desvío entre pliegues y semillas)
+==============================================================================
+
+  gas | horizontales | validación espacial:
+                              r2  r2_sd  mae_log  error_pct_mediano  sesgo   n
+modelo                                                                        
+base_area_por_metro       -0.100  0.412    0.515             31.877  0.248   5
+base_ultimos_12m          -0.339  0.303    0.629             46.042  0.421   5
+base_area_mediana_tesis   -0.407  0.411    0.632             45.110  0.302   5
+sin_area                  -1.394  2.606    0.669             43.613 -0.312  15
+sin_vecindario            -1.701  2.598    0.763             51.083 -0.455  15
+mas_q9                    -1.741  2.833    0.735             49.175 -0.424  15
+mas_post_terminacion_FUGA -1.839  3.142    0.737             48.448 -0.429  15
+sin_trayectoria           -1.853  3.004    0.730             48.218 -0.429  15
+completo                  -1.977  3.170    0.764             50.485 -0.458  15
+sin_tiempo                -2.076  3.508    0.774             50.635 -0.469  15
+sin_operador              -2.134  3.557    0.770             49.700 -0.459  15
+sin_ubicacion             -2.169  3.644    0.714             44.909 -0.259  15
+sin_perforacion           -2.255  3.860    0.762             49.053 -0.456  15
+q9_en_vez_de_crudos       -2.344  3.998    0.747             49.937 -0.428  15
+sin_coordenadas           -2.817  4.317    0.811             49.215 -0.456  15
+
+  gas | horizontales | validación temporal:
+                              r2  r2_sd  mae_log  error_pct_mediano  sesgo   n
+modelo                                                                        
+base_area_por_metro        0.218  0.162    0.417             26.969  0.170   4
+base_area_mediana_tesis    0.110  0.105    0.517             34.324 -0.145   4
+base_ultimos_12m          -0.094  0.105    0.527             33.392  0.084   4
+sin_tiempo                -0.391  0.645    0.585             37.731 -0.155  12
+mas_post_terminacion_FUGA -0.482  0.672    0.614             38.758 -0.217  12
+sin_vecindario            -0.499  0.593    0.616             40.133 -0.227  12
+sin_perforacion           -0.516  0.677    0.625             40.359 -0.216  12
+sin_operador              -0.518  0.669    0.624             40.087 -0.223  12
+completo                  -0.532  0.689    0.624             40.351 -0.220  12
+mas_q9                    -0.539  0.756    0.640             42.227 -0.289  12
+sin_area                  -0.586  0.752    0.633             40.633 -0.229  12
+q9_en_vez_de_crudos       -0.587  0.675    0.658             42.946 -0.315  12
+sin_trayectoria           -0.604  0.702    0.648             41.541 -0.239  12
+sin_ubicacion             -0.689  0.953    0.656             42.352 -0.239  12
+sin_coordenadas           -0.763  0.907    0.666             43.386 -0.238  12
+
+  gas | todos | validación temporal:
+                            r2  r2_sd  mae_log  error_pct_mediano  sesgo   n
+modelo                                                                      
+base_area_mediana_tesis  0.111  0.037    0.574             37.687 -0.234   4
+base_ultimos_12m        -0.081  0.099    0.557             33.760  0.099   4
+completo                -0.127  0.404    0.648             40.627 -0.273  12
+
+  petroleo | horizontales | validación espacial:
+                              r2  r2_sd  mae_log  error_pct_mediano  sesgo   n
+modelo                                                                        
+mas_post_terminacion_FUGA  0.492  0.113    0.277             19.870 -0.019  15
+mas_q9                     0.488  0.103    0.276             19.759 -0.005  15
+sin_area                   0.488  0.105    0.278             19.907 -0.002  15
+sin_operador               0.486  0.103    0.277             20.057 -0.007  15
+completo                   0.485  0.101    0.279             20.314 -0.009  15
+sin_tiempo                 0.476  0.104    0.282             20.367 -0.008  15
+sin_vecindario             0.473  0.091    0.283             20.112 -0.027  15
+sin_coordenadas            0.472  0.106    0.286             21.145 -0.009  15
+sin_perforacion            0.470  0.099    0.283             20.797 -0.013  15
+q9_en_vez_de_crudos        0.461  0.100    0.281             19.866 -0.015  15
+sin_ubicacion              0.449  0.122    0.286             20.705 -0.000  15
+sin_trayectoria            0.425  0.102    0.298             21.962 -0.009  15
+base_area_por_metro        0.328  0.155    0.316             23.518  0.054   5
+base_area_mediana_tesis   -0.045  0.060    0.403             29.068  0.101   5
+base_ultimos_12m          -0.107  0.080    0.407             29.277  0.169   5
+
+  petroleo | horizontales | validación temporal:
+                              r2  r2_sd  mae_log  error_pct_mediano  sesgo   n
+modelo                                                                        
+base_area_por_metro        0.062  0.064    0.332             25.482  0.056   4
+sin_perforacion           -0.060  0.407    0.367             26.729 -0.101  12
+sin_ubicacion             -0.065  0.450    0.369             26.426 -0.125  12
+sin_operador              -0.066  0.463    0.372             27.011 -0.116  12
+mas_post_terminacion_FUGA -0.078  0.441    0.376             27.515 -0.107  12
+completo                  -0.083  0.481    0.375             27.130 -0.112  12
+sin_area                  -0.084  0.476    0.375             27.143 -0.113  12
+sin_vecindario            -0.092  0.479    0.380             27.556 -0.117  12
+sin_coordenadas           -0.094  0.493    0.375             27.121 -0.120  12
+mas_q9                    -0.096  0.530    0.378             26.976 -0.141  12
+sin_tiempo                -0.106  0.493    0.381             27.440 -0.105  12
+q9_en_vez_de_crudos       -0.141  0.583    0.389             27.828 -0.183  12
+sin_trayectoria           -0.164  0.504    0.399             29.315 -0.080  12
+base_ultimos_12m          -0.379  0.557    0.428             30.333 -0.131   4
+base_area_mediana_tesis   -0.745  0.614    0.481             34.579 -0.271   4
+
+  petroleo | todos | validación temporal:
+                            r2  r2_sd  mae_log  error_pct_mediano  sesgo   n
+modelo                                                                      
+completo                -0.420  0.736    0.605             37.445 -0.379  15
+base_ultimos_12m        -0.457  0.630    0.619             39.814 -0.299   5
+base_area_mediana_tesis -3.242  1.891    1.042             55.108 -0.856   5
+
+  Bloque temporal más reciente (T5, el más parecido a un holdout como el de la tesis):
+                                                  r2   mdape   n_va
+fluido   universo     modelo                                       
+gas      horizontales base_area_mediana_tesis  0.011  25.842   85.0
+                      base_area_por_metro      0.059  31.799   85.0
+                      base_ultimos_12m        -0.245  26.599   85.0
+                      completo                 0.241  30.237   85.0
+         todos        base_area_mediana_tesis  0.155  31.834   86.0
+                      base_ultimos_12m        -0.227  26.794   86.0
+                      completo                 0.434  28.789   86.0
+petroleo horizontales base_area_mediana_tesis -0.034  23.002  286.0
+                      base_area_por_metro     -0.031  29.546  286.0
+                      base_ultimos_12m        -0.114  20.730  286.0
+                      completo                 0.208  19.446  286.0
+         todos        base_area_mediana_tesis -1.737  33.869  311.0
+                      base_ultimos_12m        -0.117  20.969  311.0
+                      completo                -0.770  21.151  311.0
+
+==============================================================================
+4. ABLACIONES PAREADAS vs. completo (horizontales; mismo pliegue y semilla)
+==============================================================================
+  delta_r2 < 0: quitar esas variables empeora el modelo (eran útiles). > 0: el modelo mejora sin ellas.
+  fluido validacion                    modelo  delta_r2     sd mejora_en
+     gas   espacial           sin_coordenadas   -0.8395 1.2323      3/15
+     gas   espacial       q9_en_vez_de_crudos   -0.3672 0.8832      9/15
+     gas   espacial           sin_perforacion   -0.2780 0.8039      9/15
+     gas   espacial             sin_ubicacion   -0.1922 0.6340      8/15
+     gas   espacial              sin_operador   -0.1569 0.5062      6/15
+     gas   espacial                sin_tiempo   -0.0992 0.4824      6/15
+     gas   espacial           sin_trayectoria    0.1242 0.5392     10/15
+     gas   espacial mas_post_terminacion_FUGA    0.1383 0.3091     11/15
+     gas   espacial                    mas_q9    0.2362 0.4317     12/15
+     gas   espacial            sin_vecindario    0.2767 0.7123      7/15
+     gas   espacial                  sin_area    0.5831 0.7344     12/15
+     gas   temporal           sin_coordenadas   -0.2310 0.2455      0/12
+     gas   temporal             sin_ubicacion   -0.1570 0.2898      4/12
+     gas   temporal           sin_trayectoria   -0.0722 0.1807      3/12
+     gas   temporal       q9_en_vez_de_crudos   -0.0553 0.1645      6/12
+     gas   temporal                  sin_area   -0.0540 0.0981      4/12
+     gas   temporal                    mas_q9   -0.0067 0.3308      7/12
+     gas   temporal              sin_operador    0.0140 0.0859      9/12
+     gas   temporal           sin_perforacion    0.0158 0.1057      6/12
+     gas   temporal            sin_vecindario    0.0328 0.1559      7/12
+     gas   temporal mas_post_terminacion_FUGA    0.0498 0.0989     11/12
+     gas   temporal                sin_tiempo    0.1412 0.2768      7/12
+petroleo   espacial           sin_trayectoria   -0.0598 0.0472      2/15
+petroleo   espacial             sin_ubicacion   -0.0357 0.0394      1/15
+petroleo   espacial       q9_en_vez_de_crudos   -0.0236 0.0446      5/15
+petroleo   espacial           sin_perforacion   -0.0152 0.0195      4/15
+petroleo   espacial           sin_coordenadas   -0.0126 0.0164      5/15
+petroleo   espacial            sin_vecindario   -0.0115 0.0187      3/15
+petroleo   espacial                sin_tiempo   -0.0087 0.0123      4/15
+petroleo   espacial              sin_operador    0.0015 0.0131      9/15
+petroleo   espacial                  sin_area    0.0028 0.0132      8/15
+petroleo   espacial                    mas_q9    0.0033 0.0176     11/15
+petroleo   espacial mas_post_terminacion_FUGA    0.0069 0.0286     11/15
+petroleo   temporal           sin_trayectoria   -0.0807 0.0444      0/12
+petroleo   temporal       q9_en_vez_de_crudos   -0.0582 0.1078      6/12
+petroleo   temporal                sin_tiempo   -0.0233 0.0282      4/12
+petroleo   temporal                    mas_q9   -0.0130 0.0539      7/12
+petroleo   temporal           sin_coordenadas   -0.0107 0.0308      5/12
+petroleo   temporal            sin_vecindario   -0.0085 0.0355      6/12
+petroleo   temporal                  sin_area   -0.0011 0.0242      5/12
+petroleo   temporal mas_post_terminacion_FUGA    0.0049 0.0643      7/12
+petroleo   temporal              sin_operador    0.0170 0.0262     11/12
+petroleo   temporal             sin_ubicacion    0.0178 0.0550      6/12
+petroleo   temporal           sin_perforacion    0.0228 0.0889      6/12
+
+==============================================================================
+5. INCERTIDUMBRE: P10 / P50 / P90 (horizontales, validación temporal)
+==============================================================================
+  petroleo  T2: cobertura P10–P90 = 22.4% (ideal 80%) | debajo de P10 4.5% | encima de P90 73.2% | ancho mediano P90/P10 = ×1.87
+  petroleo  T3: cobertura P10–P90 = 71.7% (ideal 80%) | debajo de P10 12.6% | encima de P90 15.7% | ancho mediano P90/P10 = ×1.75
+  petroleo  T4: cobertura P10–P90 = 46.2% (ideal 80%) | debajo de P10 36.0% | encima de P90 17.8% | ancho mediano P90/P10 = ×1.46
+  petroleo  T5: cobertura P10–P90 = 60.1% (ideal 80%) | debajo de P10 26.9% | encima de P90 12.9% | ancho mediano P90/P10 = ×1.58
+  gas       T2: cobertura P10–P90 = 23.9% (ideal 80%) | debajo de P10 23.9% | encima de P90 52.2% | ancho mediano P90/P10 = ×1.59
+  gas       T3: cobertura P10–P90 = 50.4% (ideal 80%) | debajo de P10 3.7% | encima de P90 45.9% | ancho mediano P90/P10 = ×3.77
+  gas       T4: cobertura P10–P90 = 61.0% (ideal 80%) | debajo de P10 19.0% | encima de P90 20.0% | ancho mediano P90/P10 = ×2.17
+  gas       T5: cobertura P10–P90 = 71.8% (ideal 80%) | debajo de P10 11.8% | encima de P90 16.5% | ancho mediano P90/P10 = ×1.79
+
+==============================================================================
+6. SHAP: modelo final sobre todo dev (horizontales) y chequeo físico
+==============================================================================
+
+  petroleo: 1,292 pozos | top 20 por |SHAP| medio (en unidades de log Q12):
+     arena_t=0.092 | profundidad_m=0.073 | agua_m3=0.068 | equipo_perforacion=0.039 | nav_altura=0.038 | profundidad_vertical_mt=0.038 | profundidad_final_total_mt=0.036 | vec_logq12_boe_por_m=0.034 | t_continuo=0.031 | lon=0.028 | arena_t_por_m=0.025 | dist_previo_km=0.023 | desplaz_boca_fondo_m=0.022 | vec_dist_km=0.020 | lat=0.019 | dias_perforacion=0.017 | vec_logq12_pet=0.016 | agua_m3_por_m=0.015 | presion_max_psi=0.015 | cota_m=0.015
+  Chequeo físico (Spearman entre el valor de la variable y su aporte SHAP, con todo lo demás en el modelo):
+     ✗ rama_m_final             rho = -0.187 (esperado +)
+     ✓ n_etapas                 rho = +0.858 (esperado +)
+     ✓ arena_t                  rho = +0.913 (esperado +)
+     ✓ agua_m3                  rho = +0.935 (esperado +)
+     ✓ arena_t_por_m            rho = +0.494 (esperado +)
+     ✗ anio_inicio              rho = -0.585 (esperado +)
+     ✓ vec_logq12_boe           rho = +0.459 (esperado +)
+     ✓ vec_logq12_boe_por_m     rho = +0.836 (esperado +)
+     ✓ n_previos_500m           rho = -0.671 (esperado -)
+     ✓ n_previos_1km            rho = -0.284 (esperado -)
+     ✓ dist_previo_km           rho = +0.764 (esperado +)
+     · nav_altura               rho = -0.733 (esperado ?)
+     · profundidad_vertical_mt  rho = +0.590 (esperado ?)
+     · presion_max_psi          rho = +0.202 (esperado ?)
+     efecto SHAP medio de n_previos_500m: (-0.5, 0.5]: +0.001 (n=747) | (0.5, 2.5]: -0.001 (n=203) | (2.5, 5.5]: -0.002 (n=250) | (5.5, 100.0]: -0.001 (n=92)
+     efecto SHAP medio de anio_inicio: (2010, 2012]: +nan (n=0) | (2012, 2014]: -0.003 (n=9) | (2014, 2016]: +0.000 (n=97) | (2016, 2018]: +0.003 (n=140) | (2018, 2020]: +0.005 (n=177) | (2020, 2022]: +0.004 (n=374) | (2022, 2024]: -0.004 (n=495) | (2024, 2026]: +nan (n=0)
+     efecto SHAP medio de nav_altura: (0, 1]: +0.050 (n=503) | (1, 2]: -0.046 (n=452) | (2, 3]: -0.006 (n=21) | (3, 6]: -0.001 (n=13)
+     efecto SHAP medio de rama_m_final: (0, 1500]: -0.003 (n=188) | (1500, 2000]: +0.001 (n=161) | (2000, 2500]: +0.002 (n=345) | (2500, 3000]: +0.003 (n=357) | (3000, 3500]: -0.003 (n=188) | (3500, 6000]: -0.004 (n=53)
+
+  gas: 602 pozos | top 20 por |SHAP| medio (en unidades de log Q12):
+     agua_m3=0.130 | lon=0.126 | lat=0.087 | areayacimiento=0.085 | arena_imp_t=0.054 | rama_m_final=0.048 | n_etapas=0.048 | cota_m=0.046 | vec_dist_km=0.042 | vec_logq12_pet=0.041 | arena_nac_t=0.039 | t_continuo=0.031 | areapermisoconcesion=0.030 | vec_logq12_boe_por_m=0.029 | potencia_hp=0.028 | profundidad_final_total_mt=0.028 | etapas_por_km=0.026 | vec_logq12_gas=0.026 | profundidad_vertical_mt=0.022 | agua_m3_por_m=0.021
+  Chequeo físico (Spearman entre el valor de la variable y su aporte SHAP, con todo lo demás en el modelo):
+     ✓ rama_m_final             rho = +0.766 (esperado +)
+     ✓ n_etapas                 rho = +0.921 (esperado +)
+     ✓ arena_t                  rho = +0.056 (esperado +)
+     ✓ agua_m3                  rho = +0.865 (esperado +)
+     ✓ arena_t_por_m            rho = +0.138 (esperado +)
+     ✓ anio_inicio              rho = +0.102 (esperado +)
+     ✓ vec_logq12_boe           rho = +0.053 (esperado +)
+     ✓ vec_logq12_boe_por_m     rho = +0.216 (esperado +)
+     ✗ n_previos_500m           rho = +0.158 (esperado -)
+     ✗ n_previos_1km            rho = +0.148 (esperado -)
+     ✗ dist_previo_km           rho = -0.263 (esperado +)
+     · nav_altura               rho = -0.037 (esperado ?)
+     · profundidad_vertical_mt  rho = -0.193 (esperado ?)
+     · presion_max_psi          rho = +0.116 (esperado ?)
+     efecto SHAP medio de n_previos_500m: (-0.5, 0.5]: -0.001 (n=360) | (0.5, 2.5]: -0.000 (n=97) | (2.5, 5.5]: +0.001 (n=128) | (5.5, 100.0]: +0.009 (n=17)
+     efecto SHAP medio de anio_inicio: (2010, 2012]: +nan (n=0) | (2012, 2014]: +0.002 (n=5) | (2014, 2016]: +0.003 (n=39) | (2016, 2018]: -0.003 (n=138) | (2018, 2020]: +0.002 (n=88) | (2020, 2022]: +0.002 (n=166) | (2022, 2024]: +0.000 (n=166) | (2024, 2026]: +nan (n=0)
+     efecto SHAP medio de nav_altura: (0, 1]: -0.003 (n=194) | (1, 2]: +0.002 (n=303) | (2, 3]: -0.009 (n=12) | (3, 6]: -0.012 (n=9)
+     efecto SHAP medio de rama_m_final: (0, 1500]: -0.121 (n=71) | (1500, 2000]: -0.047 (n=113) | (2000, 2500]: +0.023 (n=158) | (2500, 3000]: +0.034 (n=198) | (3000, 3500]: +0.045 (n=59) | (3500, 6000]: +0.036 (n=3)
+
+✓ Celda 5 terminada en 10.7 min. Reporte: /content/drive/MyDrive/VacaMuerta/reports/tarea_A_lightgbm.txt

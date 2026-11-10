@@ -1,0 +1,1682 @@
+
+==============================================================================
+1. INVENTARIO Y ARCHIVOS SUBIDOS A MANO
+==============================================================================
+  ✓ produccin-de-pozos-de-gas-y-petrleo-no-convencional.csv  ->  prod_no_convencional.csv
+  ✓ listado-de-pozos-cargados-por-empresas-operadoras.csv  ->  listado_pozos_empresas.csv
+  ✓ datos-de-fractura-de-pozos-de-hidrocarburos-adjunto-iv-actualizacin-diaria.csv  ->  fractura_adjunto_iv.csv
+  ✓ produccin-de-pozos-de-gas-y-petrleo-2008-ddjj-abiertas-y-cerradas-.csv  ->  prod_anual_2008_ddjj.csv
+  ✓ produccin-de-pozos-de-gas-y-petrleo-2020-ddjj-abiertas-y-cerradas-.csv  ->  prod_anual_2020_ddjj.csv
+  ✓ produccin-de-pozos-de-gas-y-petrleo-2021-ddjj-abiertas-y-cerradas-.csv  ->  prod_anual_2021_ddjj.csv
+  ✓ produccin-de-pozos-de-gas-y-petrleo-2024-ddjj-abiertas-y-cerradas-.csv  ->  prod_anual_2024_ddjj.csv
+  ✓ produccin-de-pozos-de-gas-y-petrleo-2025-ddjj-abiertas-y-cerradas-.csv  ->  prod_anual_2025_ddjj.csv
+  ✓ produccin-de-pozos-de-gas-y-petrleo-2026-ddjj-abiertas-y-cerradas-.csv  ->  prod_anual_2026_ddjj.csv
+
+  archivo                                   MB  fuente                   fecha de la copia
+  ✓ prod_no_convencional.csv             148.9  manual                   2026-11-09
+  ✓ capitulo_iv_pozos.csv                 32.6  wayback 20231231011356   2023-12-31
+  ✓ capitulo_iv_pozos_shp.zip              4.0  wayback 20231230165344   2023-12-30
+  ✓ padron_primera_produccion.csv          1.1  wayback 20240110162440   2024-01-10
+  ✓ listado_pozos_empresas.csv            27.1  manual                   2026-11-09
+  ✓ fractura_adjunto_iv.csv                1.3  manual                   2026-11-09
+  ✓ trayectorias_vm.csv                   33.4  wayback 20260408200538   2026-04-08
+  ✓ trayectorias_vm_shp.zip                5.3  wayback 20260408200540   2026-04-08
+  ✓ prod_anual_2006_ddjj.csv             236.0  wayback 20240110162315   2024-01-10
+  ✓ prod_anual_2007_ddjj.csv             240.5  wayback 20240110162701   2024-01-10
+  ✓ prod_anual_2008_ddjj.csv             244.9  manual                   2026-11-09
+  ✓ prod_anual_2009_ddjj.csv             245.8  wayback 20240110162609   2024-01-10
+  ✓ prod_anual_2010_ddjj.csv             252.3  wayback 20240113044012   2024-01-13
+  ✓ prod_anual_2011_ddjj.csv             258.6  wayback 20240110162337   2024-01-10
+  ✓ prod_anual_2012_ddjj.csv             265.3  wayback 20240111055523   2024-01-11
+  ✓ prod_anual_2013_ddjj.csv             270.1  wayback 20240111045425   2024-01-11
+  ✓ prod_anual_2014_ddjj.csv             275.3  wayback 20240110162310   2024-01-10
+  ✓ prod_anual_2015_ddjj.csv             282.3  wayback 20240115041850   2024-01-15
+  ✓ prod_anual_2016_ddjj.csv             287.4  wayback 20240111194405   2024-01-11
+  ✓ prod_anual_2017_ddjj.csv             291.6  wayback 20240111085054   2024-01-11
+  ✓ prod_anual_2018_ddjj.csv             296.9  wayback 20240110162301   2024-01-10
+  ✓ prod_anual_2019_ddjj.csv             300.3  wayback 20240110162425   2024-01-10
+  ✓ prod_anual_2020_ddjj.csv             301.9  manual                   2026-11-09
+  ✓ prod_anual_2021_ddjj.csv             303.8  manual                   2026-11-09
+  ✓ prod_anual_2022_ddjj.csv             305.9  wayback 20240110162337   2024-01-10
+  ✓ prod_anual_2023_ddjj.csv              70.5  wayback 20240110162420   2024-01-10
+  ✓ prod_anual_2024_ddjj.csv             307.6  manual                   2026-11-09
+  ✓ prod_anual_2025_ddjj.csv             315.4  manual                   2026-11-09
+  ✓ prod_anual_2026_ddjj.csv             241.9  manual                   2026-11-09
+  ⚠ prod_anual_2023_ddjj.csv: pesa 70 MB contra una mediana de 275 MB de los anuales (posible archivo incompleto)
+
+==============================================================================
+2. PRODUCCIÓN MENSUAL: integridad y cobertura temporal
+==============================================================================
+  (el perfil completo de columnas queda en el reporte .txt)
+
+  --- Perfil de columnas: prod_no_convencional.csv (431,322 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         55                                 YSUR
+    1  anio                                     int64         0.0         21            2006           2026  2018
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0      5,164            3640         167626  133085
+    4  prod_pet                                 float64       0.0    150,985          -0.001        26593.3  5.6
+    5  prod_gas                                 float64       0.0    196,325         -12.267        40086.8  240.967
+    6  prod_agua                                float64       0.0    138,665               0        34792.9  0.0
+    7  iny_agua                                 float64       0.0        659               0        70278.9  0.0
+    8  iny_gas                                  float64       0.0        590               0      3.569e+06  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0          1               0              0  0.0
+   11  tef                                      float64       0.0     20,859               0          79.34  31.0
+   12  vida_util                                float64      97.9        466               0        11415.2  0.0
+   13  tipoextraccion                           object        0.1         11                                 Plunger Lift
+   14  tipoestado                               object        0.1         16                                 Extracción Efectiva
+   15  tipopozo                                 object        0.1          7                                 Gasífero
+   16  observaciones                            object       94.3        220                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0     10,222                                 2018-02-10 08:37:14.717426
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         55               3            498  444
+   21  empresa                                  object        0.0         55                                 YSUR ENERGÍA ARGENTINA S.R.L.
+   22  sigla                                    object        0.0      4,979                                 AEA.NQ.RCo-1038
+   23  formprod                                 object        0.0         29                                 PREC
+   24  profundidad                              float64       0.0      2,946               0         378939  2680.0
+   25  formacion                                object        0.0         29                                 precuyo
+   26  idareapermisoconcesion                   object        0.0        117                                 SDD
+   27  areapermisoconcesion                     object        0.0        117                                 AL SUR DE LA DORSAL
+   28  idareayacimiento                         object        0.0        157                                 RQC
+   29  areayacimiento                           object        0.0        156                                 RANQUIL CO
+   30  cuenca                                   object        0.0          4                                 NEUQUINA
+   31  provincia                                object        0.0          6                                 Neuquén
+   32  coordenadax                              float64       0.0      4,922        -71.9983       -38.5901  -69.1872815
+   33  coordenaday                              float64       0.0      4,625        -69.4158       -24.1166  -39.08384076
+   34  tipo_de_recurso                          object        0.0          1                                 NO CONVENCIONAL
+   35  proyecto                                 object        0.0          2                                 GAS PLUS
+   36  clasificacion                            object        0.2          3                                 EXPLOTACION
+   37  subclasificacion                         object        0.2          8                                 DESARROLLO
+   38  sub_tipo_recurso                         object        0.1          2                                 TIGHT
+   39  fecha_data                               object        0.0        249                                 2018-01-31
+
+  ▸ prod_no_convencional.csv: 431,322 filas | 5,164 idpozo | 40 columnas | enc=utf-8-sig sep="," | 10s
+  ⚠ prod_no_convencional.csv: valores negativos {'prod_pet': 1, 'prod_gas': 2}
+     años:meses -> 2006:12, 2007:12, 2008:12, 2009:12, 2010:12, 2011:12, 2012:12, 2013:12, 2014:12, 2015:12, 2016:12, 2017:12, 2018:12, 2019:12, 2020:12, 2021:12, 2022:12, 2023:12, 2024:12, 2025:12, 2026:9
+mes     1     2     3     4     5     6     7     8     9     10    11    12
+anio                                                                        
+2006   195   196   197   197   197   197   197   197   198   198   198   201
+2007   200   201   201   201   201   201   204   205   206   206   207   209
+2008   212   214   219   224   223   232   238   240   115   115   117   131
+2009   128   131   142   139   140   141   143   144   146   147   147   150
+2010   151   151   152   155   157   167   171   176   183   187   189   199
+2011   192   198   201   203   206   211   217   222   226   232   243   248
+2012   256   259   275   290   296   305   311   317   323   330   333   345
+2013   356   363   376   381   401   417   435   448   463   493   515   536
+2014   604   632   658   633   705   706   775   762   811   821   820   850
+2015   883   925   957   992  1024  1052  1093  1115  1150  1176  1219  1255
+2016  1283  1315  1355  1379  1408  1437  1455  1475  1503  1516  1540  1559
+2017  1586  1604  1633  1659  1687  1715  1748  1762  1802  1826  1844  1868
+2018  1907  1934  1967  1990  2026  2052  2083  2115  2144  2205  2222  2250
+2019  2144  2296  2291  2351  2363  2393  2426  2463  2514  2540  2557  2579
+2020  2599  2615  2620  2620  2622  2629  2647  2650  2662  2668  2684  2700
+2021  2716  2724  2780  2790  2825  2859  2885  2933  2961  2971  3017  3045
+2022  3068  3094  3121  3162  3210  3242  3272  3294  3325  3346  3371  3413
+2023  3437  3464  3485  3511  3541  3585  3607  3646  3683  3708  3748  3812
+2024  3834  3873  3909  3947  3997  4022  4076  4128  4010  4192  4223  4240
+2025  4282  4327  4359  4412  4467  4511  4523  4600  4633  4676  4705  4741
+2026  4773  4815  4852  4904  4970  5016  5063  5100  5137     0     0     0
+     top formprod: VMUT=223,327 | LAJA=78,585 | MULI=35,267 | LMOL=28,443 | MAGA=16,007 | PREC=14,765 | QTUC=11,118 | PROS=9,805 | AGRI=5,823 | BASA=2,204 | LOTE=1,615 | FIMP=725
+     top formacion: vaca muerta=223,327 | lajas=78,585 | mulichinco=35,267 | los molles=28,443 | magallanes=16,007 | precuyo=14,765 | quintuco=11,118 | punta rosada=9,805 | agrio=5,823 | basamento=2,204 | lotena=1,615 | formación improductiva=725
+     top cuenca: NEUQUINA=413,865 | AUSTRAL=16,615 | GOLFO SAN JORGE=657 | NOROESTE=185
+     top provincia: Neuquén=380,758 | Rio Negro=29,895 | Santa Cruz=16,999 | Mendoza=3,212 | Chubut=273 | Salta=185
+     top tipopozo: Gasífero=232,555 | Petrolífero=168,344 | Otro tipo=28,933 | Sumidero=759 | <NA>=621 | Inyección de Agua=56 | Inyección de Gas=52 | Acuífero=2
+     top tipoestado: Extracción Efectiva=356,714 | Parado Transitoriamente=27,127 | En Estudio=24,297 | A Abandonar=3,894 | Abandonado=3,860 | Otras Situación Inactivo=3,284 | En Reserva de Gas=3,146 | En Espera de Reparación=2,750 | Otras Situación Activo=2,350 | Abandono Temporario=882 | En Inyección Efectiva=812 | En Reparación=783
+     top tipo_de_recurso: NO CONVENCIONAL=431,322
+     top sub_tipo_recurso: SHALE=231,156 | TIGHT=199,706 | <NA>=460
+     top tipoextraccion: Surgencia Natural=277,426 | Plunger Lift=69,692 | Bombeo Mecánico=48,445 | Sin Sistema de Extracción=18,433 | Gas Lift=15,781 | <NA>=621 | Bombeo Hidráulico=361 | Electrosumergible=337 | Otros Tipos de Extracción=110 | Jet Pump=98 | Pistoneo (Swabbing)=13 | Cavidad Progresiva=5
+     top empresa: YPF S.A.=233,513 | CAPEX S.A.=21,590 | PLUSPETROL S.A.=20,998 | PAN AMERICAN ENERGY SL=20,784 | COMPAÑÍA GENERAL DE COMBUSTIBLES S.A.=16,327 | TECPETROL S.A.=16,117 | TOTAL AUSTRAL S.A.=16,000 | PAMPA ENERGIA S.A.=13,918 | SHELL ARGENTINA S.A.=9,439 | VISTA ENERGY ARGENTINA SAU=8,680 | YSUR ENERGÍA ARGENTINA S.R.L.=7,721 | PETROBRAS ARGENTINA S.A.=6,595
+     filas en los últimos 8 meses: 2026-02:4,815 | 2026-03:4,852 | 2026-04:4,904 | 2026-05:4,970 | 2026-06:5,016 | 2026-07:5,063 | 2026-08:5,100 | 2026-09:5,137
+
+  --- Perfil de columnas: prod_anual_2006_ddjj.csv (748,977 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         60                                 Z001
+    1  anio                                     int64         0.0          1            2006           2006  2006
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     63,263             212         154165  32166
+    4  prod_pet                                 float64       0.0    115,551           -2.45        16002.5  85.49
+    5  prod_gas                                 float64       0.0     69,484               0        92400.7  1980.0
+    6  prod_agua                                float64       0.0    169,831               0         379307  7.64
+    7  iny_agua                                 float64       0.0     46,266           -0.05         156880  0.0
+    8  iny_gas                                  float64       0.0        355               0        26949.6  0.0
+    9  iny_co2                                  float64       0.0          2               0           30.7  0.0
+   10  iny_otro                                 float64       0.0        222               0        53132.7  0.0
+   11  tef                                      float64       0.0     14,001       -0.020833         183.88  15.0
+   12  vida_util                                float64      66.8     66,482               0         258178  1800.0
+   13  tipoextraccion                           object        0.9         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.9         16                                 Extracción Efectiva
+   15  tipopozo                                 object        0.9          7                                 Petrolífero
+   16  observaciones                            object       95.7        123                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0    115,885                                 2006-11-16 10:14:14.700464
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         61               1            441  379
+   21  empresa                                  object        0.0         60                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     58,993                                 YPF.GR.x-6
+   23  formprod                                 object        4.3         75                                 PROS
+   24  profundidad                              float64       0.0      4,039               0          27064  2185.0
+   25  formacion                                object        4.4         73                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        316                                 GRO
+   27  areapermisoconcesion                     object        0.0        314                                 GENERAL ROCA
+   28  idareayacimiento                         object        0.0      1,046                                 Z167
+   29  areayacimiento                           object        0.0        956                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          7                                 NEUQUINA
+   31  provincia                                object        0.0         12                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          3                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       27.8          4                                 SERVICIO
+   35  subclasificacion                         object       27.8         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       99.7          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2006-01-31
+
+  ▸ prod_anual_2006_ddjj.csv: 748,977 filas | 63,263 idpozo | 38 columnas | enc=utf-8-sig sep="," | 16s
+  ⚠ prod_anual_2006_ddjj.csv: valores negativos {'prod_pet': 1}
+     años:meses -> 2006:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2006  61419  62077  62241  62292  62346  62394  62439  62511  62722  62856  62794  62886
+
+  --- Perfil de columnas: prod_anual_2007_ddjj.csv (763,610 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         58                                 Z001
+    1  anio                                     int64         0.0          1            2007           2007  2007
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     64,253             212         159952  32166
+    4  prod_pet                                 float64       0.0    115,835               0        17036.3  101.26
+    5  prod_gas                                 float64       0.0     79,325               0         106709  2.98
+    6  prod_agua                                float64       0.0    175,440           -0.16        40795.7  215.46
+    7  iny_agua                                 float64       0.0     47,196         -52.566         194608  0.0
+    8  iny_gas                                  float64       0.0        328               0          25672  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0        258               0        51366.7  0.0
+   11  tef                                      float64       0.0     11,408               0             62  15.23
+   12  vida_util                                float64      98.4        185               0          13861  1800.0
+   13  tipoextraccion                           object        0.4         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.4         16                                 Extracción Efectiva
+   15  tipopozo                                 object        0.4          7                                 Petrolífero
+   16  observaciones                            object       96.5         90                                 Parado por pesca de Herramienta.
+   17  fechaingreso                             object        0.0      5,765                                 2007-02-22 18:22:09.86977
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         59               1            441  379
+   21  empresa                                  object        0.0         58                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     59,917                                 YPF.GR.x-6
+   23  formprod                                 object        4.2         75                                 PROS
+   24  profundidad                              float64       0.0      4,064               0          27064  2185.0
+   25  formacion                                object        4.3         73                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        326                                 GRO
+   27  areapermisoconcesion                     object        0.0        324                                 GENERAL ROCA
+   28  idareayacimiento                         object        0.0      1,069                                 Z167
+   29  areayacimiento                           object        0.0        973                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          7                                 NEUQUINA
+   31  provincia                                object        0.0         12                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       27.7          4                                 SERVICIO
+   35  subclasificacion                         object       27.7         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       99.7          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2007-01-31
+
+  ▸ prod_anual_2007_ddjj.csv: 763,610 filas | 64,253 idpozo | 38 columnas | enc=utf-8-sig sep="," | 16s
+  ⚠ prod_anual_2007_ddjj.csv: valores negativos {'prod_agua': 1}
+     años:meses -> 2007:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2007  63052  63175  63285  63330  63467  63508  63681  63802  63952  64013  64145  64200
+
+  --- Perfil de columnas: prod_anual_2008_ddjj.csv (774,462 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         59                                 Z001
+    1  anio                                     int64         0.0          1            2008           2008  2008
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     66,530             212         154165  32166
+    4  prod_pet                                 float64       0.0    118,273          -60.02        14870.1  69.93
+    5  prod_gas                                 float64       0.0     87,081               0         109069  2.94
+    6  prod_agua                                float64       0.0    179,202          -37.58        36018.2  210.98
+    7  iny_agua                                 float64       0.0     48,137         -192.16         195347  0.0
+    8  iny_gas                                  float64       0.0        308               0        21877.3  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0        290               0        53418.8  0.0
+   11  tef                                      float64       0.0     13,229               0           3058  30.84
+   12  vida_util                                float64      97.2        119               0           8762  1800.0
+   13  tipoextraccion                           object        1.1         11                                 Bombeo Mecánico
+   14  tipoestado                               object        1.1         16                                 Extracción Efectiva
+   15  tipopozo                                 object        1.1          7                                 Petrolífero
+   16  observaciones                            object       94.6        932                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      4,925                                 2008-02-06 07:52:05.878727
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         60               1            441  379
+   21  empresa                                  object        0.0         59                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     61,508                                 YPF.GR.x-6
+   23  formprod                                 object        4.1         75                                 PROS
+   24  profundidad                              float64       0.0      4,171               0          27064  2185.0
+   25  formacion                                object        4.3         73                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        359                                 GRO
+   27  areapermisoconcesion                     object        0.0        355                                 GENERAL ROCA
+   28  idareayacimiento                         object        0.0      1,120                                 Z167
+   29  areayacimiento                           object        0.0      1,012                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          9                                 NEUQUINA
+   31  provincia                                object        0.0         13                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       27.5          4                                 SERVICIO
+   35  subclasificacion                         object       27.5         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       99.7          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2008-01-31
+
+  ▸ prod_anual_2008_ddjj.csv: 774,462 filas | 66,530 idpozo | 38 columnas | enc=utf-8-sig sep="," | 15s
+  ⚠ prod_anual_2008_ddjj.csv: valores negativos {'prod_pet': 2, 'prod_agua': 3}
+     años:meses -> 2008:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2008  64864  65202  65082  65161  65345  65418  65483  65629  62827  62983  63152  63316
+
+  --- Perfil de columnas: prod_anual_2009_ddjj.csv (772,459 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         60                                 Z001
+    1  anio                                     int64         0.0          1            2009           2009  2009
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     65,115             212         154165  32166
+    4  prod_pet                                 float64       0.0    121,239           -0.06          14071  0.0
+    5  prod_gas                                 float64       0.0     90,874               0         101762  0.0
+    6  prod_agua                                float64       0.0    183,825           -2.97        33500.3  0.0
+    7  iny_agua                                 float64       0.0     52,520         -1425.3         158568  0.0
+    8  iny_gas                                  float64       0.0        326               0        37027.1  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0        301               0        67856.3  0.0
+   11  tef                                      float64       0.0     13,768           -0.01            698  0.0
+   12  vida_util                                float64      96.4         83               0           8754  0.0
+   13  tipoextraccion                           object        1.3         11                                 Bombeo Mecánico
+   14  tipoestado                               object        1.3         16                                 Extracción Efectiva
+   15  tipopozo                                 object        1.3          7                                 Petrolífero
+   16  observaciones                            object       93.5         83                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      4,738                                 2009-02-05 12:01:20.463382
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         61               1            441  379
+   21  empresa                                  object        0.0         60                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     60,268                                 YPF.GR.x-6
+   23  formprod                                 object        4.2         76                                 PROS
+   24  profundidad                              float64       0.0      4,174               0          27064  2185.0
+   25  formacion                                object        4.3         74                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        355                                 GRO
+   27  areapermisoconcesion                     object        0.0        353                                 GENERAL ROCA
+   28  idareayacimiento                         object        0.0      1,128                                 Z167
+   29  areayacimiento                           object        0.0      1,019                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          9                                 NEUQUINA
+   31  provincia                                object        0.0         13                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       28.0          4                                 SERVICIO
+   35  subclasificacion                         object       28.0         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       99.8          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2009-01-31
+
+  ▸ prod_anual_2009_ddjj.csv: 772,459 filas | 65,115 idpozo | 38 columnas | enc=utf-8-sig sep="," | 14s
+  ⚠ prod_anual_2009_ddjj.csv: valores negativos {'prod_pet': 1, 'prod_agua': 9}
+     años:meses -> 2009:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2009  63586  63691  63957  64070  64198  64335  64453  64570  64666  64847  64974  65112
+
+  --- Perfil de columnas: prod_anual_2010_ddjj.csv (792,698 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         61                                 Z001
+    1  anio                                     int64         0.0          1            2010           2010  2010
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     66,856             212         158178  32166
+    4  prod_pet                                 float64       0.0    123,128               0        13101.7  59.49
+    5  prod_gas                                 float64       0.0     94,504               0         107046  1.55
+    6  prod_agua                                float64       0.0    186,870          -0.004          80689  159.02
+    7  iny_agua                                 float64       0.0     55,255        -298.001         162254  0.0
+    8  iny_gas                                  float64       0.0        346               0        37487.1  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0        310               0         124342  0.0
+   11  tef                                      float64       0.0     13,982               0          88.02  30.79
+   12  vida_util                                float64      96.5         72               0           8754  1800.0
+   13  tipoextraccion                           object        1.3         11                                 Bombeo Mecánico
+   14  tipoestado                               object        1.3         16                                 Extracción Efectiva
+   15  tipopozo                                 object        1.3          7                                 Petrolífero
+   16  observaciones                            object       93.5         78                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      4,894                                 2010-02-05 13:57:42.998675
+   18  rectificado                              object        0.0          1                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         62               1            441  379
+   21  empresa                                  object        0.0         61                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     61,798                                 YPF.GR.x-6
+   23  formprod                                 object        4.1         76                                 PROS
+   24  profundidad                              float64       0.0      4,251               0          27064  2185.0
+   25  formacion                                object        4.2         74                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        357                                 GRO
+   27  areapermisoconcesion                     object        0.0        355                                 GENERAL ROCA
+   28  idareayacimiento                         object        0.0      1,135                                 Z167
+   29  areayacimiento                           object        0.0      1,027                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          9                                 NEUQUINA
+   31  provincia                                object        0.0         13                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       27.4          4                                 SERVICIO
+   35  subclasificacion                         object       27.4         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       99.7          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2010-01-31
+
+  ▸ prod_anual_2010_ddjj.csv: 792,698 filas | 66,856 idpozo | 38 columnas | enc=utf-8-sig sep="," | 14s
+  ⚠ prod_anual_2010_ddjj.csv: valores negativos {'prod_agua': 6}
+     años:meses -> 2010:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2010  65239  65374  65535  65696  65841  65999  66153  66289  66437  66587  66705  66843
+
+  --- Perfil de columnas: prod_anual_2011_ddjj.csv (812,243 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         65                                 Z001
+    1  anio                                     int64         0.0          1            2011           2011  2011
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     68,504             212         154165  32166
+    4  prod_pet                                 float64       0.0    125,038               0        10824.3  48.33
+    5  prod_gas                                 float64       0.0     96,576               0         122146  0.0
+    6  prod_agua                                float64       0.0    186,956           -2.95          34717  185.32
+    7  iny_agua                                 float64       0.0     55,735        -12434.2         163715  0.0
+    8  iny_gas                                  float64       0.0        276               0        34312.3  0.0
+    9  iny_co2                                  float64       0.0          2               0         521.12  0.0
+   10  iny_otro                                 float64       0.0        300               0         149654  0.0
+   11  tef                                      float64       0.0     13,468               0            999  30.06
+   12  vida_util                                float64      95.9         72               0           8754  1800.0
+   13  tipoextraccion                           object        1.4         11                                 Bombeo Mecánico
+   14  tipoestado                               object        1.4         16                                 Extracción Efectiva
+   15  tipopozo                                 object        1.4          7                                 Petrolífero
+   16  observaciones                            object       92.7      1,104                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      5,648                                 2011-02-08 17:25:36.560395
+   18  rectificado                              object        0.0          1                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         66               1            441  379
+   21  empresa                                  object        0.0         65                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     63,282                                 YPF.GR.x-6
+   23  formprod                                 object        4.0         76                                 PROS
+   24  profundidad                              float64       0.0      4,336               0          27064  2185.0
+   25  formacion                                object        4.1         74                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        377                                 GRO
+   27  areapermisoconcesion                     object        0.0        375                                 GENERAL ROCA
+   28  idareayacimiento                         object        0.0      1,177                                 Z167
+   29  areayacimiento                           object        0.0      1,068                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0         10                                 NEUQUINA
+   31  provincia                                object        0.0         13                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       26.9          4                                 SERVICIO
+   35  subclasificacion                         object       26.9         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       99.7          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2011-01-31
+
+  ▸ prod_anual_2011_ddjj.csv: 812,243 filas | 68,504 idpozo | 38 columnas | enc=utf-8-sig sep="," | 14s
+  ⚠ prod_anual_2011_ddjj.csv: valores negativos {'prod_agua': 4}
+     años:meses -> 2011:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2011  66960  67068  67194  67385  67475  67586  67756  67892  68041  68182  68290  68414
+
+  --- Perfil de columnas: prod_anual_2012_ddjj.csv (831,307 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         66                                 Z001
+    1  anio                                     int64         0.0          1            2012           2012  2012
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     69,972             212         154165  32166
+    4  prod_pet                                 float64       0.0    126,604           -0.03        10276.3  32.18
+    5  prod_gas                                 float64       0.0     98,743               0         138057  0.0
+    6  prod_agua                                float64       0.0    195,196          -0.001        33275.2  183.86
+    7  iny_agua                                 float64       0.0     56,448               0         215365  0.0
+    8  iny_gas                                  float64       0.0        205               0          23076  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0        290               0         150360  0.0
+   11  tef                                      float64       0.0     15,165               0             62  29.96
+   12  vida_util                                float64      95.4         65               0           8272  1800.0
+   13  tipoextraccion                           object        1.6         11                                 Bombeo Mecánico
+   14  tipoestado                               object        1.6         16                                 Extracción Efectiva
+   15  tipopozo                                 object        1.6          7                                 Petrolífero
+   16  observaciones                            object       90.2        248                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      5,406                                 2012-02-03 17:54:58.164735
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         67               1            441  379
+   21  empresa                                  object        0.0         66                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     64,610                                 YPF.GR.x-6
+   23  formprod                                 object        3.9         76                                 PROS
+   24  profundidad                              float64       0.0      4,432               0          27064  2185.0
+   25  formacion                                object        4.0         74                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        395                                 GRO
+   27  areapermisoconcesion                     object        0.0        393                                 GENERAL ROCA
+   28  idareayacimiento                         object        0.0      1,208                                 Z167
+   29  areayacimiento                           object        0.0      1,093                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0         10                                 NEUQUINA
+   31  provincia                                object        0.0         13                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       26.4          4                                 SERVICIO
+   35  subclasificacion                         object       26.4         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       99.6          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2012-01-31
+
+  ▸ prod_anual_2012_ddjj.csv: 831,307 filas | 69,972 idpozo | 38 columnas | enc=utf-8-sig sep="," | 16s
+  ⚠ prod_anual_2012_ddjj.csv: valores negativos {'prod_pet': 8, 'prod_agua': 11}
+     años:meses -> 2012:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2012  68524  68611  68890  68995  69110  69207  69374  69498  69595  69752  69818  69933
+
+  --- Perfil de columnas: prod_anual_2013_ddjj.csv (848,758 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         66                                 Z001
+    1  anio                                     int64         0.0          1            2013           2013  2013
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     71,546             212         158207  32166
+    4  prod_pet                                 float64       0.0    143,057          -0.002        9109.44  33.18
+    5  prod_gas                                 float64       0.0    110,438               0         134625  0.0
+    6  prod_agua                                float64       0.0    211,189          -0.001        33176.6  0.0
+    7  iny_agua                                 float64       0.0     56,047        -2438.43         229346  0.0
+    8  iny_gas                                  float64       0.0        157               0         224260  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0        254               0         134571  0.0
+   11  tef                                      float64       0.0     15,015               0             93  30.19
+   12  vida_util                                float64      95.5         63               0           8272  1800.0
+   13  tipoextraccion                           object        1.5         11                                 Bombeo Mecánico
+   14  tipoestado                               object        1.5         16                                 Extracción Efectiva
+   15  tipopozo                                 object        1.5          7                                 Petrolífero
+   16  observaciones                            object       92.2        202                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      6,610                                 2013-02-04 12:00:15.321463
+   18  rectificado                              object        0.0          1                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         67               1            441  379
+   21  empresa                                  object        0.0         66                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     65,994                                 YPF.GR.x-6
+   23  formprod                                 object        3.8         76                                 PROS
+   24  profundidad                              float64       0.0      4,536               0          27064  2185.0
+   25  formacion                                object        4.0         74                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        407                                 GRO
+   27  areapermisoconcesion                     object        0.0        405                                 GENERAL ROCA
+   28  idareayacimiento                         object        0.0      1,231                                 Z167
+   29  areayacimiento                           object        0.0      1,112                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0         10                                 NEUQUINA
+   31  provincia                                object        0.0         13                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       25.9          4                                 SERVICIO
+   35  subclasificacion                         object       25.9         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       99.4          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2013-01-31
+
+  ▸ prod_anual_2013_ddjj.csv: 848,758 filas | 71,546 idpozo | 38 columnas | enc=utf-8-sig sep="," | 17s
+  ⚠ prod_anual_2013_ddjj.csv: valores negativos {'prod_pet': 8, 'prod_agua': 7}
+     años:meses -> 2013:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2013  70035  70156  70307  70430  70548  70658  70775  70893  71022  71190  71316  71428
+
+  --- Perfil de columnas: prod_anual_2014_ddjj.csv (868,642 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         66                                 Z001
+    1  anio                                     int64         0.0          1            2014           2014  2014
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     73,227             212         159043  32171
+    4  prod_pet                                 float64       0.0    144,769          -0.001        7226.19  0.0
+    5  prod_gas                                 float64       0.0    117,992               0         136454  0.0
+    6  prod_agua                                float64       0.0    218,926          -0.003          85143  0.0
+    7  iny_agua                                 float64       0.0     57,389             -20         133171  2528.21
+    8  iny_gas                                  float64       0.0         89               0         256292  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0        155               0         130820  0.0
+   11  tef                                      float64       0.0     15,442               0             93  17.02
+   12  vida_util                                float64      96.4         58               0           8272  0.0
+   13  tipoextraccion                           object        0.4         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.4         16                                 En Inyección Efectiva
+   15  tipopozo                                 object        0.4          7                                 Inyección de Agua
+   16  observaciones                            object       93.5        152                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      6,078                                 2014-01-06 17:14:35.090957
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         66               1            440  379
+   21  empresa                                  object        0.0         66                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     67,443                                 PDC.RG.x-1
+   23  formprod                                 object        3.7         76                                 PROS
+   24  profundidad                              float64       0.0      4,622               0          27064  1919.5
+   25  formacion                                object        3.9         74                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        405                                 Z047
+   27  areapermisoconcesion                     object        0.0        403                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,210                                 FDRO
+   29  areayacimiento                           object        0.0      1,095                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0         10                                 NEUQUINA
+   31  provincia                                object        0.0         13                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       25.2          4                                 SERVICIO
+   35  subclasificacion                         object       25.2         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       99.0          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2014-01-31
+
+  ▸ prod_anual_2014_ddjj.csv: 868,642 filas | 73,227 idpozo | 38 columnas | enc=utf-8-sig sep="," | 18s
+  ⚠ prod_anual_2014_ddjj.csv: valores negativos {'prod_pet': 2, 'prod_agua': 5}
+     años:meses -> 2014:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2014  71751  71873  72025  72016  72311  71841  72621  72618  72838  72908  72845  72995
+
+  --- Perfil de columnas: prod_anual_2015_ddjj.csv (887,827 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         64                                 Z001
+    1  anio                                     int64         0.0          1            2015           2015  2015
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     74,859             212         159043  32171
+    4  prod_pet                                 float64       0.0    143,597          -0.001        8040.87  0.0
+    5  prod_gas                                 float64       0.0    119,864          -0.002         129648  0.0
+    6  prod_agua                                float64       0.0    224,573           -1.36          30380  0.0
+    7  iny_agua                                 float64       0.0     58,719               0         432784  2237.25
+    8  iny_gas                                  float64       0.0         89               0          50500  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0        136               0         168480  0.0
+   11  tef                                      float64       0.0     15,834        -0.20833             93  14.52
+   12  vida_util                                float64      96.4         16               0           4620  0.0
+   13  tipoextraccion                           object        0.0         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.0         16                                 En Inyección Efectiva
+   15  tipopozo                                 object        0.0          7                                 Inyección de Agua
+   16  observaciones                            object       92.9        116                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      5,624                                 2015-02-05 14:54:03.82563
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         63               1            440  379
+   21  empresa                                  object        0.0         64                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     68,919                                 PDC.RG.x-1
+   23  formprod                                 object        3.6         77                                 PROS
+   24  profundidad                              float64       0.0      4,722               0          27064  1919.5
+   25  formacion                                object        3.8         75                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        400                                 Z047
+   27  areapermisoconcesion                     object        0.0        398                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,210                                 FDRO
+   29  areayacimiento                           object        0.0      1,095                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          8                                 NEUQUINA
+   31  provincia                                object        0.0         12                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       24.7          4                                 SERVICIO
+   35  subclasificacion                         object       24.7         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       98.6          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2015-01-31
+
+  ▸ prod_anual_2015_ddjj.csv: 887,827 filas | 74,859 idpozo | 38 columnas | enc=utf-8-sig sep="," | 17s
+  ⚠ prod_anual_2015_ddjj.csv: valores negativos {'prod_pet': 9, 'prod_gas': 1, 'prod_agua': 10}
+     años:meses -> 2015:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2015  73115  73271  73381  73630  73792  73943  74074  74220  74382  74538  74681  74800
+
+  --- Perfil de columnas: prod_anual_2016_ddjj.csv (905,108 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         64                                 Z001
+    1  anio                                     int64         0.0          1            2016           2016  2016
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     76,093             212         164544  32171
+    4  prod_pet                                 float64       0.0    147,427           -0.05        7285.86  0.0
+    5  prod_gas                                 float64       0.0    125,198               0         146857  0.0
+    6  prod_agua                                float64       0.0    226,110               0        31311.5  0.0
+    7  iny_agua                                 float64       0.0     58,724        -0.88264         151714  1417.58
+    8  iny_gas                                  float64       0.0         48               0     1.6848e+06  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0        136               0         154336  0.0
+   11  tef                                      float64       0.0     14,105               0         110.59  16.15
+   12  vida_util                                float64      97.0         15               0           4620  0.0
+   13  tipoextraccion                           object        0.0         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.0         16                                 En Inyección Efectiva
+   15  tipopozo                                 object        0.0          7                                 Inyección de Agua
+   16  observaciones                            object       94.0        124                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      5,220                                 2016-02-05 16:09:15.559999
+   18  rectificado                              object        0.0          1                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         66               3            477  379
+   21  empresa                                  object        0.0         64                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     70,000                                 PDC.RG.x-1
+   23  formprod                                 object        3.6         77                                 PROS
+   24  profundidad                              float64       0.0      4,845               0         378939  1919.5
+   25  formacion                                object        3.7         75                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        390                                 Z047
+   27  areapermisoconcesion                     object        0.0        387                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,202                                 FDRO
+   29  areayacimiento                           object        0.0      1,087                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          7                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       24.1          4                                 SERVICIO
+   35  subclasificacion                         object       24.1         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       98.1          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2016-01-31
+
+  ▸ prod_anual_2016_ddjj.csv: 905,108 filas | 76,093 idpozo | 38 columnas | enc=utf-8-sig sep="," | 19s
+  ⚠ prod_anual_2016_ddjj.csv: valores negativos {'prod_pet': 1}
+     años:meses -> 2016:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2016  74926  75025  75152  75255  75326  75410  75516  75551  75635  75659  75776  75877
+
+  --- Perfil de columnas: prod_anual_2017_ddjj.csv (919,319 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         66                                 Z001
+    1  anio                                     int64         0.0          1            2017           2017  2017
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     77,205             212         164544  32171
+    4  prod_pet                                 float64       0.0    149,424           -0.46        7920.28  0.0
+    5  prod_gas                                 float64       0.0    126,149               0         153079  0.0
+    6  prod_agua                                float64       0.0    219,091           -0.36        58974.6  0.0
+    7  iny_agua                                 float64       0.0     55,136         -264.51         170914  3007.34
+    8  iny_gas                                  float64       0.0        134               0        14795.5  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0        133               0         121104  0.0
+   11  tef                                      float64       0.0     14,294              -3          46.88  29.25
+   12  vida_util                                float64      97.3          2               0            383  0.0
+   13  tipoextraccion                           object        0.0         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.0         16                                 En Inyección Efectiva
+   15  tipopozo                                 object        0.0          7                                 Inyección de Agua
+   16  observaciones                            object       94.2        212                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      5,336                                 2017-02-03 15:17:16.288083
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         66               3            477  379
+   21  empresa                                  object        0.0         66                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     70,922                                 PDC.RG.x-1
+   23  formprod                                 object        3.5         77                                 PROS
+   24  profundidad                              float64       0.0      4,979               0         378939  1919.5
+   25  formacion                                object        3.6         75                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        384                                 Z047
+   27  areapermisoconcesion                     object        0.0        382                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,195                                 FDRO
+   29  areayacimiento                           object        0.0      1,083                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          7                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       23.7          4                                 SERVICIO
+   35  subclasificacion                         object       23.7         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       97.7          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2017-01-31
+
+  ▸ prod_anual_2017_ddjj.csv: 919,319 filas | 77,205 idpozo | 38 columnas | enc=utf-8-sig sep="," | 18s
+  ⚠ prod_anual_2017_ddjj.csv: valores negativos {'prod_pet': 3, 'prod_agua': 1}
+     años:meses -> 2017:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2017  76138  76216  76322  76394  76453  76539  76646  76704  76824  76929  77022  77132
+
+  --- Perfil de columnas: prod_anual_2018_ddjj.csv (933,327 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         71                                 Z001
+    1  anio                                     int64         0.0          1            2018           2018  2018
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     78,411             212         164544  32171
+    4  prod_pet                                 float64       0.0    146,386           -0.01          11860  0.0
+    5  prod_gas                                 float64       0.0    123,619               0         128974  0.0
+    6  prod_agua                                float64       0.0    219,735          -59.93        80239.3  0.0
+    7  iny_agua                                 float64       0.0     54,248               0         469722  0.0
+    8  iny_gas                                  float64       0.0        113               0        22776.2  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0         69               0         127126  0.0
+   11  tef                                      float64       0.0     13,359               0           39.8  0.0
+   12  vida_util                                float64      96.8          2               0            383  0.0
+   13  tipoextraccion                           object        0.0         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.0         16                                 En Inyección Efectiva
+   15  tipopozo                                 object        0.0          7                                 Inyección de Agua
+   16  observaciones                            object       93.6        199                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      7,166                                 2018-02-08 15:37:45.934321
+   18  rectificado                              object        0.0          1                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         71               3            477  379
+   21  empresa                                  object        0.0         71                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     71,976                                 PDC.RG.x-1
+   23  formprod                                 object        3.4         77                                 PROS
+   24  profundidad                              float64       0.0      5,215               0         378939  1919.5
+   25  formacion                                object        3.6         75                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        386                                 Z047
+   27  areapermisoconcesion                     object        0.0        383                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,204                                 FDRO
+   29  areayacimiento                           object        0.0      1,090                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          8                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       23.3          4                                 SERVICIO
+   35  subclasificacion                         object       23.3         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       97.3          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2018-01-31
+
+  ▸ prod_anual_2018_ddjj.csv: 933,327 filas | 78,411 idpozo | 38 columnas | enc=utf-8-sig sep="," | 21s
+  ⚠ prod_anual_2018_ddjj.csv: valores negativos {'prod_pet': 1, 'prod_agua': 5}
+     años:meses -> 2018:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2018  77218  77327  77437  77492  77592  77703  77791  77907  78012  78178  78293  78377
+
+  --- Perfil de columnas: prod_anual_2019_ddjj.csv (946,958 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         67                                 Z001
+    1  anio                                     int64         0.0          1            2019           2019  2019
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     79,699             212         164544  32171
+    4  prod_pet                                 float64       0.0    146,311               0          12350  0.0
+    5  prod_gas                                 float64       0.0    122,388               0         109663  0.0
+    6  prod_agua                                float64       0.0    223,575           -6.69        75687.7  0.0
+    7  iny_agua                                 float64       0.0     55,551               0         151032  1818.42
+    8  iny_gas                                  float64       0.0        163               0        25972.5  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0         43               0         121151  0.0
+   11  tef                                      float64       0.0     14,028               0          79.34  23.08
+   12  vida_util                                float64      95.1          2               0            383  0.0
+   13  tipoextraccion                           object        0.0         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.0         16                                 En Inyección Efectiva
+   15  tipopozo                                 object        0.0          7                                 Inyección de Agua
+   16  observaciones                            object       92.0        155                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      8,908                                 2019-02-13 14:47:25.148748
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         68               3            477  379
+   21  empresa                                  object        0.0         67                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     72,909                                 PDC.RG.x-1
+   23  formprod                                 object        3.4         78                                 PROS
+   24  profundidad                              float64       0.0      5,399               0         378939  1919.5
+   25  formacion                                object        3.5         76                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        378                                 Z047
+   27  areapermisoconcesion                     object        0.0        376                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,200                                 FDRO
+   29  areayacimiento                           object        0.0      1,087                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          8                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       22.9          4                                 SERVICIO
+   35  subclasificacion                         object       22.9         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       96.9          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2019-01-31
+
+  ▸ prod_anual_2019_ddjj.csv: 946,958 filas | 79,699 idpozo | 38 columnas | enc=utf-8-sig sep="," | 19s
+  ⚠ prod_anual_2019_ddjj.csv: valores negativos {'prod_agua': 3}
+     años:meses -> 2019:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2019  78468  78459  78561  78641  78710  78833  78949  79042  79341  79458  79215  79281
+
+  --- Perfil de columnas: prod_anual_2020_ddjj.csv (954,001 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         58                                 Z001
+    1  anio                                     int64         0.0          1            2020           2020  2020
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     79,852             212         164544  32171
+    4  prod_pet                                 float64       0.0    143,006               0        10919.8  0.0
+    5  prod_gas                                 float64       0.0    119,156         -12.267         101789  0.0
+    6  prod_agua                                float64       0.0    214,707           -3.79         204924  0.0
+    7  iny_agua                                 float64       0.0     53,118              -2         159971  1846.425
+    8  iny_gas                                  float64       0.0        102               0        6775.29  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0         41               0        74310.4  0.0
+   11  tef                                      float64       0.0     13,655               0             31  31.0
+   12  vida_util                                float64      95.5          2               0            383  0.0
+   13  tipoextraccion                           object        0.0         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.0         16                                 En Inyección Efectiva
+   15  tipopozo                                 object        0.0         10                                 Inyección de Agua
+   16  observaciones                            object       92.2        258                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      7,876                                 2020-02-16 18:00:07.329116
+   18  rectificado                              object        0.0          1                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         58               3            477  379
+   21  empresa                                  object        0.0         58                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     72,972                                 PDC.RG.x-1
+   23  formprod                                 object        3.4         78                                 PROS
+   24  profundidad                              float64       0.0      5,465               0         378939  1919.5
+   25  formacion                                object        3.5         76                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        377                                 Z047
+   27  areapermisoconcesion                     object        0.0        375                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,205                                 FDRO
+   29  areayacimiento                           object        0.0      1,091                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          8                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       22.1          4                                 SERVICIO
+   35  subclasificacion                         object       22.1         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       96.7          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2020-01-31
+
+  ▸ prod_anual_2020_ddjj.csv: 954,001 filas | 79,852 idpozo | 38 columnas | enc=utf-8-sig sep="," | 20s
+  ⚠ prod_anual_2020_ddjj.csv: valores negativos {'prod_gas': 2, 'prod_agua': 4}
+     años:meses -> 2020:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2020  79370  79348  79396  79399  79438  79461  79517  79533  79562  79599  79654  79724
+
+  --- Perfil de columnas: prod_anual_2021_ddjj.csv (961,725 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         58                                 Z001
+    1  anio                                     int64         0.0          1            2021           2021  2021
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     80,553             212         164544  32171
+    4  prod_pet                                 float64       0.0    144,838               0        16513.3  0.0
+    5  prod_gas                                 float64       0.0    118,298           -0.68        93648.3  0.0
+    6  prod_agua                                float64       0.0    214,546           -1.45        34119.7  0.0
+    7  iny_agua                                 float64       0.0     58,124           -0.18         192928  0.0
+    8  iny_gas                                  float64       0.0         76               0         219702  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0         47               0        68124.8  0.0
+   11  tef                                      float64       0.0     14,246               0          36.67  0.0
+   12  vida_util                                float64      95.9          2               0            383  0.0
+   13  tipoextraccion                           object        0.0         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.0         16                                 En Inyección Efectiva
+   15  tipopozo                                 object        0.0          9                                 Acuífero
+   16  observaciones                            object       93.0        346                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      5,396                                 2021-02-19 09:03:42.791525
+   18  rectificado                              object        0.0          1                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         59               3            477  379
+   21  empresa                                  object        0.0         58                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     73,598                                 PDC.RG.x-1
+   23  formprod                                 object        3.3         78                                 PROS
+   24  profundidad                              float64       0.0      5,692               0         378939  1919.5
+   25  formacion                                object        3.5         76                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        376                                 Z047
+   27  areapermisoconcesion                     object        0.0        374                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,206                                 FDRO
+   29  areayacimiento                           object        0.0      1,091                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          8                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       21.9          4                                 SERVICIO
+   35  subclasificacion                         object       21.9         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       96.4          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2021-01-31
+
+  ▸ prod_anual_2021_ddjj.csv: 961,725 filas | 80,553 idpozo | 38 columnas | enc=utf-8-sig sep="," | 18s
+  ⚠ prod_anual_2021_ddjj.csv: valores negativos {'prod_gas': 1, 'prod_agua': 2}
+     años:meses -> 2021:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2021  79778  79815  79907  79946  80023  80091  80176  80261  80333  80372  80471  80552
+
+  --- Perfil de columnas: prod_anual_2022_ddjj.csv (972,170 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         59                                 Z001
+    1  anio                                     int64         0.0          1            2022           2022  2022
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     81,518             212         164544  32171
+    4  prod_pet                                 float64       0.0    149,702           -0.04        14430.1  0.0
+    5  prod_gas                                 float64       0.0    120,011           -0.01        81536.7  0.0
+    6  prod_agua                                float64       0.0    219,166           -1.95        36795.6  0.0
+    7  iny_agua                                 float64       0.0     59,484             -10         193917  0.0
+    8  iny_gas                                  float64       0.0         34               0        1650.89  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0         49               0          44730  0.0
+   11  tef                                      float64       0.0     13,569           -0.04             31  0.0
+   12  vida_util                                float64      97.1          1               0              0  0.0
+   13  tipoextraccion                           object        0.0         11                                 Bombeo Mecánico
+   14  tipoestado                               object        0.0         16                                 Parado Transitoriamente
+   15  tipopozo                                 object        0.0          9                                 Inyección de Agua
+   16  observaciones                            object       93.6        324                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      4,143                                 2022-02-11 10:28:28.327505
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         59             334            478  379
+   21  empresa                                  object        0.0         59                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     74,464                                 PDC.RG.x-1
+   23  formprod                                 object        3.3         79                                 PROS
+   24  profundidad                              float64       0.0      5,896               0         378939  1919.5
+   25  formacion                                object        3.4         77                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        367                                 Z047
+   27  areapermisoconcesion                     object        0.0        366                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,208                                 FDRO
+   29  areayacimiento                           object        0.0      1,092                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          8                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       21.9          4                                 SERVICIO
+   35  subclasificacion                         object       21.9         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       96.0          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2022-01-31
+
+  ▸ prod_anual_2022_ddjj.csv: 972,170 filas | 81,518 idpozo | 38 columnas | enc=utf-8-sig sep="," | 19s
+  ⚠ prod_anual_2022_ddjj.csv: valores negativos {'prod_pet': 1, 'prod_gas': 1, 'prod_agua': 6}
+     años:meses -> 2022:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2022  80602  80665  80721  80806  80887  80969  81073  81146  81236  81293  81355  81417
+
+  --- Perfil de columnas: prod_anual_2023_ddjj.csv (225,574 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         53                                 Z001
+    1  anio                                     int64         0.0          1            2023           2023  2023
+    2  mes                                      int64         0.0          3               1              3  1
+    3  idpozo                                   int64         0.0     80,884             212         164145  32171
+    4  prod_pet                                 float64       0.0     42,980               0        11278.7  0.0
+    5  prod_gas                                 float64       0.0     31,108               0        77671.1  0.0
+    6  prod_agua                                float64       0.0     58,821               0        57112.8  0.0
+    7  iny_agua                                 float64       0.0     15,745               0         181092  0.0
+    8  iny_gas                                  float64       0.0          1               0              0  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0         13               0          28740  0.0
+   11  tef                                      float64       0.0      6,284               0        643.928  0.0
+   12  vida_util                                float64      97.9          1               0              0  0.0
+   13  tipoextraccion                           object        0.0         11                                 Sin Sistema de Extracción
+   14  tipoestado                               object        0.0         16                                 Parado Transitoriamente
+   15  tipopozo                                 object        0.0          9                                 Inyección de Agua
+   16  observaciones                            object       95.1        191                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0        859                                 2023-02-22 09:14:55.564808
+   18  rectificado                              object        0.0          1                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         53             334            476  379
+   21  empresa                                  object        0.0         53                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     73,818                                 PDC.RG.x-1
+   23  formprod                                 object        3.6         79                                 PROS
+   24  profundidad                              float64       0.0      5,916               0         378939  1919.5
+   25  formacion                                object        3.7         77                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        355                                 Z047
+   27  areapermisoconcesion                     object        0.0        353                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,188                                 FDRO
+   29  areayacimiento                           object        0.0      1,074                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          8                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       19.1          4                                 SERVICIO
+   35  subclasificacion                         object       19.1         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       95.6          2                                 TIGHT
+   37  fecha_data                               object        0.0          3                                 2023-01-31
+
+  ▸ prod_anual_2023_ddjj.csv: 225,574 filas | 80,884 idpozo | 38 columnas | enc=utf-8-sig sep="," | 4s
+     años:meses -> 2023:3
+mes       1      2      3
+anio                     
+2023  80755  80834  63985
+  ⚠ prod_anual_2023_ddjj.csv: incompleto, solo 3 meses [np.int64(1), np.int64(2), np.int64(3)]
+
+  --- Perfil de columnas: prod_anual_2024_ddjj.csv (983,710 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         59                                 Z001
+    1  anio                                     int64         0.0          1            2024           2024  2024
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     82,379             212         166379  32171
+    4  prod_pet                                 float64       0.0    157,093           -0.01        24539.2  0.0
+    5  prod_gas                                 float64       0.0    123,956           -0.01         150619  0.0
+    6  prod_agua                                float64       0.0    219,973           -0.51          43783  0.0
+    7  iny_agua                                 float64       0.0     58,615               0         179131  0.0
+    8  iny_gas                                  float64       0.0        112               0         1545.2  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0         74               0        43349.6  0.0
+   11  tef                                      float64       0.0     15,965           -0.01            720  0.0
+   12  vida_util                                float64      97.4          1               0              0  0.0
+   13  tipoextraccion                           object        0.0         11                                 Sin Sistema de Extracción
+   14  tipoestado                               object        0.0         16                                 Parado Transitoriamente
+   15  tipopozo                                 object        0.0         10                                 Inyección de Agua
+   16  observaciones                            object       92.6        235                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      3,009                                 2024-02-22 22:45:06.486649
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         59               3            484  379
+   21  empresa                                  object        0.0         59                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     75,233                                 PDC.RG.x-1
+   23  formprod                                 object        3.3         79                                 PROS
+   24  profundidad                              float64       0.0      6,279               0         378939  1919.5
+   25  formacion                                object        3.4         77                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        363                                 Z047
+   27  areapermisoconcesion                     object        0.0        361                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,191                                 FDRO
+   29  areayacimiento                           object        0.0      1,079                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          8                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       20.5          4                                 SERVICIO
+   35  subclasificacion                         object       20.5         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       95.1          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2024-01-31
+
+  ▸ prod_anual_2024_ddjj.csv: 983,710 filas | 82,379 idpozo | 38 columnas | enc=utf-8-sig sep="," | 21s
+  ⚠ prod_anual_2024_ddjj.csv: valores negativos {'prod_pet': 1, 'prod_gas': 1, 'prod_agua': 1}
+     años:meses -> 2024:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2024  81572  81649  81720  81797  81883  81934  82008  82104  82153  82223  82316  82351
+
+  --- Perfil de columnas: prod_anual_2025_ddjj.csv (991,977 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         69                                 Z001
+    1  anio                                     int64         0.0          1            2025           2025  2025
+    2  mes                                      int64         0.0         12               1             12  1
+    3  idpozo                                   int64         0.0     83,172             212         167153  32171
+    4  prod_pet                                 float64       0.0    173,221           -0.08        26593.3  0.0
+    5  prod_gas                                 float64       0.0    126,987          -12.14         133520  0.0
+    6  prod_agua                                float64       0.0    221,968          -12.11        37771.5  0.0
+    7  iny_agua                                 float64       0.0     56,045               0         218838  0.0
+    8  iny_gas                                  float64       0.0        240               0    9.26737e+06  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0         61               0        47396.8  0.0
+   11  tef                                      float64       0.0     18,017             -23            744  0.0
+   12  vida_util                                float64      92.7          1               0              0  0.0
+   13  tipoextraccion                           object        0.0         11                                 Sin Sistema de Extracción
+   14  tipoestado                               object        0.0         16                                 Parado Transitoriamente
+   15  tipopozo                                 object        0.0          9                                 Inyección de Agua
+   16  observaciones                            object       86.9        219                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      3,171                                 2025-02-15 12:35:43.692591
+   18  rectificado                              object        0.0          2                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         69               3            494  379
+   21  empresa                                  object        0.0         69                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     76,004                                 PDC.RG.x-1
+   23  formprod                                 object        3.2         79                                 PROS
+   24  profundidad                              float64       0.0      6,531               0         378939  1919.5
+   25  formacion                                object        3.4         77                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        364                                 Z047
+   27  areapermisoconcesion                     object        0.0        361                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,188                                 FDRO
+   29  areayacimiento                           object        0.0      1,076                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          8                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       20.2          4                                 SERVICIO
+   35  subclasificacion                         object       20.2         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       94.5          2                                 TIGHT
+   37  fecha_data                               object        0.0         12                                 2025-01-31
+
+  ▸ prod_anual_2025_ddjj.csv: 991,977 filas | 83,172 idpozo | 38 columnas | enc=utf-8-sig sep="," | 20s
+  ⚠ prod_anual_2025_ddjj.csv: valores negativos {'prod_pet': 5, 'prod_gas': 5, 'prod_agua': 2}
+     años:meses -> 2025:12
+mes      1      2      3      4      5      6      7      8      9      10     11     12
+anio                                                                                    
+2025  82412  82490  82556  82651  82734  82804  82184  82659  82846  82829  82881  82931
+
+  --- Perfil de columnas: prod_anual_2026_ddjj.csv (746,027 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idempresa                                object        0.0         70                                 Z001
+    1  anio                                     int64         0.0          1            2026           2026  2026
+    2  mes                                      int64         0.0         10               1             10  1
+    3  idpozo                                   int64         0.0     83,475             212         167626  32171
+    4  prod_pet                                 float64       0.0    166,760          -5e-16        14578.7  0.0
+    5  prod_gas                                 float64       0.0    110,407               0         104142  0.0
+    6  prod_agua                                float64       0.0    182,205           -0.99        28671.3  0.0
+    7  iny_agua                                 float64       0.0     40,646               0         178090  0.0
+    8  iny_gas                                  float64       0.0        186               0    2.79189e+06  0.0
+    9  iny_co2                                  float64       0.0          1               0              0  0.0
+   10  iny_otro                                 float64       0.0         49               0        45740.9  0.0
+   11  tef                                      float64       0.0     21,295               0        1487.98  0.0
+   12  vida_util                                float64      91.6          1               0              0  0.0
+   13  tipoextraccion                           object        0.0         11                                 Sin Sistema de Extracción
+   14  tipoestado                               object        0.0         16                                 Parado Transitoriamente
+   15  tipopozo                                 object        0.0          9                                 Inyección de Agua
+   16  observaciones                            object       86.2        192                                 Cargado automáticamente como [Sin movimi
+   17  fechaingreso                             object        0.0      2,617                                 2026-06-10 16:58:02.172643
+   18  rectificado                              object        0.0          1                                 f
+   19  habilitado                               object        0.0          1                                 t
+   20  idusuario                                int64         0.0         70               3            500  379
+   21  empresa                                  object        0.0         70                                 PETROLERA DEL COMAHUE S.A.
+   22  sigla                                    object        0.0     76,317                                 PDC.RG.x-1
+   23  formprod                                 object        3.2         78                                 PROS
+   24  profundidad                              float64       0.0      6,662               0         378939  1919.5
+   25  formacion                                object        3.4         76                                 punta rosada
+   26  idareapermisoconcesion                   object        0.0        348                                 Z047
+   27  areapermisoconcesion                     object        0.0        346                                 FLOR DE ROCA
+   28  idareayacimiento                         object        0.0      1,144                                 FDRO
+   29  areayacimiento                           object        0.0      1,036                                 FLOR DE ROCA
+   30  cuenca                                   object        0.0          8                                 NEUQUINA
+   31  provincia                                object        0.0         11                                 Rio Negro
+   32  tipo_de_recurso                          object        0.0          4                                 CONVENCIONAL
+   33  proyecto                                 object        0.0          2                                 Sin Proyecto
+   34  clasificacion                            object       19.8          4                                 SERVICIO
+   35  subclasificacion                         object       19.8         15                                 INYECTOR DE AGUA
+   36  sub_tipo_recurso                         object       94.0          2                                 TIGHT
+   37  fecha_data                               object        0.0         10                                 2026-01-31
+
+  ▸ prod_anual_2026_ddjj.csv: 746,027 filas | 83,475 idpozo | 38 columnas | enc=utf-8-sig sep="," | 14s
+  ⚠ prod_anual_2026_ddjj.csv: valores negativos {'prod_pet': 1, 'prod_agua': 1}
+     años:meses -> 2026:10
+mes      1      2      3      4      5      6      7      8      9    10
+anio                                                                    
+2026  82948  83001  83035  82949  83033  83147  82549  82609  82553  203
+     último mes disponible de 2026: 10
+
+==============================================================================
+3. TOTALES NACIONALES POR AÑO (chequeo de unidades y de huecos)
+==============================================================================
+  pet_kbbl_d = miles de barriles/día | gas_MMm3_d = millones de m³/día | nc = no convencional | vm = Vaca Muerta
+ anio                  archivo  filas  pozos  meses  pet_kbbl_d  gas_MMm3_d  pet_nc_kbbl_d  gas_nc_MMm3_d  pozos_vm  pet_vm_kbbl_d  gas_vm_MMm3_d
+ 2006 prod_anual_2006_ddjj.csv 748977  63263     12       642.5       142.1            0.3            1.2       294            0.9            0.1
+ 2007 prod_anual_2007_ddjj.csv 763610  64253     12       631.9       139.9            0.4            1.2       296            1.1            0.1
+ 2008 prod_anual_2008_ddjj.csv 774462  66530     12       618.2       138.6            0.7            1.9       303            1.2            0.1
+ 2009 prod_anual_2009_ddjj.csv 772459  65115     12       609.2       132.6            1.1            2.8       200            1.6            0.1
+ 2010 prod_anual_2010_ddjj.csv 792698  66856     12       595.5       129.0            1.2            3.4       207            1.6            0.1
+ 2011 prod_anual_2011_ddjj.csv 812243  68504     12       560.3       124.6            2.5            5.1       225            2.4            0.2
+ 2012 prod_anual_2012_ddjj.csv 831307  69972     12       557.5       120.8            5.2            6.6       279            4.2            0.4
+ 2013 prod_anual_2013_ddjj.csv 848758  71546     12       546.8       114.2            9.6            8.0       414            8.1            0.7
+ 2014 prod_anual_2014_ddjj.csv 868642  73227     12       539.1       113.6           19.3           13.6       613           17.4            1.6
+ 2015 prod_anual_2015_ddjj.csv 887827  74859     12       540.2       117.5           26.5           20.3       791           22.9            3.3
+ 2016 prod_anual_2016_ddjj.csv 905108  76093     12       519.6       123.2           35.6           28.0       903           30.2            4.4
+ 2017 prod_anual_2017_ddjj.csv 919319  77205     12       487.8       122.2           44.9           32.8      1016           37.9            6.4
+ 2018 prod_anual_2018_ddjj.csv 933327  78411     12       498.2       128.7           65.8           45.7      1216           57.3           18.5
+ 2019 prod_anual_2019_ddjj.csv 946958  79699     12       518.8       135.1           99.0           57.7      1408           90.8           31.5
+ 2020 prod_anual_2020_ddjj.csv 954001  79852     12       491.5       123.5          120.2           52.9      1483          113.7           30.0
+ 2021 prod_anual_2021_ddjj.csv 961725  80553     12       522.8       124.0          168.3           59.2      1758          162.9           36.5
+ 2022 prod_anual_2022_ddjj.csv 972170  81518     12       591.5       132.6          248.6           72.9      2060          243.1           49.9
+ 2023 prod_anual_2023_ddjj.csv 225574  80884      3       584.9       111.3          268.6           64.4      2114          263.9           47.4
+ 2024 prod_anual_2024_ddjj.csv 983710  82379     12       711.3       138.9          396.3           87.7      2803          390.7           69.9
+ 2025 prod_anual_2025_ddjj.csv 991977  83172     12       802.8       141.2          506.1           90.2      3289          501.6           75.5
+ 2026 prod_anual_2026_ddjj.csv 746027  83475     10       815.9       132.2          569.5           90.3      3676          565.7           78.7
+
+  Archivo No Convencional, por año:
+ anio                  archivo  filas  pozos  meses  pet_kbbl_d  gas_MMm3_d  pet_nc_kbbl_d  gas_nc_MMm3_d  pozos_vm  pet_vm_kbbl_d  gas_vm_MMm3_d
+ 2006 prod_no_convencional.csv   2368    201     12         0.3         1.2            0.3            1.2       101            0.1            0.0
+ 2007 prod_no_convencional.csv   2442    209     12         0.4         1.2            0.4            1.2       103            0.1            0.0
+ 2008 prod_no_convencional.csv   2280    253     12         0.7         1.9            0.7            1.9       107            0.1            0.0
+ 2009 prod_no_convencional.csv   1698    150     12         1.1         2.8            1.1            2.8        11            0.2            0.0
+ 2010 prod_no_convencional.csv   2038    199     12         1.2         3.4            1.2            3.4        20            0.2            0.0
+ 2011 prod_no_convencional.csv   2599    249     12         2.5         5.1            2.5            5.1        36            1.0            0.1
+ 2012 prod_no_convencional.csv   3640    345     12         5.2         6.6            5.2            6.6        82            2.8            0.2
+ 2013 prod_no_convencional.csv   5184    536     12         9.6         8.0            9.6            8.0       204            6.8            0.5
+ 2014 prod_no_convencional.csv   8777    882     12        19.3        13.6           19.3           13.6       394           16.5            1.4
+ 2015 prod_no_convencional.csv  12841   1255     12        26.5        20.3           26.5           20.3       571           22.1            3.1
+ 2016 prod_no_convencional.csv  17225   1559     12        35.6        28.0           35.6           28.0       682           29.5            4.3
+ 2017 prod_no_convencional.csv  20734   1870     12        44.9        32.8           44.9           32.8       786           37.3            6.3
+ 2018 prod_no_convencional.csv  24895   2256     12        65.8        45.7           65.8           45.7       981           56.8           18.4
+ 2019 prod_no_convencional.csv  28917   2583     12        98.6        57.6           98.6           57.6      1171           90.0           31.5
+ 2020 prod_no_convencional.csv  31716   2700     12       120.2        52.9          120.2           52.9      1250          113.3           30.0
+ 2021 prod_no_convencional.csv  34506   3045     12       168.3        59.2          168.3           59.2      1525          162.5           36.4
+ 2022 prod_no_convencional.csv  38918   3415     12       248.6        72.9          248.6           72.9      1831          242.6           49.8
+ 2023 prod_no_convencional.csv  43227   3813     12       311.3        77.2          311.3           77.2      2175          305.4           58.2
+ 2024 prod_no_convencional.csv  48451   4241     12       393.5        87.7          393.5           87.7      2570          387.6           69.8
+ 2025 prod_no_convencional.csv  54236   4744     12       506.1        90.2          506.1           90.2      3053          501.2           75.5
+ 2026 prod_no_convencional.csv  44630   5140      9       632.8       100.4          632.8          100.4      3440          628.2           87.4
+
+  Cruce No Convencional vs. anuales filtrados a no convencional (ratio ≈ 1,00 = coinciden):
+ anio  pet_nc_kbbl_d  gas_nc_MMm3_d  pet_kbbl_d  gas_MMm3_d  ratio_pet  ratio_gas
+ 2006          0.265          1.178       0.265       1.178      1.000      1.000
+ 2007          0.362          1.152       0.362       1.150      1.000      0.998
+ 2008          0.691          1.938       0.691       1.938      1.000      1.000
+ 2009          1.138          2.823       1.138       2.823      1.000      1.000
+ 2010          1.151          3.432       1.151       3.432      1.000      1.000
+ 2011          2.500          5.092       2.500       5.092      1.000      1.000
+ 2012          5.235          6.603       5.235       6.603      1.000      1.000
+ 2013          9.582          8.044       9.582       8.044      1.000      1.000
+ 2014         19.325         13.588      19.325      13.588      1.000      1.000
+ 2015         26.469         20.328      26.464      20.316      1.000      0.999
+ 2016         35.610         28.039      35.610      28.039      1.000      1.000
+ 2017         44.931         32.768      44.931      32.810      1.000      1.001
+ 2018         65.807         45.658      65.807      45.693      1.000      1.001
+ 2019         98.994         57.694      98.639      57.603      0.996      0.998
+ 2020        120.216         52.905     120.216      52.905      1.000      1.000
+ 2021        168.335         59.173     168.335      59.173      1.000      1.000
+ 2022        248.641         72.913     248.641      72.931      1.000      1.000
+ 2023        268.638         64.417     311.281      77.207      1.159      1.199
+ 2024        396.257         87.728     393.538      87.684      0.993      0.999
+ 2025        506.146         90.211     506.146      90.211      1.000      1.000
+ 2026        569.518         90.345     632.798     100.384      1.111      1.111
+  ⚠ No Convencional y anuales difieren más de 2% en los años [2023, 2026]
+
+==============================================================================
+4. CONSISTENCIA DE COLUMNAS ENTRE ARCHIVOS DE PRODUCCIÓN
+==============================================================================
+  referencia (40 columnas): ['idempresa', 'anio', 'mes', 'idpozo', 'prod_pet', 'prod_gas', 'prod_agua', 'iny_agua', 'iny_gas', 'iny_co2', 'iny_otro', 'tef', 'vida_util', 'tipoextraccion', 'tipoestado', 'tipopozo', 'observaciones', 'fechaingreso', 'rectificado', 'habilitado', 'idusuario', 'empresa', 'sigla', 'formprod', 'profundidad', 'formacion', 'idareapermisoconcesion', 'areapermisoconcesion', 'idareayacimiento', 'areayacimiento', 'cuenca', 'provincia', 'coordenadax', 'coordenaday', 'tipo_de_recurso', 'proyecto', 'clasificacion', 'subclasificacion', 'sub_tipo_recurso', 'fecha_data']
+  prod_no_convencional.csv         = referencia
+  prod_anual_2006_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2007_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2008_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2009_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2010_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2011_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2012_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2013_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2014_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2015_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2016_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2017_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2018_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2019_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2020_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2021_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2022_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2023_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2024_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2025_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+  prod_anual_2026_ddjj.csv         +[] -['coordenadax', 'coordenaday']
+
+==============================================================================
+5. UNIVERSO VACA MUERTA (desde el archivo No Convencional)
+==============================================================================
+  filas VM: 223,327 | idpozo VM: 3,453 | con producción > 0: 3,399
+  último mes del dataset: 2026-09
+  pozos con ≥12 meses posibles desde el arranque (candidatos a Q12): 2,931
+  pozos con ≥24 meses posibles: 2,476 | ≥36 meses: 2,043
+  tipopozo (último registro de cada pozo): Petrolífero=2,463 | Gasífero=763 | Otro tipo=220 | Sumidero=4 | <NA>=3
+  sub_tipo_recurso (último registro de cada pozo): SHALE=3,448 | TIGHT=3 | <NA>=2
+  tipoextraccion (último registro de cada pozo): Surgencia Natural=1,928 | Bombeo Mecánico=868 | Gas Lift=308 | Plunger Lift=257 | Sin Sistema de Extracción=65 | Electrosumergible=22 | <NA>=3 | Bombeo Hidráulico=2
+  tipoestado (último registro de cada pozo): Extracción Efectiva=2,877 | Parado Transitoriamente=287 | En Estudio=95 | A Abandonar=78 | Abandonado=43 | En Espera de Reparación=29 | En Reserva de Gas=14 | Otras Situación Inactivo=10 | Otras Situación Activo=6 | Abandono Temporario=5 | En Inyección Efectiva=4 | <NA>=3
+  empresa (último registro de cada pozo): YPF S.A.=1,900 | VISTA ENERGY ARGENTINA SAU=278 | TECPETROL S.A.=250 | PAN AMERICAN ENERGY SL=222 | SHELL ARGENTINA S.A.=187 | PLUSPETROL S.A.=125 | TOTAL AUSTRAL S.A.=109 | PAMPA ENERGIA S.A.=104 | PHOENIX GLOBAL RESOURCES S.A.=69 | PLUSPETROL CUENCA NEUQUINA S.R.L.=62 | CHEVRON ARGENTINA S.R.L.=53 | VACA MUERTA INVERSIONES SAU=26
+  areayacimiento (último registro de cada pozo): LOMA CAMPANA-LLL=660 | LA AMARGA CHICA=343 | BANDURRIA SUR=236 | FORTIN DE PIEDRA=204 | LOMA CAMPANA=194 | BAJADA DEL PALO OESTE=177 | LA CALERA=124 | AGUADA PICHANA ESTE VACA MUERTA=100 | EL OREJANO=95 | LA ANGOSTURA SUR I=84 | CRUZ DE LORENA=71 | LINDERO ATRAVESADO OCCIDENTAL=68
+  pozos VM por año de arranque: 2006:6 | 2007:1 | 2010:2 | 2011:20 | 2012:46 | 2013:121 | 2014:176 | 2015:192 | 2016:112 | 2017:101 | 2018:187 | 2019:186 | 2020:88 | 2021:260 | 2022:288 | 2023:331 | 2024:406 | 2025:470 | 2026:406
+
+==============================================================================
+6. ARCHIVOS AUXILIARES (fractura, trayectorias, padrón, listado)
+==============================================================================
+
+  --- Perfil de columnas: fractura_adjunto_iv.csv (5,062 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  id_base_fractura_adjiv                   int64         0.0      5,062              30           5921  30
+    1  idpozo                                   int64         0.0      4,818             458         167635  159910
+    2  sigla                                    object        0.0      4,776                                 APS.Nq.ADC.xp-1033
+    3  cuenca                                   object        0.0          3                                 NEUQUINA
+    4  areapermisoconcesion                     object        0.0        105                                 AGUA DEL CAJON
+    5  yacimiento                               object        0.0        140                                 AGUA DEL CAJON
+    6  formacion_productiva                     object        0.0         28                                 los molles
+    7  tipo_reservorio                          object        0.7          3                                 NO CONVENCIONAL
+    8  subtipo_reservorio                       object       19.2          2                                 SHALE
+    9  longitud_rama_horizontal_m               float64       0.0      2,025               0        5114.11  0.0
+   10  cantidad_fracturas                       int64         0.0         98               1            105  3
+   11  tipo_terminacion                         object        0.0          5                                 Punzado
+   12  arena_bombeada_nacional_tn               float64       0.0      3,407               0          20834  0.0
+   13  arena_bombeada_importada_tn              float64       0.0      2,167               0          80652  0.0
+   14  agua_inyectada_m3                        float64       0.0      4,427               0         537185  2718.2
+   15  co2_inyectado_m3                         float64       0.0        132               0            560  0.0
+   16  presion_maxima_psi                       float64       0.0      3,579               0         209641  10190.0
+   17  potencia_equipos_fractura_hp             float64       1.0      1,925               0         236451  10897.0
+   18  fecha_inicio_fractura                    object        0.0      2,827                                 2019-04-20
+   19  fecha_fin_fractura                       object        0.0      2,743                                 2019-04-30
+   20  fecha_data                               object        0.0        982                                 2019-06-14 17:13:03.68279
+   21  anio_if                                  int64         0.0         19            2006           2026  2019
+   22  mes_if                                   int64         0.0         12               1             12  4
+   23  anio_ff                                  int64         0.0         19            2006           2026  2019
+   24  mes_ff                                   int64         0.0         12               1             12  4
+   25  anio_carga                               int64         0.0          8            2019           2026  2019
+   26  mes_carga                                int64         0.0         12               1             12  6
+   27  empresa_informante                       object        0.0         23                                 CAPEX S.A.
+   28  mes                                      int64         0.0         12               1             12  4
+   29  anio                                     int64         0.0         19            2006           2026  2019
+
+  ▸ fractura_adjunto_iv.csv: 5,062 filas | 30 columnas | enc=utf-8-sig sep=","
+     columnas: ['id_base_fractura_adjiv', 'idpozo', 'sigla', 'cuenca', 'areapermisoconcesion', 'yacimiento', 'formacion_productiva', 'tipo_reservorio', 'subtipo_reservorio', 'longitud_rama_horizontal_m', 'cantidad_fracturas', 'tipo_terminacion', 'arena_bombeada_nacional_tn', 'arena_bombeada_importada_tn', 'agua_inyectada_m3', 'co2_inyectado_m3', 'presion_maxima_psi', 'potencia_equipos_fractura_hp', 'fecha_inicio_fractura', 'fecha_fin_fractura', 'fecha_data', 'anio_if', 'mes_if', 'anio_ff', 'mes_ff', 'anio_carga', 'mes_carga', 'empresa_informante', 'mes', 'anio']
+     idpozo únicos: 4,818 | máx filas por pozo: 6 | pozos con >1 fila: 183
+     top formacion_productiva: vaca muerta=3,146 | lajas=365 | mina el carmen=336 | magallanes=199 | comodoro rivadavia=177 | mulichinco=159 | huitrín=151 | los molles=147 | punta rosada=87 | precuyo=74
+     top tipo_reservorio: NO CONVENCIONAL=4,094 | CONVENCIONAL=932 | <NA>=35 | NO DISCRIMINADO=1
+     top subtipo_reservorio: SHALE=3,159 | <NA>=973 | TIGHT=930
+     top tipo_terminacion: Tapón disparo=2,678 | Punzado=2,151 | Camisas y punzados=114 | Camisas deslizables=70 | Jetteo=49
+     top cuenca: NEUQUINA=4,259 | GOLFO SAN JORGE=589 | AUSTRAL=214
+     top empresa_informante: YPF S.A.=2,241 | TECPETROL S.A.=770 | PAN AMERICAN ENERGY SL=246 | CHEVRON ARGENTINA S.R.L.=223 | COMPAÑÍA GENERAL DE COMBUSTIBLES S.A.=214 | CAPEX S.A.=187 | SHELL ARGENTINA S.A.=180 | TOTAL AUSTRAL S.A.=164 | VISTA ENERGY ARGENTINA SAU=159 | PAMPA ENERGIA S.A.=153
+     fecha_inicio_fractura: 2006-05-19 00:00:00 → 2026-12-05 00:00:00 | sin fecha válida 0.0% | ej. "2019-04-20"
+     fecha_fin_fractura: 2006-05-24 00:00:00 → 2026-09-19 00:00:00 | sin fecha válida 0.0% | ej. "2019-04-30"
+     fecha_data: 2019-06-14 17:13:03.682790 → 2026-10-30 18:53:38.114555 | sin fecha válida 0.0% | ej. "2019-06-14 17:13:03.68279"
+     filas por año según fecha_inicio_fractura: 2006:1 | 2009:5 | 2010:128 | 2011:160 | 2012:170 | 2013:216 | 2014:329 | 2015:351 | 2016:274 | 2017:299 | 2018:350 | 2019:320 | 2020:118 | 2021:365 | 2022:433 | 2023:434 | 2024:383 | 2025:463 | 2026:263
+                              count   min    1%       50%       99%       max  ceros
+id_base_fractura_adjiv        5,062    30 85.61     3,140     5,870     5,921      0
+longitud_rama_horizontal_m    5,062     0     0     1,411     4,211     5,114   2054
+cantidad_fracturas            5,062     1     1        18        75       105      0
+arena_bombeada_nacional_tn    5,062     0     0     3,117 1.642e+04 2.083e+04   1565
+arena_bombeada_importada_tn   5,062     0     0     2.525     3,229 8.065e+04   2521
+agua_inyectada_m3             5,062     0     0 2.185e+04 1.115e+05 5.372e+05    305
+co2_inyectado_m3              5,062     0     0         0     223.3       560   4903
+presion_maxima_psi            5,062     0     0 1.104e+04 1.369e+04 2.096e+05     79
+potencia_equipos_fractura_hp  5,011     0     0  2.23e+04   4.4e+04 2.365e+05    154
+anio_if                       5,062 2,006 2,010     2,019     2,026     2,026      0
+mes_if                        5,062     1     1         6        12        12      0
+anio_ff                       5,062 2,006 2,010     2,019     2,026     2,026      0
+mes_ff                        5,062     1     1         6        12        12      0
+anio_carga                    5,062 2,019 2,019     2,020     2,026     2,026      0
+mes_carga                     5,062     1     1         8        12        12      0
+mes                           5,062     1     1         6        12        12      0
+anio                          5,062 2,006 2,010     2,019     2,026     2,026      0
+
+  --- Perfil de columnas: trayectorias_vm.csv (1,935 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  sigla                                    object        0.0      1,695                                 PAM.Nq.RdA.x-2009(h)
+    1  idpo                                     int64         0.0      1,671               0         166962  166303
+    2  profundidad_final_total_mt               float64       0.0      1,380             626         7785.1  5349.0
+    3  profundidad_vertical_mt                  float64       0.0      1,796         625.579         276939  2633.28
+    4  profundidad_sidetrack_mt                 float64       0.0        186               0        3285.73  2287.0
+    5  largo_rama_horizontal_mt                 float64       0.3      1,555               0         9964.8  2553.2
+    6  unidad_intervalo_navegacion              float64       0.3          6               0              5  2.0
+    7  detalle_unidad_intervalo_navegacion      float64       8.5         13               0             52  0.0
+    8  pnl_md                                   float64       0.3      1,542               0         338602  2795.8
+    9  pnl_tvd                                  float64       0.3      1,536               0         312333  2608.3
+   10  termfin                                  object       59.0        328                                 2025-03-02
+   11  tipopozo                                 int64         0.0          4               2              5  4
+   12  geometria                                object        0.0      1,825                                 0105000020E6100000010000000102000000BC00
+   13  geojson                                  object        0.0      1,825                                 {"type":"MultiLineString","coordinates":
+
+  ▸ trayectorias_vm.csv: 1,935 filas | 14 columnas | enc=utf-8-sig sep=","
+     columnas: ['sigla', 'idpo', 'profundidad_final_total_mt', 'profundidad_vertical_mt', 'profundidad_sidetrack_mt', 'largo_rama_horizontal_mt', 'unidad_intervalo_navegacion', 'detalle_unidad_intervalo_navegacion', 'pnl_md', 'pnl_tvd', 'termfin', 'tipopozo', 'geometria', 'geojson']
+  ⚠ trayectorias_vm.csv: no tiene columna idpozo
+     top tipopozo: 4=1,874 | 2=37 | 3=18 | 5=6
+                                     count   min    1%       50%       99%       max  ceros
+idpo                                 1,935     0     0 1.627e+05 1.668e+05  1.67e+05     94
+profundidad_final_total_mt           1,935   626 2,188     5,587     7,221     7,785      0
+profundidad_vertical_mt              1,935 625.6 2,094     2,947     3,336 2.769e+05      0
+profundidad_sidetrack_mt             1,935     0     0         0     3,252     3,286   1741
+largo_rama_horizontal_mt             1,930     0     0     2,444     3,955     9,965    165
+unidad_intervalo_navegacion          1,930     0     1         2         4         5      1
+detalle_unidad_intervalo_navegacion  1,771     0     0        21        41        52    156
+pnl_md                               1,930     0     0     3,189     6,080 3.386e+05    165
+pnl_tvd                              1,930     0     0     2,964     3,311 3.123e+05    271
+tipopozo                             1,935     2     2         4         4         5      0
+  ⚠ trayectorias_vm.csv.profundidad_vertical_mt: 1 valores > 10.000 m (imposibles)
+  ⚠ trayectorias_vm.csv.pnl_md: 1 valores > 10.000 m (imposibles)
+  ⚠ trayectorias_vm.csv.pnl_tvd: 1 valores > 10.000 m (imposibles)
+
+  --- Perfil de columnas: capitulo_iv_pozos.csv (83,516 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  sigla                                    object        0.0     76,336                                 CH.CH.EaLE.x-1
+    1  idpozo                                   int64         0.0     83,516             212         164864  212
+    2  area                                     object        0.0        446                                 ESTANCIA LA ESCONDIDA
+    3  cod_area                                 object        0.0        450                                 ECH
+    4  empresa                                  object        1.0         69                                 COLHUE HUAPI S.A.
+    5  yacimiento                               object        0.0      1,178                                 ESTANCIA LA ESCONDIDA
+    6  cod_yacimiento                           object        0.0      1,308                                 ELA
+    7  formacion                                object        3.4         78                                 comodoro rivadavia
+    8  cuenca                                   object        0.0         10                                 GOLFO SAN JORGE
+    9  provincia                                object        0.0         13                                 Chubut
+   10  cota                                     float64       0.0     34,545            -100        5543.41  255.0
+   11  profundidad                              float64       0.0      6,128               0         378939  1702.0
+   12  clasificacion                            object        0.0          5                                 EXPLORACION
+   13  subclasificacion                         object        0.0         16                                 EXPLORACION
+   14  tipo_recurso                             object        0.0          5                                 CONVENCIONAL
+   15  sub_tipo_recurso                         object        0.0          3                                 No informado
+   16  gasplus                                  object        0.0          2                                 no
+   17  tipopozo                                 object        0.0         10                                 Petrolífero
+   18  tipoextraccion                           object        0.0         12                                 Bombeo Mecánico
+   19  tipoestado                               object        0.0         17                                 Extracción Efectiva
+   20  adjiv_fecha_inicio_perf                  object       40.9     18,363                                 1996-10-30
+   21  adjiv_fecha_fin_perf                     object       41.1     18,460                                 1996-11-13
+   22  adjiv_fecha_inicio_term                  object       43.8     17,686                                 1996-11-17
+   23  adjiv_fecha_fin_term                     object       43.8     17,731                                 1996-12-07
+   24  geojson                                  object        0.0     77,028                                 {"type":"Point","coordinates":[-68.28785
+   25  geom                                     object        0.0     77,028                                 0101000020E61000008D43FD2E6C1251C00E4B03
+
+  ▸ capitulo_iv_pozos.csv: 83,516 filas | 26 columnas | enc=utf-8-sig sep=","
+     columnas: ['sigla', 'idpozo', 'area', 'cod_area', 'empresa', 'yacimiento', 'cod_yacimiento', 'formacion', 'cuenca', 'provincia', 'cota', 'profundidad', 'clasificacion', 'subclasificacion', 'tipo_recurso', 'sub_tipo_recurso', 'gasplus', 'tipopozo', 'tipoextraccion', 'tipoestado', 'adjiv_fecha_inicio_perf', 'adjiv_fecha_fin_perf', 'adjiv_fecha_inicio_term', 'adjiv_fecha_fin_term', 'geojson', 'geom']
+     idpozo únicos: 83,516 | máx filas por pozo: 1 | pozos con >1 fila: 0
+     top formacion: bajo barreal=9,138 | cañadon seco=8,472 | comodoro rivadavia=8,271 | grupo chubut=7,967 | mina el carmen=4,169 | quintuco=4,058 | agrio=4,016 | formación improductiva=2,966 | <NA>=2,815 | huitrín=2,599
+     top cuenca: GOLFO SAN JORGE=43,676 | NEUQUINA=31,837 | CUYANA=3,723 | AUSTRAL=3,193 | NOROESTE=1,063 | NORESTE=16 | LOS BOLSONES=3 | CAÑADON ASFALTO=2 | ÑIRIHUAU=2 | GENERAL LEVALLE=1
+     top provincia: Santa Cruz=23,469 | Chubut=22,090 | Neuquén=18,274 | Mendoza=8,838 | Rio Negro=5,732 | La Pampa=2,713 | Tierra del Fuego=1,242 | Salta=963 | Estado Nacional=72 | Formosa=65
+     top tipopozo: Petrolífero=39,415 | Otro tipo=27,980 | Inyección de Agua=8,654 | Gasífero=6,443 | Sumidero=626 | Acuífero=331 | No informado=49 | Inyección de Gas=14 | Monitoreo de almacenamiento=2 | Bidireccional de almacenamiento=2
+     top tipoestado: Extracción Efectiva=27,052 | Abandonado=19,164 | En Estudio=8,210 | En Reserva para Recup. Sec./Asist.=7,519 | En Inyección Efectiva=6,146 | Parado Transitoriamente=5,531 | A Abandonar=3,149 | En Espera de Reparación=1,843 | Otras Situación Inactivo=1,425 | Abandono Temporario=1,409
+     top sub_tipo_recurso: No informado=79,749 | SHALE=2,202 | TIGHT=1,565
+     top tipoextraccion: Sin Sistema de Extracción=42,595 | Bombeo Mecánico=21,482 | Surgencia Natural=5,857 | Electrosumergible=5,503 | Cavidad Progresiva=5,113 | Pistoneo (Swabbing)=1,154 | Plunger Lift=1,005 | Gas Lift=594 | Otros Tipos de Extracción=130 | No informado=49
+     top empresa: YPF S.A.=39,420 | PAN AMERICAN ENERGY SL=8,358 | CGC ENERGIA SAU=6,724 | COMPAÑÍAS ASOCIADAS PETROLERAS S.A.=3,851 | TECPETROL S.A.=2,763 | PLUSPETROL S.A.=2,686 | Petrolera Aconcagua Energia S.A.=2,345 | PETROQUIMICA COMODORO RIVADAVIA S.A.=2,315 | OILSTONE ENERGIA S.A.=2,227 | PETROLEOS SUDAMERICANOS S.A.=1,664
+     adjiv_fecha_inicio_perf: 1900-01-01 00:00:00 → 2023-10-30 00:00:00 | sin fecha válida 40.9% | ej. "1996-10-30"
+     adjiv_fecha_fin_perf: 1900-01-01 00:00:00 → 2023-12-03 00:00:00 | sin fecha válida 41.1% | ej. "1996-11-13"
+     adjiv_fecha_inicio_term: 1900-01-01 00:00:00 → 2023-11-20 00:00:00 | sin fecha válida 43.8% | ej. "1996-11-17"
+     adjiv_fecha_fin_term: 1900-01-01 00:00:00 → 2023-12-11 00:00:00 | sin fecha válida 43.8% | ej. "1996-12-07"
+     filas por año según adjiv_fecha_inicio_perf: 1900:38 | 1902:519 | 1903:2 | 1907:1 | 1910:1,367 | 1911:1 | 1912:3 | 1914:1 | 1915:3 | 1916:4 | 1918:3 | 1919:2 | 1921:5 | 1922:7 | 1923:7 | 1924:12 | 1925:19 | 1926:27 | 1927:25 | 1928:34 | 1929:32 | 1930:35 | 1931:75 | 1932:90 | 1933:72 | 1934:80 | 1935:101 | 1936:82 | 1937:101 | 1938:85 | 1939:101 | 1940:97 | 1941:119 | 1942:141 | 1943:109 | 1944:97 | 1945:75 | 1946:73 | 1947:83 | 1948:91 | 1949:94 | 1950:120 | 1951:104 | 1952:186 | 1953:125 | 1954:83 | 1955:93 | 1956:101 | 1957:107 | 1958:128 | 1959:141 | 1960:180 | 1961:198 | 1962:182 | 1963:123 | 1964:184 | 1965:219 | 1966:201 | 1967:343 | 1968:234 | 1969:200 | 1970:263 | 1971:167 | 1972:241 | 1973:245 | 1974:257 | 1975:182 | 1976:187 | 1977:218 | 1978:371 | 1979:320 | 1980:375 | 1981:320 | 1982:347 | 1983:434 | 1984:430 | 1985:460 | 1986:315 | 1987:467 | 1988:440 | 1989:354 | 1990:450 | 1991:516 | 1992:293 | 1993:326 | 1994:704 | 1995:1,284 | 1996:1,261 | 1997:803 | 1998:526 | 1999:501 | 2000:891 | 2001:1,273 | 2002:991 | 2003:1,023 | 2004:1,738 | 2005:1,087 | 2006:1,185 | 2007:1,495 | 2008:1,579 | 2009:1,301 | 2010:1,606 | 2011:1,381 | 2012:1,375 | 2013:1,591 | 2014:1,748 | 2015:1,646 | 2016:1,191 | 2017:1,165 | 2018:1,181 | 2019:1,085 | 2020:413 | 2021:740 | 2022:938 | 2023:523
+                count  min    1%   50%   99%       max  ceros
+cota        8.352e+04 -100 10.41 426.8 1,716     5,543    225
+profundidad 8.352e+04    0     0 1,560 5,426 3.789e+05  10217
+  ⚠ capitulo_iv_pozos.csv.profundidad: 7 valores > 10.000 m (imposibles)
+
+  --- Perfil de columnas: padron_primera_produccion.csv (84,043 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idpozo                                   int64         0.0     84,043             212         164873  212
+    1  anio                                     int64         0.0         18            2006           2023  2006
+    2  mes                                      int64         0.0         12               1             12  1
+
+  ▸ padron_primera_produccion.csv: 84,043 filas | 3 columnas | enc=utf-8-sig sep=","
+     columnas: ['idpozo', 'anio', 'mes']
+     idpozo únicos: 84,043 | máx filas por pozo: 1 | pozos con >1 fila: 0
+         count   min    1%   50%   99%   max  ceros
+anio 8.404e+04 2,006 2,006 2,006 2,023 2,023      0
+mes  8.404e+04     1     1     1     2    12      0
+  listado_pozos_empresas.csv: 84,244 líneas vs 84,242 filas leídas (diferencia 1)
+
+  --- Perfil de columnas: listado_pozos_empresas.csv (84,242 filas) ---
+    #  columna                                  dtype       %null     únicos             min            max  ejemplo
+    0  idpozo                                   int64         0.0     84,242             212         166844  144081
+    1  sigla                                    object        0.0     77,061                                 315
+    2  formprod                                 object        3.2         79                                 FIMP
+    3  idempresa                                object        0.0         93                                 APEA
+    4  idareapermisoconcesion                   object        0.0        370                                 BBA
+    5  idareayacimiento                         object        0.0      1,196                                 BBA
+    6  idcuenca                                 object        0.0         10                                 NEU
+    7  idprovincia                              object        0.0         11                                 Q
+    8  codigopropio                             object        9.5     62,510                                 1140206440315
+    9  nombrepropio                             object        5.4     72,260                                 315
+   10  coordenadax                              float64       0.0     74,827        -72.1059        55.3763  -69.09026849
+   11  coordenaday                              float64       0.0     73,386        -69.4158       -22.0025  -38.9319581
+   12  cota                                     float64       0.0     34,876            -100        5543.41  533.79
+   13  profundidad                              float64       0.0      6,493               0         378939  550.0
+   14  pet_inicial                              float64       0.0     42,165               0    1.91239e+06  0.0
+   15  gas_inicial                              float64       0.0     35,495               0    7.90191e+06  0.0
+   16  agua_inicial                             float64       0.0     37,410               0    4.83521e+06  0.0
+   17  iny_agua_inicial                         float64       0.0      3,701    -3.18082e+06    1.01366e+07  0.0
+   18  iny_gas_inicial                          float64       0.0         92        -18885.5    2.43949e+06  0.0
+   19  iny_otros_inicial                        float64       0.0         21               0    2.50194e+06  0.0
+   20  iny_co2_inicial                          float64       0.0          1               0              0  0.0
+   21  vida_util_inicial                        float64       0.0     15,342               0         257813  0.0
+   22  adjiv_fecha_inicio                       object       39.7     18,851                                 1957-02-21
+   23  adjiv_equipo_utilizar                    object       39.8      2,008                                 R.48
+   24  adjiv_capacidad_perf                     float64      40.3        175      -9.123e+19          36000  0.0
+   25  adjiv_tipo_reservorio                    float64      25.5          4               1              4  2.0
+   26  adjiv_subtipo_reservorio                 float64      94.4          3               0              2  2.0
+   27  adjiv_fecha_fin                          object       39.9     18,952                                 1957-04-12
+   28  adjiv_fecha_inicio_term                  object       42.6     18,148                                 1970-10-05
+   29  adjiv_fecha_fin_term                     object       42.6     18,189                                 1970-10-29
+   30  adjiv_fecha_abandono                     object       95.1      2,767                                 1957-04-12
+   31  adjiv_clasificacion                      float64      21.3          5               0              4  2.0
+   32  adjiv_subclasificacion                   object       21.3         16                                 X
+   33  fechadeingreso                           object       81.6      5,477                                 2024-02-25 12:17:55.235691
+   34  adjiv_comp_perf                          float64      39.9         30               0             29  26.0
+   35  unique_sigla_formprod                    object        0.2          2                                 t
+   36  areapermisoconcesion                     object        0.0        370                                 BAJO BAGUALES
+   37  areayacimiento                           object        0.0      1,082                                 BAJO BAGUALES
+   38  cuenca                                   object        0.0          9                                 NEUQUINA
+   39  provincia                                object        0.0         11                                 Neuquén
+   40  petroleo                                 float64       0.0     65,240          -0.002    1.91239e+06  0.0
+   41  gas                                      float64       0.0     56,971               0    1.68593e+07  0.0
+   42  agua                                     float64       0.0     61,379               0    7.45703e+06  0.0
+   43  periodo                                  float64       0.0     56,395               0         260513  0.0
+   44  clasificacion                            object       21.3          4                                 EXPLORACION
+   45  subclasificacion                         object       21.3         15                                 EXPLORACION
+   46  tipo_reservorio                          object       25.5          4                                 CONVENCIONAL
+   47  subtipo_reservorio                       object       94.5          2                                 TIGHT
+   48  comp_perf                                object       39.9         29                                 YPF
+   49  gasplus                                  object        0.0          2                                 no
+   50  fecha_data                               object       81.6      5,477                                 2024-02-25 12:17:55.235691
+
+  ▸ listado_pozos_empresas.csv: 84,242 filas | 51 columnas | enc=utf-8-sig sep=","
+     columnas: ['idpozo', 'sigla', 'formprod', 'idempresa', 'idareapermisoconcesion', 'idareayacimiento', 'idcuenca', 'idprovincia', 'codigopropio', 'nombrepropio', 'coordenadax', 'coordenaday', 'cota', 'profundidad', 'pet_inicial', 'gas_inicial', 'agua_inicial', 'iny_agua_inicial', 'iny_gas_inicial', 'iny_otros_inicial', 'iny_co2_inicial', 'vida_util_inicial', 'adjiv_fecha_inicio', 'adjiv_equipo_utilizar', 'adjiv_capacidad_perf', 'adjiv_tipo_reservorio', 'adjiv_subtipo_reservorio', 'adjiv_fecha_fin', 'adjiv_fecha_inicio_term', 'adjiv_fecha_fin_term', 'adjiv_fecha_abandono', 'adjiv_clasificacion', 'adjiv_subclasificacion', 'fechadeingreso', 'adjiv_comp_perf', 'unique_sigla_formprod', 'areapermisoconcesion', 'areayacimiento', 'cuenca', 'provincia', 'petroleo', 'gas', 'agua', 'periodo', 'clasificacion', 'subclasificacion', 'tipo_reservorio', 'subtipo_reservorio', 'comp_perf', 'gasplus', 'fecha_data']
+     idpozo únicos: 84,242 | máx filas por pozo: 1 | pozos con >1 fila: 0
+     top formprod: BBAR=9,197 | CORI=8,566 | CSEC=8,489 | GCHU=8,021 | MELC=4,149 | QTUC=4,019 | AGRI=3,948 | VMUT=3,183 | FIMP=2,724 | <NA>=2,680
+     top tipo_reservorio: CONVENCIONAL=57,690 | <NA>=21,518 | NO CONVENCIONAL=4,633 | SIN RESERVORIO=396 | NO DISCRIMINADO=5
+     top subtipo_reservorio: <NA>=79,612 | SHALE=3,014 | TIGHT=1,616
+     top cuenca: GOLFO SAN JORGE=44,045 | NEUQUINA=32,366 | CUYANA=3,684 | AUSTRAL=3,133 | NOROESTE=996 | NORESTE=11 | <NA>=3 | ÑIRIHUAU=2 | ARGENTINA NORTE=1 | CAÑADON ASFALTO=1
+     top provincia: Santa Cruz=23,580 | Chubut=22,298 | Neuquén=18,950 | Mendoza=8,744 | Rio Negro=5,646 | La Pampa=2,710 | Tierra del Fuego=1,242 | Salta=896 | Estado Nacional=65 | Formosa=65
+     adjiv_fecha_inicio: 1900-01-01 00:00:00 → 2025-09-08 00:00:00 | sin fecha válida 39.7% | ej. "1957-02-21"
+     adjiv_fecha_fin: 1900-01-01 00:00:00 → 2025-10-13 00:00:00 | sin fecha válida 39.9% | ej. "1957-04-12"
+     adjiv_fecha_inicio_term: 1900-01-01 00:00:00 → 2025-09-22 00:00:00 | sin fecha válida 42.6% | ej. "1970-10-05"
+     adjiv_fecha_fin_term: 1900-01-01 00:00:00 → 2025-10-01 00:00:00 | sin fecha válida 42.6% | ej. "1970-10-29"
+     adjiv_fecha_abandono: 1900-01-01 00:00:00 → 2025-02-05 00:00:00 | sin fecha válida 98.1% | ej. "1957-04-12"
+     fechadeingreso: 2013-08-01 16:04:50.089406 → 2025-10-16 09:10:19.898696 | sin fecha válida 81.6% | ej. "2024-02-25 12:17:55.235691"
+     fecha_data: 2013-08-01 16:04:50.089406 → 2025-10-16 09:10:19.898696 | sin fecha válida 81.6% | ej. "2024-02-25 12:17:55.235691"
+     filas por año según adjiv_fecha_inicio: 1900:37 | 1902:522 | 1903:2 | 1907:1 | 1910:1,363 | 1911:1 | 1912:3 | 1914:1 | 1915:3 | 1916:4 | 1918:3 | 1919:2 | 1921:5 | 1922:7 | 1923:7 | 1924:12 | 1925:17 | 1926:26 | 1927:24 | 1928:34 | 1929:32 | 1930:35 | 1931:75 | 1932:90 | 1933:70 | 1934:79 | 1935:101 | 1936:81 | 1937:101 | 1938:85 | 1939:98 | 1940:96 | 1941:118 | 1942:140 | 1943:108 | 1944:97 | 1945:76 | 1946:72 | 1947:84 | 1948:90 | 1949:94 | 1950:114 | 1951:97 | 1952:174 | 1953:106 | 1954:75 | 1955:94 | 1956:100 | 1957:107 | 1958:129 | 1959:139 | 1960:178 | 1961:198 | 1962:183 | 1963:127 | 1964:187 | 1965:219 | 1966:201 | 1967:345 | 1968:228 | 1969:199 | 1970:263 | 1971:157 | 1972:240 | 1973:240 | 1974:253 | 1975:177 | 1976:182 | 1977:211 | 1978:367 | 1979:318 | 1980:373 | 1981:316 | 1982:345 | 1983:423 | 1984:428 | 1985:455 | 1986:317 | 1987:463 | 1988:436 | 1989:349 | 1990:447 | 1991:511 | 1992:290 | 1993:330 | 1994:702 | 1995:1,290 | 1996:1,257 | 1997:803 | 1998:524 | 1999:499 | 2000:889 | 2001:1,278 | 2002:990 | 2003:1,028 | 2004:1,738 | 2005:1,091 | 2006:1,196 | 2007:1,503 | 2008:1,575 | 2009:1,307 | 2010:1,605 | 2011:1,387 | 2012:1,368 | 2013:1,586 | 2014:1,744 | 2015:1,649 | 2016:1,191 | 2017:1,159 | 2018:1,177 | 2019:1,085 | 2020:416 | 2021:750 | 2022:976 | 2023:944 | 2024:808 | 2025:262
+                             count        min     1%    50%       99%       max  ceros
+coordenadax              8.424e+04     -72.11 -69.98  -68.4    -64.06     55.38      0
+coordenaday              8.424e+04     -69.42    -53 -45.71     -23.7       -22      0
+cota                     8.424e+04       -100  10.65  427.5     1,716     5,543    206
+profundidad              8.424e+04          0      0  1,583     5,910 3.789e+05  10254
+pet_inicial              8.424e+04          0      0    801 2.117e+05 1.912e+06  38378
+gas_inicial              8.424e+04          0      0      0 2.169e+05 7.902e+06  48025
+agua_inicial             8.424e+04          0      0      0 7.898e+05 4.835e+06  42940
+iny_agua_inicial         8.424e+04 -3.181e+06      0      0 6.519e+05 1.014e+07  80517
+iny_gas_inicial          8.424e+04 -1.889e+04      0      0         0 2.439e+06  84147
+iny_otros_inicial        8.424e+04          0      0      0         0 2.502e+06  84222
+iny_co2_inicial          8.424e+04          0      0      0         0         0  84242
+vida_util_inicial        8.424e+04          0      0      0 1.164e+04 2.578e+05  66137
+adjiv_capacidad_perf     5.033e+04 -9.123e+19      0  2,000     6,500   3.6e+04  18647
+adjiv_tipo_reservorio    6.272e+04          1      2      2         3         4      0
+adjiv_subtipo_reservorio     4,717          0      0      1         2         2     87
+adjiv_clasificacion      6.632e+04          0      1      1         3         4     15
+adjiv_comp_perf          5.061e+04          0      0     14        26        29  12328
+petroleo                 8.424e+04     -0.002      0  9,013 2.374e+05 1.912e+06  16242
+gas                      8.424e+04          0      0  614.7 4.118e+05 1.686e+07  26439
+agua                     8.424e+04          0      0  8,655 1.668e+06 7.457e+06  20142
+periodo                  8.424e+04          0      0  2,301 1.549e+04 2.605e+05  19708
+  ⚠ listado_pozos_empresas.csv.profundidad: 7 valores > 10.000 m (imposibles)
+
+==============================================================================
+7. COBERTURA: % de pozos VM con producción que aparece en cada archivo (por año de arranque)
+==============================================================================
+  ⚠ capitulo_iv_pozos.csv: solo 3% de los pozos VM que arrancaron en 2024-2025 aparecen en este archivo
+  ⚠ padron_primera_produccion.csv: solo 3% de los pozos VM que arrancaron en 2024-2025 aparecen en este archivo
+         pozos_vm  fractura_adjunto_iv  capitulo_iv_pozos  padron_primera_produccion  listado_pozos_empresas
+periodo                                                                                                     
+2006          6.0                  0.0              100.0                      100.0                   100.0
+2007          1.0                  0.0              100.0                      100.0                   100.0
+2010          2.0                  0.0              100.0                      100.0                   100.0
+2011         20.0                  5.0              100.0                      100.0                   100.0
+2012         46.0                 47.8              100.0                      100.0                    97.8
+2013        121.0                 82.6              100.0                      100.0                    98.3
+2014        176.0                 91.5              100.0                      100.0                    98.9
+2015        192.0                 93.8              100.0                      100.0                   100.0
+2016        112.0                 92.9              100.0                      100.0                   100.0
+2017        101.0                 98.0              100.0                      100.0                    99.0
+2018        187.0                 98.4              100.0                      100.0                   100.0
+2019        186.0                 96.8              100.0                      100.0                    99.5
+2020         88.0                 94.3              100.0                      100.0                   100.0
+2021        260.0                 98.1              100.0                      100.0                   100.0
+2022        288.0                 99.0              100.0                      100.0                   100.0
+2023        331.0                 97.9               92.1                       91.5                   100.0
+2024        406.0                 92.9                4.7                        4.7                   100.0
+2025        470.0                 96.0                1.5                        1.5                    81.1
+2026        406.0                 76.6                0.0                        0.0                     2.7
+TOTAL      3399.0                 91.7               62.3                       62.2                    85.6
+
+==============================================================================
+8. SHAPEFILES
+==============================================================================
+
+  ▸ capitulo_iv_pozos_shp.zip: 5 archivos internos | integridad ZIP: OK
+     shapefile-de-pozos-shp.shp: 83,523 geometrías | CRS EPSG:4326 | tipos {'Point': 83523}
+     límites (xmin, ymin, xmax, ymax): [-72.1059, -69.4158, -38.5901, -22.0026]
+     columnas: ['SIGLA', 'IDENTIFICA', 'EMPRESA', 'AREA', 'YACIMIENTO', 'FORMACION', 'CUENCA', 'PROVINCIA', 'COTA', 'PROFUNDIDA', 'CLASIFICAC', 'SUBCLASIFI', 'TIPO_RECUR', 'SUB_TIPO_R', 'GASPLUS', 'TIPO_POZO', 'TIPO_EXTRA', 'TIPO_ESTAD', 'FECHA_INIC', 'FECHA_FIN_', 'ASFECHA_IN', 'FECHA_F_01', 'geometry']
+                                      0                            1                            2
+SIGLA                    CH.CH.EaLE.x-1               CH.CH.EaLE.x-2                 CH.CH.EaLE-3
+IDENTIFICA                          212                          213                          214
+EMPRESA               COLHUE HUAPI S.A.            COLHUE HUAPI S.A.            COLHUE HUAPI S.A.
+AREA        ESTANCIA LA ESCONDIDA (ECH)  ESTANCIA LA ESCONDIDA (ECH)  ESTANCIA LA ESCONDIDA (ECH)
+YACIMIENTO  ESTANCIA LA ESCONDIDA (ELA)  ESTANCIA LA ESCONDIDA (ELA)  ESTANCIA LA ESCONDIDA (ELA)
+FORMACION            comodoro rivadavia           comodoro rivadavia           comodoro rivadavia
+CUENCA                  GOLFO SAN JORGE              GOLFO SAN JORGE              GOLFO SAN JORGE
+PROVINCIA                        Chubut                       Chubut                       Chubut
+COTA                              255 m                        251 m                     256.15 m
+PROFUNDIDA                       1702 m                       1350 m                       1350 m
+CLASIFICAC                  EXPLORACION                  EXPLORACION                  EXPLOTACION
+SUBCLASIFI                  EXPLORACION                  EXPLORACION                   DESARROLLO
+TIPO_RECUR                 CONVENCIONAL                 CONVENCIONAL                 CONVENCIONAL
+SUB_TIPO_R                 No informado                 No informado                 No informado
+GASPLUS                              no                           no                           no
+TIPO_POZO                   Petrolífero            Inyección de Agua                  Petrolífero
+TIPO_EXTRA              Bombeo Mecánico    Sin Sistema de Extracción              Bombeo Mecánico
+TIPO_ESTAD          Extracción Efectiva        En Inyección Efectiva          Extracción Efectiva
+FECHA_INIC          1996-10-30 00:00:00          1996-10-14 00:00:00          1997-01-30 00:00:00
+FECHA_FIN_          1996-11-13 00:00:00          1996-11-13 00:00:00          1997-02-07 00:00:00
+ASFECHA_IN          1996-11-17 00:00:00          1996-12-09 00:00:00          1997-03-02 00:00:00
+FECHA_F_01          1996-12-07 00:00:00          1996-12-17 00:00:00          1997-03-10 00:00:00
+
+  ▸ trayectorias_vm_shp.zip: 5 archivos internos | integridad ZIP: OK
+     trayectorias-de-pozo-vaca-muerta-shp.shp: 1,935 geometrías | CRS EPSG:4326 | tipos {'LineString': 1935}
+     límites (xmin, ymin, xmax, ymax): [-69.4776, -38.8598, -68.2787, -37.2628]
+     columnas: ['SIGLA', 'IDPO', 'PROFUNDIDA', 'PROFUND_01', 'PROFUNDIAD', 'LARGO_RAMA', 'UNIDAD_INT', 'DETALLE_UN', 'PNL_MD', 'PNL_TVD', 'TERMFIN', 'TIPOPOZO', 'geometry']
+                               0                    1                    2
+SIGLA       PAM.Nq.RdA.x-2009(h)   PAM.Nq.RdA-2006(h)   PLU.Nq.LCa-3002(h)
+IDPO                      166303               166596               163134
+PROFUNDIDA                5349.0               5435.0              5753.36
+PROFUND_01               2633.28              2681.07              2993.23
+PROFUNDIAD                2287.0                  0.0                  0.0
+LARGO_RAMA                2553.2               2552.9               2559.7
+UNIDAD_INT                   2.0                  1.0                  1.0
+DETALLE_UN                   0.0                  0.0                 12.0
+PNL_MD                    2795.8               2859.3               5753.0
+PNL_TVD                   2608.3               2671.1                  0.0
+TERMFIN      2025-03-02 00:00:00  2025-05-08 00:00:00  2022-03-19 00:00:00
+TIPOPOZO                       4                    4                    4
+
+==============================================================================
+9. RESUMEN PARA PEGAR EN EL CHAT
+==============================================================================
+  Archivos:
+   ✓ prod_no_convencional.csv            148.9 MB  manual                   2026-11-09
+   ✓ capitulo_iv_pozos.csv                32.6 MB  wayback 20231231011356   2023-12-31
+   ✓ capitulo_iv_pozos_shp.zip             4.0 MB  wayback 20231230165344   2023-12-30
+   ✓ padron_primera_produccion.csv         1.1 MB  wayback 20240110162440   2024-01-10
+   ✓ listado_pozos_empresas.csv           27.1 MB  manual                   2026-11-09
+   ✓ fractura_adjunto_iv.csv               1.3 MB  manual                   2026-11-09
+   ✓ trayectorias_vm.csv                  33.4 MB  wayback 20260408200538   2026-04-08
+   ✓ trayectorias_vm_shp.zip               5.3 MB  wayback 20260408200540   2026-04-08
+   ✓ prod_anual_2006_ddjj.csv            236.0 MB  wayback 20240110162315   2024-01-10
+   ✓ prod_anual_2007_ddjj.csv            240.5 MB  wayback 20240110162701   2024-01-10
+   ✓ prod_anual_2008_ddjj.csv            244.9 MB  manual                   2026-11-09
+   ✓ prod_anual_2009_ddjj.csv            245.8 MB  wayback 20240110162609   2024-01-10
+   ✓ prod_anual_2010_ddjj.csv            252.3 MB  wayback 20240113044012   2024-01-13
+   ✓ prod_anual_2011_ddjj.csv            258.6 MB  wayback 20240110162337   2024-01-10
+   ✓ prod_anual_2012_ddjj.csv            265.3 MB  wayback 20240111055523   2024-01-11
+   ✓ prod_anual_2013_ddjj.csv            270.1 MB  wayback 20240111045425   2024-01-11
+   ✓ prod_anual_2014_ddjj.csv            275.3 MB  wayback 20240110162310   2024-01-10
+   ✓ prod_anual_2015_ddjj.csv            282.3 MB  wayback 20240115041850   2024-01-15
+   ✓ prod_anual_2016_ddjj.csv            287.4 MB  wayback 20240111194405   2024-01-11
+   ✓ prod_anual_2017_ddjj.csv            291.6 MB  wayback 20240111085054   2024-01-11
+   ✓ prod_anual_2018_ddjj.csv            296.9 MB  wayback 20240110162301   2024-01-10
+   ✓ prod_anual_2019_ddjj.csv            300.3 MB  wayback 20240110162425   2024-01-10
+   ✓ prod_anual_2020_ddjj.csv            301.9 MB  manual                   2026-11-09
+   ✓ prod_anual_2021_ddjj.csv            303.8 MB  manual                   2026-11-09
+   ✓ prod_anual_2022_ddjj.csv            305.9 MB  wayback 20240110162337   2024-01-10
+   ✓ prod_anual_2023_ddjj.csv             70.5 MB  wayback 20240110162420   2024-01-10
+   ✓ prod_anual_2024_ddjj.csv            307.6 MB  manual                   2026-11-09
+   ✓ prod_anual_2025_ddjj.csv            315.4 MB  manual                   2026-11-09
+   ✓ prod_anual_2026_ddjj.csv            241.9 MB  manual                   2026-11-09
+
+  Avisos (32):
+   - prod_anual_2023_ddjj.csv: pesa 70 MB contra una mediana de 275 MB de los anuales (posible archivo incompleto)
+   - prod_no_convencional.csv: valores negativos {'prod_pet': 1, 'prod_gas': 2}
+   - prod_anual_2006_ddjj.csv: valores negativos {'prod_pet': 1}
+   - prod_anual_2007_ddjj.csv: valores negativos {'prod_agua': 1}
+   - prod_anual_2008_ddjj.csv: valores negativos {'prod_pet': 2, 'prod_agua': 3}
+   - prod_anual_2009_ddjj.csv: valores negativos {'prod_pet': 1, 'prod_agua': 9}
+   - prod_anual_2010_ddjj.csv: valores negativos {'prod_agua': 6}
+   - prod_anual_2011_ddjj.csv: valores negativos {'prod_agua': 4}
+   - prod_anual_2012_ddjj.csv: valores negativos {'prod_pet': 8, 'prod_agua': 11}
+   - prod_anual_2013_ddjj.csv: valores negativos {'prod_pet': 8, 'prod_agua': 7}
+   - prod_anual_2014_ddjj.csv: valores negativos {'prod_pet': 2, 'prod_agua': 5}
+   - prod_anual_2015_ddjj.csv: valores negativos {'prod_pet': 9, 'prod_gas': 1, 'prod_agua': 10}
+   - prod_anual_2016_ddjj.csv: valores negativos {'prod_pet': 1}
+   - prod_anual_2017_ddjj.csv: valores negativos {'prod_pet': 3, 'prod_agua': 1}
+   - prod_anual_2018_ddjj.csv: valores negativos {'prod_pet': 1, 'prod_agua': 5}
+   - prod_anual_2019_ddjj.csv: valores negativos {'prod_agua': 3}
+   - prod_anual_2020_ddjj.csv: valores negativos {'prod_gas': 2, 'prod_agua': 4}
+   - prod_anual_2021_ddjj.csv: valores negativos {'prod_gas': 1, 'prod_agua': 2}
+   - prod_anual_2022_ddjj.csv: valores negativos {'prod_pet': 1, 'prod_gas': 1, 'prod_agua': 6}
+   - prod_anual_2023_ddjj.csv: incompleto, solo 3 meses [np.int64(1), np.int64(2), np.int64(3)]
+   - prod_anual_2024_ddjj.csv: valores negativos {'prod_pet': 1, 'prod_gas': 1, 'prod_agua': 1}
+   - prod_anual_2025_ddjj.csv: valores negativos {'prod_pet': 5, 'prod_gas': 5, 'prod_agua': 2}
+   - prod_anual_2026_ddjj.csv: valores negativos {'prod_pet': 1, 'prod_agua': 1}
+   - No Convencional y anuales difieren más de 2% en los años [2023, 2026]
+   - trayectorias_vm.csv: no tiene columna idpozo
+   - trayectorias_vm.csv.profundidad_vertical_mt: 1 valores > 10.000 m (imposibles)
+   - trayectorias_vm.csv.pnl_md: 1 valores > 10.000 m (imposibles)
+   - trayectorias_vm.csv.pnl_tvd: 1 valores > 10.000 m (imposibles)
+   - capitulo_iv_pozos.csv.profundidad: 7 valores > 10.000 m (imposibles)
+   - listado_pozos_empresas.csv.profundidad: 7 valores > 10.000 m (imposibles)
+   - capitulo_iv_pozos.csv: solo 3% de los pozos VM que arrancaron en 2024-2025 aparecen en este archivo
+   - padron_primera_produccion.csv: solo 3% de los pozos VM que arrancaron en 2024-2025 aparecen en este archivo
+
+  Conviene volver a bajar a mano (versión vieja o incompleta):
+   - capitulo_iv_pozos.csv: copia de 2023-12-31: le faltan los pozos posteriores a esa fecha
+       http://datos.energia.gob.ar/dataset/c846e79c-026c-4040-897f-1ad3543b407c/resource/cb5c0f04-7835-45cd-b982-3e25ca7d7751/download/capitulo-iv-pozos.csv
+   - capitulo_iv_pozos_shp.zip: copia de 2023-12-30: le faltan los pozos posteriores a esa fecha
+       http://datos.energia.gob.ar/dataset/c846e79c-026c-4040-897f-1ad3543b407c/resource/3fcda0c5-68aa-4f33-bbe2-0180e6dbeebe/download/shapefile-de-pozos.zip
+   - padron_primera_produccion.csv: copia de 2024-01-10: le faltan los pozos posteriores a esa fecha
+       http://datos.energia.gob.ar/dataset/c846e79c-026c-4040-897f-1ad3543b407c/resource/5578dd48-d0dd-487e-8ddc-bd3ebb1afef0/download/padrn-de-pozos-de-captulo-iv-con-fecha-de-primera-produccin.csv
+   - prod_anual_2023_ddjj.csv: incompleto (3 meses)
+       http://datos.energia.gob.ar/dataset/c846e79c-026c-4040-897f-1ad3543b407c/resource/4b31fa79-dc2d-4228-a6ac-7e804cb36d1d/download/produccin-de-pozos-de-gas-y-petrleo-2023-ddjj-abiertas-y-cerradas-.csv
+
+  Parquet en: /content/drive/MyDrive/VacaMuerta/data_parquet (27 archivos)
+  Reporte completo: /content/drive/MyDrive/VacaMuerta/reports/verificacion_datos.txt
+
+✓ Celda 2 terminada.
