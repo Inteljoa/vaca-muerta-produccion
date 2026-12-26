@@ -2,11 +2,11 @@
 
 Cuánto se puede saber de un pozo de petróleo o gas de Vaca Muerta (Neuquén, Argentina) usando solo datos públicos: antes de que produzca y mirando sus primeros meses.
 
-- **[Tablero interactivo](docs/tablero/index.html):** mapa con 2.013 pozos, semáforo, pronóstico de cada uno y calculadora de cuánto tarda en pagarse.
-- **[Informe](docs/index.html):** los datos, los métodos, los resultados y los límites, explicados.
+- **[Tablero interactivo](https://inteljoa.github.io/vaca-muerta-produccion/tablero/):** mapa con 2.013 pozos, semáforo, pronóstico de cada uno y calculadora de cuánto tarda en pagarse.
+- **[Informe](https://inteljoa.github.io/vaca-muerta-produccion/):** los datos, los métodos, los resultados y los límites, explicados.
 - **[Notebook](notebooks/vaca_muerta_pipeline.ipynb):** las 16 celdas del trabajo, de los CSV oficiales al tablero.
 
-Las dos páginas necesitan un servidor web, como GitHub Pages desde la carpeta `docs/`. El tablero no abre con doble clic porque lee sus datos de archivos aparte.
+El código de las dos páginas está en `docs/`. Para verlas en una copia local hace falta un servidor web, por ejemplo `python -m http.server --directory docs`.
 
 | | Pregunta | Resultado |
 |---|---|---|
