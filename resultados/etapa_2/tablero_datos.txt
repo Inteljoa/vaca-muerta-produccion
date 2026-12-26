@@ -1,0 +1,62 @@
+
+==============================================================================
+A. ¿QUÉ TAN SÓLIDO ES EL EXAMEN APROBADO?
+==============================================================================
+  datos hasta 2026-11 | 2,013 pozos. Corrección: la Celda 15 decía "2019" por un error de fechas; el examen y los m³ pronosticados no cambian.
+  3 meses: 31 pozos | orden 0.90 | sin el mejor yacimiento (CRUZ DE LORENA) 0.92 | dentro de cada yacimiento 0.94 (regla simple 0.81) | le gana a la regla simple: no se puede asegurar
+  2 meses: 57 pozos | orden 0.75 | sin el mejor yacimiento (BAJO DEL CHOIQUE) 0.72 | dentro de cada yacimiento 0.78 (regla simple 0.78) | le gana a la regla simple: sí
+  1 mes: 101 pozos | orden 0.57 | sin el mejor yacimiento (BAJO DEL CHOIQUE) 0.51 | dentro de cada yacimiento 0.50 (regla simple 0.49) | le gana a la regla simple: sí
+
+==============================================================================
+B. ¿SIRVE PARA MÁS LARGO PLAZO? Petróleo acumulado hasta el mes 12, 24 y 36
+==============================================================================
+  Desarrollo con pozos viejos, año por año, aprendiendo solo de lo conocido al empezar cada año. Error sobre lo que FALTABA producir.
+  Regla escrita antes de correr: en cada caso el tablero usa el método con menor error (modelo, regla simple o el promedio).
+
+ meses_vistos  hasta_mes  pozos  anios  error_modelo_%  error_regla_%  error_promedio_%   se_usa  sesgo_%  orden  rango80_contuvo_%  error_acumulado_total_%
+            1         12   1345      6           20.18          31.05             23.43   modelo    12.00   0.48              73.98                    18.81
+            1         24    966      5           21.56          31.98             23.00   modelo    12.48   0.47              77.64                    20.74
+            1         36    594      3           21.53          32.28             23.11   modelo    12.10   0.45              82.83                    20.89
+            3         12   1345      6           21.27          21.54             20.06 promedio     8.85   0.62              73.98                    13.34
+            3         24    966      5           21.68          22.04             20.12 promedio     6.30   0.57              75.78                    15.52
+            3         36    594      3           19.82          21.65             18.40 promedio     6.42   0.62              83.33                    15.15
+            6         12   1345      6           19.02          16.83             16.60 promedio     7.55   0.72              72.86                     6.25
+            6         24    966      5           22.29          18.00             18.70    regla     3.93   0.67              74.84                    10.37
+            6         36    594      3           22.12          19.15             19.84    regla     5.27   0.67              76.26                    12.28
+           12         24    966      5           22.54          18.25             19.30    regla    -5.33   0.67              75.88                     5.67
+           12         36    594      3           22.32          19.27             18.96 promedio     1.78   0.68              77.44                     8.25
+
+==============================================================================
+C. ARMADO DEL TABLERO
+==============================================================================
+  pronósticos a 12/24/36 meses para 1023 pozos arrancados desde 2023-12
+  semáforo corregido: cambia el color de 11 de los 80 pozos jóvenes. El archivo con huella digital no se toca.
+  color, pozos arrancados en los últimos 24 meses: {'verde': 247, 'amarillo': 237, 'rojo': 236}
+  ✓ reports/tablero.json: 2,013 pozos | 0.83 MB
+
+  Yacimientos, pozos arrancados en los últimos 24 meses (8 o más). Puntaje: 0 = el peor, 100 = el mejor, por metro de rama
+
+                               pozos  puntaje_mediano  verdes_pct  p50_primer_anio_m3
+area                                                                                 
+BAJO DEL CHOIQUE                  39             92.0        85.0             83724.0
+CRUZ DE LORENA                    16             91.0        75.0             42963.0
+LOMA CAMPANA                      11             78.0        91.0                 NaN
+LA ANGOSTURA SUR II               22             70.0        59.0             46968.0
+MATA MORA NORTE                   18             64.0        44.0             43418.0
+EL TRAPIAL ESTE                   24             60.0        38.0             41274.0
+LA ANGOSTURA SUR I                67             59.0        37.0             58234.0
+BANDURRIA SUR                     89             57.0        38.0             34639.0
+LOMA CAMPANA-LLL                  58             56.0        36.0             46594.0
+AGUADA CÁNEPA                      8             51.0         0.0                 NaN
+BAJADA DEL PALO OESTE             47             50.0        26.0             45518.0
+LINDERO ATRAVESADO OCCIDENTAL     14             50.0        29.0             34058.0
+BAJO DEL TORO NORTE                8             50.0         0.0             58327.0
+BAJADA DEL PALO ESTE              19             49.0        32.0             36100.0
+LA AMARGA CHICA                  100             46.0        25.0             37313.0
+RINCON DE ARANDA                  51             38.0        25.0             30516.0
+AGUADA FEDERAL                     8             30.0         0.0             37916.0
+COIRON AMARGO SUR ESTE            21             27.0        14.0             25821.0
+LOMA COLORADA                     38             20.0         3.0             29458.0
+PUESTO PARADA NC                  11             13.0         9.0                 NaN
+
+✓ Celda 16 terminada en 1.4 min. Reporte: reports/tablero_datos.txt

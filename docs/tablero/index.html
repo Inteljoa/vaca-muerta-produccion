@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Vaca Muerta</title>
+<meta name="claude:search" content="Tablero interactivo con una introducción que explica cada parte y un mapa de 2.013 pozos horizontales de petróleo de Vaca Muerta. Se elige un pozo y se ve su semáforo, su curva, su pronóstico a 12, 24 y 36 meses y en qué mes recupera su costo. Tiene calculadora de precio y costo, comparación de yacimientos y los exámenes a ciegas del modelo. Aspecto de carta topográfica.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8efec);--soft:light-dark(#4c5b63,#a9b8bb);--line:light-dark(#d5d3c0,#2b414c);
+--top:light-dark(#13242e,#081319);--topink:#fbfbf2;--topsoft:#b9c8cc;
+--sea:light-dark(#bfe3ee,#15333f);--fan:light-dark(#bfe3ee,#2b6076);--card:light-dark(#ffffff,#132833);--brown:light-dark(#a8551b,#dc9156);--route:light-dark(#d6127e,#ff77ba);
+--alto:light-dark(#177a45,#4fc987);--medio:light-dark(#b87a00,#f2bd42);--bajo:light-dark(#cc3325,#ff7a68);--nada:light-dark(#8a9498,#6f8289);
+--v1:light-dark(#ebe0c4,#2a2b22);--v2:light-dark(#f4ebd0,#23261f);--v3:light-dark(#f6dcc6,#352a22);--v4:light-dark(#efcbbb,#3b2924);--v5:light-dark(#e3bab5,#3d2327)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(26px,3.2vw,38px)}h3{font-size:19px}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.band{padding:clamp(28px,4vw,60px) max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto;display:grid;gap:22px}
+.soft{color:var(--soft)}.num{font-variant-numeric:tabular-nums}
+header{background:var(--top);color:var(--topink)}
+header .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:16px 40px}
+header.band{padding-block:26px 24px}
+header p{color:var(--topsoft)}header strong{color:var(--topink)}
+
+#intro .in{gap:clamp(30px,4vw,52px)}
+#intro h3{margin-bottom:4px}
+.pasos{margin:0;padding:0;list-style:none;display:grid;gap:14px;max-width:none}.pasos li{border-top:2px solid var(--ink);padding-top:9px}.pasos b{display:block}
+.partes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px}
+.partes a{font-weight:800;font-size:19px;display:inline-block;padding:4px 0}
+#claves{background:light-dark(#f4ebd0,#1b2a2e)}
+#claves dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}#claves dt{font-size:17px;font-weight:800;color:var(--ink);display:flex;gap:8px;align-items:center}#claves dd{font-weight:400}
+.salto{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--topink);color:#13242e;font-weight:600;text-decoration:none;justify-self:start}
+.mando small{font-size:14px;color:var(--soft)}
+#radar{display:grid;grid-template-columns:minmax(0,1fr) 410px;border-bottom:1px solid var(--line)}
+#mapa{position:relative;height:clamp(560px,82vh,860px);background:var(--bg)}
+#mapa canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#mapa canvas.mano{cursor:pointer}#mapa canvas.arrastra{cursor:grabbing}
+#filtros{position:absolute;left:14px;top:14px;right:70px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none;z-index:2}
+#filtros>*{pointer-events:auto}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 14px;min-height:44px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select,input[type=search]{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 12px;max-width:210px}
+.luz{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.luz[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+#zoom{position:absolute;right:14px;top:14px;display:grid;gap:6px}
+#zoom button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:22px;line-height:1}
+#zoom #todo{font-size:13px}
+#pista{position:absolute;right:14px;bottom:12px;font-size:14px;color:var(--soft);background:var(--bg);padding:2px 8px;border-radius:5px;pointer-events:none}
+#globo{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:7px 10px;border-radius:6px;font-size:14px;line-height:1.35;max-width:240px;z-index:3}
+#res{position:absolute;left:0;top:50px;width:290px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;z-index:3}
+#res button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;min-height:44px}
+#res button:hover,#res button:focus{background:var(--sea)}
+#busca{position:relative}
+#ficha{border-left:1px solid var(--line);background:var(--card);padding:20px 20px 22px;display:grid;gap:14px;align-content:start;overflow-y:auto;max-height:clamp(560px,82vh,860px)}
+#ficha h2{font-size:25px;overflow-wrap:anywhere}
+.fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.paso{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}.paso button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none}
+.estado{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center}
+.estado b{font-size:19px;line-height:1.2;display:block}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;margin:0}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:600}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.tres div{padding:10px 8px}.tres div+div{border-left:1px solid var(--line)}
+.tres b{white-space:nowrap;display:block;font-size:21px;line-height:1.15}.tres span{font-size:14px;color:var(--soft);display:block}
+svg{display:block;width:100%;overflow:visible}svg text{font:14px Overpass,"Segoe UI",sans-serif;fill:var(--soft)}
+.lee{font-size:14px;min-height:21px}
+.aviso{font-size:14px;color:var(--soft)}
+
+#plata{background:var(--sea)}
+.dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 56px;align-items:start}
+.mando{display:grid;gap:4px}.mando label{display:flex;justify-content:space-between;gap:12px}.mando output{font-weight:800}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--route);background:none}
+.mandos{display:grid;gap:12px}
+.grande{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.grande b{font-size:clamp(56px,8vw,96px);font-weight:800;line-height:.95}.grande span{max-width:24ch;font-size:18px;line-height:1.3}
+.tramos{display:grid;gap:9px}
+.tramo{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center}
+.riel{height:22px;background:light-dark(#ffffff80,#ffffff14)}.riel i{display:block;height:100%;background:var(--ink)}.riel i.no{background:var(--bajo)}
+.tramo span:last-child{text-align:right;font-weight:600}
+
+table{border-collapse:collapse;width:100%}th{font-weight:600;font-size:14px;color:var(--soft);text-align:left;vertical-align:bottom}
+th,td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+td.d,th.d{text-align:right;padding-right:0;padding-left:12px}
+td.d+td:last-child,th.d+th:last-child{padding-left:28px}
+td button{border:0;background:none;padding:0;min-height:30px;text-align:left;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.barra{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:10px;align-items:center}.barra i{height:14px;background:var(--brown);display:block}.barra div{background:var(--line)}
+.marca{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.mandos>.seg,.mandos>.boton{justify-self:start}
+.boton{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:8px;background:none;font-weight:600}
+code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.hash{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:14px 16px;display:grid;gap:10px;justify-items:start}
+ul{margin:0;padding-left:1.1em;display:grid;gap:9px;max-width:70ch}
+footer{background:var(--top);color:var(--topink)}footer p,footer a{color:var(--topsoft)}footer strong{color:var(--topink)}
+[hidden]{display:none!important}
+@media(max-width:980px){#radar{grid-template-columns:minmax(0,1fr)}#mapa{height:min(74vh,620px)}#ficha{border-left:0;border-top:1px solid var(--line);max-height:none}header .in,.dos{grid-template-columns:minmax(0,1fr)}.partes,#claves dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.partes,#claves dl{grid-template-columns:minmax(0,1fr);gap:18px}#mapa{height:auto}#mapa .lienzo{position:relative;height:62vh;min-height:380px}#filtros{position:static;padding:12px 16px}#filtros select,#busca,#busca input{max-width:none;flex:1 1 44%}#busca input{width:100%}.seg{width:100%}.seg button{flex:1;padding:0 6px}#zoom{top:auto;bottom:14px}#pista{display:none}
+#filtros #ope{flex:1 1 100%}.luz{flex:1 1 28%;justify-content:center;padding:0 6px;gap:6px;white-space:nowrap}.tres div{padding:10px 6px}.tres b{font-size:18px}.tramo{grid-template-columns:104px minmax(0,1fr) 52px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack td.d{display:flow-root;border:0;padding:3px 0;padding:3px 0 3px 9em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.4em;margin-inline-start:-9em;color:var(--soft);font-weight:400}}
+@media(min-width:601px){#mapa .lienzo{position:absolute;inset:0}}
+@media(prefers-reduced-motion:no-preference){.riel i{transition:width .25s}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in">
+  <h1>Radar de pozos de Vaca Muerta</h1>
+  <div style="display:grid;gap:14px"><p>Con <strong>tres meses de producción</strong> a la vista, pronostica los tres siguientes con un error típico de <strong>12,7 %</strong>, medido en un examen a ciegas de 31 pozos; en las pruebas con 1.404 pozos anteriores fue de 17 %. Datos públicos hasta noviembre de 2026.</p><a class="salto" href="#radar">Ir directo al mapa</a></div>
+</div></header>
+
+<main>
+<section id="intro" class="band"><div class="in">
+  <div class="dos">
+    <div class="mandos">
+      <h2>Qué es este tablero</h2>
+      <p>Es un prototipo que hice para mostrar cómo se puede seguir y pronosticar la producción de los pozos de petróleo de Vaca Muerta usando solo datos públicos.</p>
+      <p>Un pozo tarda años en mostrar cuánto va a dar. La pregunta del trabajo es cuánto se puede saber mirando apenas sus primeros meses.</p>
+      <p><strong>Qué es real y qué es estimado:</strong> la producción de cada pozo es real, la que declaran las operadoras ante la Secretaría de Energía. Los pronósticos, el semáforo de los pozos nuevos y las cuentas de ganancia son cálculos míos, no datos oficiales.</p>
+      <p><a href="../">Leer el informe completo</a>, con los datos, los métodos y las pruebas.</p>
+    </div>
+    <div class="mandos">
+      <h3>Cómo trabaja</h3>
+      <ol class="pasos">
+        <li><b>Lee los primeros meses del pozo</b>Cuánto petróleo, gas y agua dio y cuántos días estuvo abierto. También su ubicación, el largo de la rama y cómo se fracturó.</li>
+        <li><b>Lo compara con unos 1.600 pozos anteriores</b>Dos métodos de machine learning aprenden cómo siguieron los pozos que empezaron parecido.</li>
+        <li><b>Estima lo que falta, con un rango</b>Dice un valor central y entre qué valores espera que caiga. Cuando sale el dato real, el pozo pasa de pronosticado a medido.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="mandos">
+    <h2>Qué vas a encontrar</h2>
+    <div class="partes">
+      <div><a href="#radar">El mapa</a><p>Muestra dónde está cada pozo y si rinde mucho o poco. Se filtra por fecha, yacimiento, operadora o nombre.</p></div>
+      <div><a href="#ficha">La ficha del pozo</a><p>Aparece al tocar un pozo del mapa. Tiene su curva real, su pronóstico y en qué mes recupera lo que costó.</p></div>
+      <div><a href="#plata">La calculadora</a><p>Responde en cuánto tiempo se paga un pozo. Se mueven el precio y los costos, y todo el tablero se recalcula.</p></div>
+      <div><a href="#yacimientos">Los yacimientos</a><p>Los ordena por lo que rinden sus pozos nuevos y muestra qué precio del petróleo necesita cada uno.</p></div>
+      <div><a href="#examenes">Los exámenes</a><p>Cuánto se equivoca el modelo con pozos que nunca había visto, incluidos los exámenes que no aprobó.</p></div>
+      <div><a href="#pronosticos">Los pronósticos con fecha</a><p>80 predicciones guardadas antes de conocer el resultado. Cualquiera las va a poder controlar.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="claves" class="band"><div class="in">
+  <h2>Cómo se leen los números</h2>
+  <dl>
+    <div><dt><svg viewBox="0 0 18 18" style="width:16px;height:16px;flex:none" aria-hidden="true"><path d="M9 2 17 16H1Z" fill="var(--alto)"/></svg><svg viewBox="0 0 18 18" style="width:16px;height:16px;flex:none" aria-hidden="true"><path d="M9 1.5a7.5 7.5 0 1 0 .01 0Z" fill="var(--medio)"/></svg><svg viewBox="0 0 18 18" style="width:16px;height:16px;flex:none" aria-hidden="true"><path d="M9 16 1 2H17Z" fill="var(--bajo)"/></svg>Semáforo</dt><dd>Compara el petróleo que da cada pozo por metro de rama con los pozos de los últimos 30 meses. Arriba es el tercio que más rinde y abajo, el que menos.</dd></div>
+    <div><dt>Puntaje</dt><dd>Lo mismo que el semáforo, de 0 a 100. Un 74 quiere decir que rinde más que 74 de cada 100 pozos.</dd></div>
+    <div><dt>Medido o pronosticado</dt><dd>Con 6 meses de producción o más se usa el dato real. Antes de eso, el semáforo es una estimación.</dd></div>
+    <div><dt>Rama y etapas</dt><dd>La rama es el tramo horizontal del pozo, dentro de la roca. Se fractura por partes, y cada parte es una etapa.</dd></div>
+    <div><dt>Rango del 80 %</dt><dd>Los valores entre los que el modelo espera que caigan 8 de cada 10 pozos. Cuanto más ancho, más duda.</dd></div>
+    <div><dt>Error típico</dt><dd>La mitad de los pozos se equivocó menos que ese porcentaje, y la otra mitad, más.</dd></div>
+    <div><dt>Orden</dt><dd>Dice si el modelo acomoda bien los pozos de peor a mejor. 0 es al azar y 1 es perfecto.</dd></div>
+    <div><dt>Mes en que se paga</dt><dd>Cuándo lo vendido, ya descontados la operación y los impuestos, cubre lo que costó el pozo.</dd></div>
+    <div><dt>Precio mínimo</dt><dd>A cuánto tiene que estar el barril para que el pozo recupere su costo en 36 meses.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" style="padding-bottom:22px"><div class="in" style="gap:8px">
+  <h2>El mapa y la ficha de cada pozo</h2>
+  <p>Cada marca es un pozo horizontal de petróleo. Tocá una para abrir su ficha. «Jóvenes» son los 80 que tienen entre 1 y 3 meses de producción. Los colores del fondo indican si en esa zona la roca tiene petróleo o gas.</p>
+</div></section>
+<section id="radar" aria-label="Mapa de pozos" style="border-top:1px solid var(--line)">
+  <div id="mapa">
+    <div id="filtros">
+      <div class="seg" id="modo" role="group" aria-label="Qué pozos mostrar">
+        <button data-m="joven">Jóvenes</button><button data-m="rec">Últimos 24 meses</button><button data-m="todos">Todos</button>
+      </div>
+      <div id="busca"><input type="search" id="buscar" placeholder="Buscar pozo" aria-label="Buscar pozo por nombre" autocomplete="off"><div id="res" hidden></div></div>
+      <select id="yac" aria-label="Yacimiento"></select>
+      <select id="ope" aria-label="Operadora"></select>
+      <button class="luz" data-c="verde" aria-pressed="true"></button><button class="luz" data-c="amarillo" aria-pressed="true"></button><button class="luz" data-c="rojo" aria-pressed="true"></button>
+    </div>
+    <div class="lienzo">
+      <canvas id="lienzo" tabindex="0" aria-label="Mapa de los pozos. Con las flechas se mueve, con más y menos se acerca o se aleja."></canvas>
+      <div id="zoom"><button id="mas" aria-label="Acercar">+</button><button id="menos" aria-label="Alejar">−</button><button id="todo">Ver todo</button></div>
+      <div id="pista">Arrastrá para mover, Ctrl y la rueda para acercar. Los pozos pegados se separan para que se vean.</div>
+      <div id="globo" hidden></div>
+    </div>
+  </div>
+  <aside id="ficha" aria-live="polite"><p id="carga">Cargando los pozos…</p></aside>
+</section>
+
+<section id="plata" class="band"><div class="in">
+  <h2>¿En cuánto tiempo se paga un pozo?</h2>
+  <div class="dos">
+    <div class="mandos">
+      <p>Esta calculadora compara lo que costó cada pozo con lo que deja su petróleo. Mové los valores: cambian este resumen, la ficha del pozo elegido y la tabla de yacimientos.</p>
+      <div class="mando"><label for="precio">Precio del petróleo <output id="o-precio"></output></label><small>Lo que se cobra por barril. Empieza en el valor del Brent.</small><input type="range" id="precio" min="40" max="120" step="1" value="88"></div>
+      <div class="mando"><label for="costo">Costo de un pozo con 3.000 m de rama <output id="o-costo"></output></label><small>Perforarlo y fracturarlo.</small><input type="range" id="costo" min="7" max="20" step="0.5" value="13"></div>
+      <div class="mando"><label for="opex">Costo de sacar y llevar cada barril <output id="o-opex"></output></label><small>Extracción, tratamiento y transporte.</small><input type="range" id="opex" min="3" max="25" step="1" value="9"></div>
+      <div class="mando"><label for="impu">Regalías e impuestos a la venta <output id="o-impu"></output></label><small>La parte de la venta que no le queda a la empresa.</small><input type="range" id="impu" min="5" max="30" step="1" value="15"></div>
+      <button class="boton" id="volver">Volver a los valores iniciales</button>
+    </div>
+    <div class="mandos">
+      <div class="grande"><b class="num" id="pct"></b><span>de los pozos de los últimos 24 meses recupera su costo en 24 meses o menos</span></div>
+      <div class="tramos" id="tramos"></div>
+      <p id="medio"></p>
+      <p class="aviso">Cuenta simplificada con el pronóstico central. El costo se ajusta en proporción al largo de la rama. No descuenta el valor del dinero en el tiempo, ni suma el gas, ni resta impuesto a las ganancias o instalaciones de superficie. El precio inicial es el del Brent del 23 de diciembre de 2026. Los otros tres valores son supuestos.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="yacimientos"><div class="in">
+  <h2>Qué yacimientos rinden más por metro</h2>
+  <p>Resume los pozos de cada yacimiento en un solo puntaje, para compararlos entre sí. Entran los que arrancaron en los últimos 24 meses, en yacimientos con 8 o más. Un 50 es lo normal. Tocá un nombre para verlo en el mapa.</p>
+  <table class="stack"><thead><tr><th>Yacimiento</th><th>Puntaje mediano</th><th class="d">Pozos</th><th class="d">Precio mínimo para pagarse en 36 meses</th></tr></thead><tbody id="tyac"></tbody></table>
+</div></section>
+
+<section class="band" id="examenes" style="border-top:1px solid var(--line)"><div class="in">
+  <h2>Cuatro exámenes a ciegas: uno aprobado, tres no</h2>
+  <p>Muestra si se puede confiar en el modelo. En cada examen tuvo que pronosticar pozos que nunca había visto, con condiciones escritas de antemano: ganarle al método de comparación, ordenar bien y que el rango del 80 % contenga entre 70 y 90 de cada 100 pozos. Con producción a la vista, la comparación fue contra el mismo modelo sin verla.</p>
+  <table class="stack"><thead><tr><th>Qué veía el modelo</th><th class="d">Pozos</th><th class="d">Error típico</th><th class="d">Orden (1 es perfecto)</th><th class="d">Dentro del rango del 80 %</th><th>Resultado</th></tr></thead><tbody id="tex"></tbody></table>
+  <div class="dos">
+    <div class="mandos">
+      <h3>Pronóstico contra realidad, pozo por pozo</h3>
+      <div class="seg" id="kex" role="group" aria-label="Meses vistos"><button data-k="3">3 meses</button><button data-k="2">2 meses</button><button data-k="1">1 mes</button></div>
+      <svg id="disp" role="img" aria-label="Producción pronosticada contra producción real de cada pozo del examen"></svg>
+      <p class="lee num" id="ldisp"></p>
+    </div>
+    <div class="mandos">
+      <h3>Cuanto más se ve, menos se equivoca</h3>
+      <p>Error típico del petróleo acumulado, en pruebas con pozos de 2020 en adelante.</p>
+      <div class="tramos" id="hor"></div>
+      <p>Con una regla simple, suponer que el pozo sigue al ritmo que trae, el error del examen de 3 meses fue de 18,0 %. El modelo se equivocó menos, pero con 31 pozos no se puede asegurar que la diferencia no sea suerte. Desde los 6 meses vistos, el tablero usa la regla simple o el promedio de los dos, que aciertan más que el modelo solo.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="pronosticos" style="border-top:1px solid var(--line)"><div class="in">
+  <h2>80 pronósticos que se van a poder controlar</h2>
+  <p>Es la prueba más exigente: decir hoy cuánto va a dar cada pozo joven entre diciembre de 2026 y febrero de 2027, y compararlo cuando salga el dato oficial. Se guardaron el 26 de diciembre de 2026, antes de que esa producción se publicara.</p>
+  <table class="stack"><thead><tr><th>Pozo</th><th>Yacimiento</th><th class="d">Meses vistos</th><th class="d">Pronóstico, m³</th><th class="d">Rango del 80 %, m³</th><th>Semáforo</th></tr></thead><tbody id="tpro"></tbody></table>
+  <button class="boton" id="verpro" style="justify-self:start">Ver los 80</button>
+  <div class="hash"><p>Huella digital del archivo guardado (SHA-256). Si alguien cambia un solo número, la huella cambia.</p><code id="sha">a1c0ea060c243a3c4ae05099a9a05f11998ef77e89881bfcb6c77160a183d0a8</code><button class="boton" id="copia">Copiar la huella</button></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--line)"><div class="in dos">
+  <h2>Hasta dónde llega</h2>
+  <ul>
+    <li><strong>No dice dónde perforar.</strong> Antes de que el pozo produzca, el modelo no aprobó el examen.</li>
+    <li><strong>Con 1 o 2 meses vistos es una lectura preliminar:</strong> los rangos quedaron demasiado angostos en el examen.</li>
+    <li><strong>El examen aprobado tiene 31 pozos de 6 yacimientos.</strong> Es una muestra chica: hay que repetirlo a medida que se publiquen más meses.</li>
+    <li><strong>A más largo plazo tiende a pasarse:</strong> entre 4 % y 12 % por encima en la mayoría de las pruebas a 12, 24 y 36 meses.</li>
+    <li><strong>Falta un dato que las operadoras sí tienen:</strong> en qué capa de la roca va la rama. No está publicado para los pozos de 2026.</li>
+    <li><strong>Solo pozos horizontales de petróleo.</strong> En gas no se probó la lectura temprana, y antes de producir el modelo no superó a los métodos simples.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="in dos">
+  <p><strong>Joaquín Federico Emanuel Sánchez</strong><br>Fowren Analytics (proyecto personal), Jujuy, Argentina<br><a href="mailto:inteligenciajoa@gmail.com">inteligenciajoa@gmail.com</a> · <a href="https://www.linkedin.com/in/joaquin-f-e-sanchez-97a121290">LinkedIn</a> · +54 9 2966 44-6149<br>Prototipo independiente, hecho solo con datos públicos para presentárselo a YPF.</p>
+  <p>Producción, fractura y pozos: <a href="https://datos.energia.gob.ar">Secretaría de Energía de la Nación</a>, declarados por las operadoras. Concesiones y ventanas de fluido: <a href="https://hidrocarburos.energianeuquen.gob.ar/portalgis/web/">Provincia del Neuquén</a>. Precio inicial: <a href="https://vacamuertaen3d.com/precio-petroleo/">Vaca Muerta en 3D</a>. Costo inicial, dentro del rango publicado: <a href="https://neuquen21.com.ar/vaca-muerta/cuanto-cuesta-un-pozo-en-vaca-muerta-2026/">Neuquén21</a> y <a href="https://www.mckinsey.com/industries/oil-and-gas/our-insights/vaca-muertas-next-leap-integrating-the-energy-value-chain-at-scale">McKinsey</a>.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=(v,d=0)=>v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ULT=250, BBL=6.2898, MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const per=k=>MES[k%12]+' '+(2006+Math.floor(k/12));
+const COL={verde:['--alto','Arriba'],amarillo:['--medio','En el medio'],rojo:['--bajo','Abajo']};
+const INI={precio:88,costo:13,opex:9,impu:15};
+const E={modo:'rec',yac:'',ope:'',luz:{verde:1,amarillo:1,rojo:1},sel:null,k:3,pro:0,...INI};
+let W=[],MAPA=[],EX=[],vis=[],vista=null,sobre=null;
+const forma=(c,t=18)=>{const p={verde:'M9 2 17 16H1Z',rojo:'M9 16 1 2H17Z',amarillo:'M9 1.5a7.5 7.5 0 1 0 .01 0Z'}[c]||'M9 5a4 4 0 1 0 .01 0Z';return `<svg viewBox="0 0 18 18" style="width:${t}px;height:${t}px;flex:none" aria-hidden="true"><path d="${p}" fill="var(${(COL[c]||['--nada'])[0]})"/></svg>`};
+
+// ---------- curva acumulada de un pozo, en barriles, desde que produce en serio
+function curva(w,i){
+  const q=w.q.slice(w.d||0), c=[0]; for(const v of q)c.push(c.at(-1)+v);
+  const f=w.f||{}, a=[[q.length,c.at(-1)]]; for(const h of [12,24,36])if(f[h]&&h>q.length)a.push([h,Math.max(f[h][i],a.at(-1)[1])]);
+  for(let j=1;j<a.length&&q.length;j++){const[m0,y0]=a[j-1],[m1,y1]=a[j];for(let m=m0+1;m<=m1;m++)c.push(y0+(y1-y0)*Math.log(m/m0)/Math.log(m1/m0))}
+  return c.map(v=>v*BBL)}
+const neto=()=>E.precio*(1-E.impu/100)-E.opex, gasto=w=>E.costo*1e6*w.L/3000;
+const meta=w=>neto()>0?gasto(w)/neto():Infinity;
+const paga=(c,m)=>{const i=c.findIndex(v=>v>=m);return i<0?null:i};
+const minimo=(w,c)=>c.length>36?(gasto(w)/c[36]+E.opex)/(1-E.impu/100):null;
+const mediana=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n?(b[(n-1)>>1]+b[n>>1])/2:null};
+
+// ---------- mapa
+const cv=$('lienzo'), cx=cv.getContext('2d'), KX=Math.cos(38.1*Math.PI/180);
+const css=n=>getComputedStyle(cv).getPropertyValue(n);
+const sonda=document.createElement('i');sonda.hidden=true;document.body.append(sonda);
+let T={};
+const color=n=>{sonda.style.color=`var(${n})`;return getComputedStyle(sonda).color};
+function tema(){for(const n of['--bg','--ink','--soft','--line','--card','--brown','--route','--alto','--medio','--bajo','--nada','--v1','--v2','--v3','--v4','--v5'])T[n]=color(n)}
+const px=(x,y)=>[cv.clientWidth/2+(x-vista.x)*KX*vista.z, cv.clientHeight/2-(y-vista.y)*vista.z];
+function encuadra(L){const xs=L.map(w=>w.x),ys=L.map(w=>w.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),chico=innerWidth<=600,alto=cv.clientHeight-(chico?60:190);
+  vista={x:(x0+x1)/2,z:Math.min((cv.clientWidth-90)/((x1-x0)*KX||.02),alto/((y1-y0)||.02),4200)};vista.y=(y0+y1)/2+(chico?0:58/vista.z);pide()}
+const NVENT={'PETRÓLEO NEGRO':['--v1','Petróleo negro'],'PETRÓLEO VOLATIL':['--v2','Petróleo volátil'],'GAS CONDENSADO':['--v3','Gas y condensado'],'GAS HÚMEDO':['--v4','Gas húmedo'],'GAS SECO':['--v5','Gas seco']};
+const PUEBLOS=[['Añelo',-68.789,-38.354],['Rincón de los Sauces',-68.925,-37.39]];
+let pend=0;const pide=()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;pinta()})};
+function poli(a){cx.beginPath();for(const r of a){r.forEach(([x,y],i)=>{const[p,q]=px(x,y);i?cx.lineTo(p,q):cx.moveTo(p,q)});cx.closePath()}}
+function marca(x,y,c,r){cx.beginPath();if(c==='verde'){cx.moveTo(x,y-r*1.15);cx.lineTo(x+r*1.1,y+r*.85);cx.lineTo(x-r*1.1,y+r*.85)}else if(c==='rojo'){cx.moveTo(x,y+r*1.15);cx.lineTo(x+r*1.1,y-r*.85);cx.lineTo(x-r*1.1,y-r*.85)}else cx.arc(x,y,c?r*.92:r*.6,0,7);cx.closePath()}
+function pinta(){
+  if(!vista)return;const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  cx.setTransform(d,0,0,d,0,0);cx.fillStyle=T['--bg'];cx.fillRect(0,0,w,h);
+  for(const m of MAPA)if(m.tipo==='ventana'){poli(m.p);cx.fillStyle=T[NVENT[m.n][0]];cx.fill()}
+  cx.strokeStyle=T['--brown'];cx.globalAlpha=.45;cx.lineWidth=1;for(const m of MAPA)if(m.tipo==='concesion'){poli(m.p);cx.stroke()}cx.globalAlpha=1;
+  const r=Math.max(vis.length>250?3.1:4.2,Math.min(9,vista.z/170)),sel=W.find(p=>p.id===E.sel),ocup=[];
+  cx.lineWidth=1.2;cx.strokeStyle=T['--card'];
+  const lleno=new Set(),paso=r*1.95;
+  for(const p of vis){let[a,b]=px(p.x,p.y);p.A=null;if(a<-20||b<-20||a>w+20||b>h+20)continue;const i0=Math.round(a/paso),j0=Math.round(b/paso);
+    for(let k=0;k<36;k++){const R=Math.sqrt(k)*.62,i=i0+Math.round(R*Math.cos(k*2.4)),j=j0+Math.round(R*Math.sin(k*2.4)),c=i+','+j;if(!lleno.has(c)){lleno.add(c);if(k){a=i*paso;b=j*paso}break}}
+    p.A=a;p.B=b;marca(a,b,p.sm,r);cx.fillStyle=T[(COL[p.sm]||['--nada'])[0]];cx.fill();cx.stroke()}
+  const rot=(t,x,y,f,c,izq)=>{cx.font=f;const an=cx.measureText(t).width,x0=izq?x:x-an/2,b=[x0-4,y-15,x0+an+4,y+5];if(b[0]<4||b[2]>w-4||b[1]<4||b[3]>h-4||ocup.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))return 0;ocup.push(b);cx.lineWidth=4;cx.strokeStyle=T['--bg'];cx.lineJoin='round';cx.strokeText(t,x0,y);cx.fillStyle=c;cx.fillText(t,x0,y);return 1};
+  if(sel){const[a,b]=vis.includes(sel)&&sel.A!=null?[sel.A,sel.B]:px(sel.x,sel.y);cx.beginPath();cx.arc(a,b,r+7,0,7);cx.lineWidth=3.5;cx.strokeStyle=T['--route'];cx.stroke();rot(sel.s,a,b-r-14,'800 15px Overpass,sans-serif',T['--route'])}
+  for(const[n,x,y]of PUEBLOS){const[a,b]=px(x,y);if(a>0&&b>0&&a<w&&b<h){cx.fillStyle=T['--ink'];cx.fillRect(a-3.5,b-3.5,7,7);rot(n,a+9,b+5,'600 14px Overpass,sans-serif',T['--ink'],1)}}
+  const g={};for(const p of vis)(g[p.a]=g[p.a]||[]).push(p);
+  for(const[n,l]of Object.entries(g).sort((a,b)=>b[1].length-a[1].length)){if(l.length<6&&vista.z<900&&vis.length>150)continue;const x=l.reduce((s,p)=>s+p.x,0)/l.length,y=l.reduce((s,p)=>s+p.y,0)/l.length,a=px(x,y)[0],bs=l.filter(p=>p.B!=null&&p.A!=null).map(p=>p.B),b=bs.length?Math.min(...bs):-99;rot(n,a,b-r-8,'600 14px Overpass,sans-serif',T['--brown'])}
+  for(const m of MAPA)if(m.tipo==='ventana'&&m.p[0]){const s=[...m.p].sort((a,b)=>b.length-a.length)[0];let i=0;for(;i<s.length;i+=6){const[a,b]=px(s[i][0],s[i][1]);if(a>70&&a<w-90&&b>(innerWidth>600?130:20)&&b<h-40&&rot(NVENT[m.n][1],a,b,'400 14px Overpass,sans-serif',T['--soft']))break}}
+  const km=[1,2,5,10,20,50].find(k=>k/110.6*vista.z>=70)||50,an=km/110.6*vista.z;cx.fillStyle=T['--ink'];cx.fillRect(16,h-18,an,3);cx.font='600 14px Overpass,sans-serif';cx.fillText(km+' km',16,h-25)}
+const cerca=(x,y,R=14)=>{const l=[];for(const p of vis){if(p.A==null)continue;const d=Math.hypot(p.A-x,p.B-y);if(d<R)l.push([d,p])}l.sort((a,b)=>a[0]-b[0]);return l.map(e=>e[1])};
+function acerca(f,x=cv.clientWidth/2,y=cv.clientHeight/2){const z=Math.max(180,Math.min(60000,vista.z*f)),k=z/vista.z,dx=(x-cv.clientWidth/2)/(KX*vista.z),dy=-(y-cv.clientHeight/2)/vista.z;vista.x+=dx*(1-1/k);vista.y+=dy*(1-1/k);vista.z=z;pide()}
+const dedos=new Map();let mov=0,lej=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);dedos.set(e.pointerId,[e.offsetX,e.offsetY]);mov=0;lej=0;$('globo').hidden=true});
+cv.addEventListener('pointermove',e=>{if(!vista)return;const a=dedos.get(e.pointerId);
+  if(a){const n=[e.offsetX,e.offsetY];if(dedos.size===2){const o=[...dedos].find(d=>d[0]!==e.pointerId)[1],l=Math.hypot(n[0]-o[0],n[1]-o[1]);if(lej)acerca(l/lej,(n[0]+o[0])/2,(n[1]+o[1])/2);lej=l}
+    else{vista.x-=(n[0]-a[0])/(KX*vista.z);vista.y+=(n[1]-a[1])/vista.z}mov+=Math.abs(n[0]-a[0])+Math.abs(n[1]-a[1]);dedos.set(e.pointerId,n);cv.classList.add('arrastra');pide();return}
+  const l=cerca(e.offsetX,e.offsetY),g=$('globo');cv.classList.toggle('mano',!!l.length);g.hidden=!l.length;if(l.length){const p=l[0];g.innerHTML=`<b>${esc(p.s)}</b><br>${esc(p.a)}, ${esc(p.o)}`;g.style.left=Math.min(e.offsetX+14,cv.clientWidth-250)+'px';g.style.top=(e.offsetY+16>cv.clientHeight-90?e.offsetY-84:e.offsetY+16)+'px'}});
+const suelta=e=>{const era=dedos.delete(e.pointerId);cv.classList.remove('arrastra');if(era&&mov<7&&e.type==='pointerup'){const l=cerca(e.offsetX,e.offsetY,e.pointerType==='touch'?24:14);if(l.length){const i=l.findIndex(p=>p.id===E.sel);elige(l[(i+1)%l.length].id)}}};
+cv.addEventListener('pointerup',suelta);cv.addEventListener('pointercancel',suelta);cv.addEventListener('pointerleave',()=>$('globo').hidden=true);
+cv.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();acerca(Math.exp(-e.deltaY/250),e.offsetX,e.offsetY)}},{passive:false});
+cv.addEventListener('dblclick',e=>acerca(2,e.offsetX,e.offsetY));
+cv.addEventListener('keydown',e=>{const s=60/vista.z,k={ArrowLeft:[-s/KX,0],ArrowRight:[s/KX,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(k){vista.x+=k[0];vista.y+=k[1];pide();e.preventDefault()}else if(e.key==='+')acerca(1.5);else if(e.key==='-')acerca(1/1.5)});
+$('mas').onclick=()=>acerca(1.7);$('menos').onclick=()=>acerca(1/1.7);$('todo').onclick=()=>encuadra(vis.length?vis:W);
+
+// ---------- filtros
+const enModo=p=>E.modo==='todos'||(E.modo==='rec'?p.t>ULT-24:!!p.p3);
+function filtra(mover){
+  const base=W.filter(p=>enModo(p)&&(!E.yac||p.a===E.yac)&&(!E.ope||p.o===E.ope));
+  vis=base.filter(p=>p.sm?E.luz[p.sm]:E.modo==='todos');
+  for(const b of document.querySelectorAll('.luz')){const c=b.dataset.c;b.setAttribute('aria-pressed',!!E.luz[c]);b.innerHTML=forma(c)+`${c==='amarillo'?'Medio':COL[c][1]} <b class="num">${nf(base.filter(p=>p.sm===c).length)}</b>`}
+  for(const b of $('modo').children)b.setAttribute('aria-pressed',b.dataset.m===E.modo);
+  $('yac').value=E.yac;$('ope').value=E.ope;if(mover)encuadra(vis.length?vis:base.length?base:W);else pide()}
+$('modo').onclick=e=>{const m=e.target.dataset.m;if(m){E.modo=m;filtra(1)}};
+$('yac').onchange=e=>{E.yac=e.target.value;if(E.yac&&!W.some(p=>enModo(p)&&p.a===E.yac))E.modo=W.some(p=>p.t>ULT-24&&p.a===E.yac)?'rec':'todos';filtra(1)};
+$('ope').onchange=e=>{E.ope=e.target.value;if(E.ope&&!W.some(p=>enModo(p)&&p.o===E.ope))E.modo=W.some(p=>p.t>ULT-24&&p.o===E.ope)?'rec':'todos';filtra(1)};
+for(const b of document.querySelectorAll('.luz'))b.onclick=()=>{E.luz[b.dataset.c]=E.luz[b.dataset.c]?0:1;filtra()};
+$('buscar').oninput=e=>{const t=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''),r=$('res');const l=t.length<2?[]:W.filter(p=>p.s.toUpperCase().replace(/[^A-Z0-9]/g,'').includes(t)).slice(0,7);r.hidden=t.length<2;r.innerHTML=l.length?l.map(p=>`<button data-id="${p.id}">${esc(p.s)}<br><span class="soft">${esc(p.a)}</span></button>`).join(''):'<p style="padding:11px 12px">No hay pozos con ese nombre</p>'};
+$('res').onclick=e=>{const b=e.target.closest('button');if(b){$('res').hidden=true;$('buscar').value='';ve(+b.dataset.id)}};
+$('buscar').onkeydown=e=>{if(e.key==='Escape')$('res').hidden=true;if(e.key==='Enter')$('res').querySelector('button')?.click()};
+function ve(id){const p=W.find(q=>q.id===id);if(!vis.includes(p)){E.modo=p.p3?'joven':p.t>ULT-24?'rec':'todos';E.yac='';E.ope='';E.luz={verde:1,amarillo:1,rojo:1};filtra()}vista={x:p.x,y:p.y,z:Math.max(vista.z,2600)};elige(id);$('radar').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+
+// ---------- ficha del pozo
+function elige(id){E.sel=id;const p=W.find(q=>q.id===id);if(!p)return;const junto=vis.filter(q=>Math.abs(q.x-p.x)<.0045&&Math.abs(q.y-p.y)<.0036).sort((a,b)=>a.s<b.s?-1:1),i=junto.indexOf(p),v=p.v;
+  const est=p.pt==null?`<b>Sin puntaje</b>${p.t<120?'Es anterior a 2016 y no entra en la comparación.':'Todavía no produce en serio, o sus datos no alcanzan.'}`:`<b>${COL[p.sm][1]}</b>${p.md?'Medido':'Pronosticado'}: por metro de rama, rinde más que ${p.pt} de cada 100 pozos de los últimos 30 meses.`;
+  $('ficha').innerHTML=`<div><h2>${esc(p.s)}</h2><div class="fila"><p class="soft">${esc(p.a)}, ${esc(p.o)}</p>${junto.length>1?`<div class="paso"><button aria-label="Pozo vecino anterior" data-p="-1">‹</button><span class="num" title="Pozos en esta zona">${i+1} de ${junto.length}</span><button aria-label="Pozo vecino siguiente" data-p="1">›</button></div>`:''}</div></div>
+  <div class="estado">${forma(p.sm,32)}<div>${est}</div></div>
+  ${!p.md&&p.sm&&v<3?`<p class="aviso">Lectura preliminar: produce en serio hace ${v===1?'1 mes':v+' meses'}. Con menos de 3, el modelo no aprobó el examen.</p>`:''}
+  <dl><div><dt>Arranque</dt><dd>${per(p.t)}</dd></div><div><dt>Rama</dt><dd>${nf(p.L)} m</dd></div><div><dt>Etapas</dt><dd>${p.e==null?'sin dato':nf(p.e)}</dd></div></dl>
+  ${p.p3?`<div><h3>Diciembre a febrero</h3><p>Va a dar unos <b class="num">${nf(p.p3[1])} m³</b>, entre ${nf(p.p3[0])} y ${nf(p.p3[2])}.</p></div>`:''}
+  <div class="tres" id="pag"></div>
+  <div><h3>Petróleo acumulado</h3><p class="aviso">Miles de barriles, según los meses en producción.${p.f?' La franja es el rango del 80 %.':''}</p></div>
+  <svg id="acum" height="205" role="img" aria-label="Curva de petróleo acumulado del pozo"></svg><p class="lee num" id="lacum"></p>`;
+  for(const b of $('ficha').querySelectorAll('.paso button'))b.onclick=()=>elige(junto[(i+ +b.dataset.p+junto.length)%junto.length].id);
+  obsA.disconnect();obsA.observe($('acum'));dibA();pide()}
+function dibA(){const p=W.find(q=>q.id===E.sel),s=$('acum');if(!p||!s)return;const w=s.clientWidth,h=205,C=[0,1,2].map(i=>curva(p,i)),n=Math.max(12,Math.min(60,C[1].length-1)),q=Math.min(p.q.length-(p.d||0),n),N=meta(p),tope=Math.max(C[2][Math.min(n,C[2].length-1)]||1,Math.min(N,(C[2].at(-1)||1)*1.25))*1.08;
+  const X=m=>40+(w-52)*m/n,Y=v=>h-26-(h-42)*v/tope,L=(c,a,b)=>c.slice(a,b+1).map((v,i)=>`${i?'L':'M'}${X(a+i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+  const paso=[10,20,50,100,200,500,1000,2000].find(k=>tope/1e3/k<=4.5)||5000;let g='';for(let v=0;v<=tope/1e3;v+=paso)g+=`<line x1="40" x2="${w-12}" y1="${Y(v*1e3)}" y2="${Y(v*1e3)}" stroke="var(--line)"/><text x="34" y="${Y(v*1e3)+5}" text-anchor="end">${nf(v)}</text>`;
+  for(let m=0;m<=n;m+=n>24?12:n>12?6:3)g+=`<text x="${X(m)}" y="${h-6}" text-anchor="middle">${m?m:'mes 0'}</text>`;
+  const F=Math.min(n,C[1].length-1);if(F>q&&q>0){g+=`<path d="${L(C[2],q,F)}${C[0].slice(q,F+1).map((v,i)=>[X(q+i),Y(v)]).reverse().map(a=>'L'+a.map(z=>z.toFixed(1)).join(' ')).join('')}Z" fill="var(--fan)"/><path d="${L(C[1],q,F)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>`}
+  g+=`<path d="${L(C[1],0,q)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+  if(N<tope)g+=`<line x1="40" x2="${w-12}" y1="${Y(N)}" y2="${Y(N)}" stroke="var(--route)" stroke-width="2"/><text x="${w-12}" y="${Y(N)+(Y(N)>h-48?-7:17)}" text-anchor="end" style="fill:var(--route);font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px">Costo recuperado</text>`;
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=g+`<line id="cruz" y1="10" y2="${h-26}" stroke="var(--route)" hidden/>`;
+  const lee=$('lacum'),nada=()=>{lee.textContent=q>0?`Lleva ${nf(C[1][q]/1e3)} mil barriles en ${q} ${q===1?'mes':'meses'}.`:'Todavía no tiene producción en serio.'};nada();
+  s.onpointermove=e=>{const m=Math.max(0,Math.min(F,Math.round((e.offsetX-40)/(w-52)*n))),c=s.querySelector('#cruz');c.removeAttribute('hidden');c.setAttribute('x1',X(m));c.setAttribute('x2',X(m));lee.textContent=`Mes ${m}: ${nf(C[1][m]/1e3)} mil barriles${m>q?` (entre ${nf(C[0][m]/1e3)} y ${nf(C[2][m]/1e3)})`:', reales'}`};s.onpointerleave=()=>{s.querySelector('#cruz')?.setAttribute('hidden','');nada()};
+  const t=i=>{const m=paga(C[i],N);return m==null?null:m},m1=t(1),be=minimo(p,C[1]),d36=C[1].length>36?C[1][36]*neto()-gasto(p):null,ran=[t(2),t(0)];
+  $('pag').innerHTML=`<div><span>Se paga en el</span><b>${m1==null?'más de '+(C[1].length-1)+' meses':'mes '+m1}</b><span>${m1!=null&&m1>q?`entre ${ran[0]??'?'} y ${ran[1]??'más de 36'}`:m1!=null?'ya ocurrió':''}</span></div><div><span>Ganancia a 36 meses</span><b class="num">${d36==null?'sin dato':(d36<0?'−':'')+'US$ '+nf(Math.abs(d36)/1e6,Math.abs(d36)<1e7?1:0)+' M'}</b></div><div><span>Precio mínimo</span><b class="num">${be==null?'sin dato':be>300?'no se paga':'US$ '+nf(be)}</b><span>para pagarse en 36 meses</span></div>`}
+const obsA=new ResizeObserver(dibA);
+
+// ---------- economía y yacimientos
+function plata(){
+  for(const[k,f]of Object.entries({precio:v=>`US$ ${nf(v)} por barril`,costo:v=>`US$ ${nf(v,1)} millones`,opex:v=>`US$ ${nf(v)}`,impu:v=>`${nf(v)} %`})){$(k).value=E[k];$('o-'+k).textContent=f(E[k])}
+  const R=W.filter(p=>p.t>ULT-24&&p.f).map(p=>{const c=curva(p,1);return{p,m:paga(c,meta(p)),b:minimo(p,c)}}),n=R.length,en=(a,b)=>R.filter(r=>r.m!=null&&r.m>a&&r.m<=b).length;
+  const tr=[['Hasta 6 meses',en(-1,6)],['7 a 12 meses',en(6,12)],['13 a 24 meses',en(12,24)],['25 a 36 meses',en(24,36)],['Más de 36',n-en(-1,36)]];
+  $('pct').textContent=nf(100*en(-1,24)/n)+' %';
+  $('tramos').innerHTML=tr.map(([t,v],i)=>`<div class="tramo"><span>${t}</span><div class="riel"><i class="${i>3?'no':''}" style="width:${100*v/n}%"></i></div><span class="num">${nf(v)}</span></div>`).join('');
+  $('medio').innerHTML=`El pozo del medio, entre ${nf(n)}, necesita un petróleo de <b class="num">US$ ${nf(mediana(R.map(r=>r.b).filter(b=>b!=null)))}</b> para pagarse en 36 meses.`;
+  const g={};for(const p of W)if(p.t>ULT-24)(g[p.a]=g[p.a]||{n:0,s:[],b:[]}).n++,p.pt!=null&&g[p.a].s.push(p.pt);for(const r of R)if(r.b!=null)g[r.p.a].b.push(r.b);
+  $('tyac').innerHTML=Object.entries(g).filter(e=>e[1].n>=8).map(([a,o])=>[a,o.n,mediana(o.s),mediana(o.b)]).sort((a,b)=>b[2]-a[2]).map(([a,c,s,b])=>`<tr><td data-l="Yacimiento"><button data-a="${esc(a)}">${esc(a)}</button></td><td data-l="Puntaje"><div class="barra"><div><i style="width:${s}%"></i></div><b class="num">${nf(s)}</b></div></td><td class="d num" data-l="Pozos">${c}</td><td class="d num" data-l="Precio mínimo">${b==null?'sin dato':'US$ '+nf(b)}</td></tr>`).join('');dibA()}
+for(const k in INI)$(k).oninput=e=>{E[k]=+e.target.value;plata()};
+$('volver').onclick=()=>{Object.assign(E,INI);plata()};
+$('tyac').onclick=e=>{const a=e.target.dataset.a;if(a){E.yac=a;E.ope='';E.modo='rec';E.luz={verde:1,amarillo:1,rojo:1};filtra(1);const l=vis.filter(p=>p.pt!=null).sort((x,y)=>y.pt-x.pt);if(l[0])elige(l[0].id);$('radar').scrollIntoView({block:'start'})}};
+
+// ---------- exámenes
+$('tex').innerHTML=[['Nada, antes de producir',167,'27,1 % (método simple: 25,5 %)','0,19','66 %',0],['1 mes',101,'22,8 % (regla simple: 33,8 %)','0,57','66 %',0],['2 meses',57,'21,1 % (regla simple: 31,3 %)','0,75','67 %',0],['3 meses',31,'12,7 % (regla simple: 18,0 %)','0,90','84 %',1]].map(f=>`<tr><td data-l="Qué veía"><b>${f[0]}</b></td><td class="d num" data-l="Pozos">${f[1]}</td><td class="d num" data-l="Error típico">${f[2]}</td><td class="d num" data-l="Orden">${f[3]}</td><td class="d num" data-l="En el rango">${f[4]}</td><td data-l="Resultado"><span class="marca">${forma(f[5]?'verde':'rojo',16)}${f[5]?'Aprobado':'No aprobado'}</span></td></tr>`).join('');
+$('hor').innerHTML=[['Hasta el mes 12'],['1 mes visto',18.81],['3 meses vistos',13.34],['6 meses vistos',6.25],['Hasta el mes 36'],['1 mes visto',20.89],['3 meses vistos',15.15],['6 meses vistos',12.28],['12 meses vistos',8.25]].map(f=>f.length<2?`<b>${f[0]}</b>`:`<div class="tramo"><span>${f[0]}</span><div class="riel" style="background:var(--line)"><i style="width:${f[1]*4}%;background:var(--brown)"></i></div><span class="num">${nf(f[1],1)} %</span></div>`).join('');
+function dibD(){const s=$('disp'),w=s.clientWidth;if(!EX.length||!w)return;const h=Math.min(w,440),l=EX.filter(e=>e.k===E.k),M=Math.ceil(Math.max(...l.map(e=>Math.max(e.r,e.m)))),X=v=>44+(w-56)*v/M,Y=v=>h-44-(h-58)*v/M;
+  let g=`<path d="M${X(0)} ${Y(0)}L${X(M/1.2)} ${Y(M)}L${X(M)} ${Y(M)}L${X(M)} ${Y(M*.8)}Z" fill="var(--fan)"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(M)}" y2="${Y(M)}" stroke="var(--ink)"/>`;const paso=M>10?4:2;
+  for(let v=0;v<=M;v+=paso)g+=`<text x="${X(v)}" y="${h-24}" text-anchor="middle">${v}</text><text x="36" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+  g+=`<text x="${w-12}" y="${h-4}" text-anchor="end">Pronosticado, m³ por metro en 3 meses</text><text x="${X(0)+6}" y="${Y(M)+6}">Real</text><text x="${X(M*.8)}" y="${Y(M*.8)+34}" text-anchor="middle">±20 %</text>`;
+  g+=l.map((e,i)=>`<circle cx="${X(e.m)}" cy="${Y(e.r)}" r="6" fill="var(--route)" fill-opacity=".72" stroke="var(--bg)" data-i="${i}"/>`).join('');s.setAttribute('height',h);s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=g;
+  const lee=$('ldisp'),nada=()=>lee.textContent=`${l.length} pozos. Sobre la línea, el pronóstico fue exacto. La franja marca 20 % de diferencia.`;nada();
+  s.onpointermove=ev=>{let b=null,bd=26;l.forEach(e=>{const d=Math.hypot(X(e.m)-ev.offsetX,Y(e.r)-ev.offsetY);if(d<bd){bd=d;b=e}});if(b){const p=W.find(q=>q.id===b.id);lee.textContent=`${p?p.s:'Pozo '+b.id}, ${b.a}: pronosticado ${nf(b.m,1)}, real ${nf(b.r,1)}`}else nada()};s.onpointerleave=nada;
+  for(const b of $('kex').children)b.setAttribute('aria-pressed',+b.dataset.k===E.k)}
+const obsD=new ResizeObserver(dibD);$('kex').onclick=e=>{if(e.target.dataset.k){E.k=+e.target.dataset.k;dibD()}};
+
+// ---------- pronósticos con fecha
+function pronos(){const l=W.filter(p=>p.p3).sort((a,b)=>(b.pt??-1)-(a.pt??-1));
+  $('tpro').innerHTML=(E.pro?l:l.slice(0,10)).map(p=>`<tr><td data-l="Pozo"><button data-id="${p.id}">${esc(p.s)}</button></td><td data-l="Yacimiento">${esc(p.a)}</td><td class="d num" data-l="Meses vistos">${p.v}</td><td class="d num" data-l="Pronóstico, m³"><b>${nf(p.p3[1])}</b></td><td class="d num" data-l="Rango, m³">${nf(p.p3[0])} a ${nf(p.p3[2])}</td><td data-l="Semáforo"><span class="marca">${forma(p.sm,16)}${p.sm?COL[p.sm][1]:'Sin puntaje'}</span></td></tr>`).join('');$('verpro').textContent=E.pro?'Ver solo los 10 primeros':'Ver los 80'}
+$('verpro').onclick=()=>{E.pro=E.pro?0:1;pronos()};$('tpro').onclick=e=>{if(e.target.dataset.id)ve(+e.target.dataset.id)};
+$('copia').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('sha').textContent);b.textContent='Huella copiada'}catch{const r=document.createRange();r.selectNodeContents($('sha'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Seleccionada, copiala con el teclado'}setTimeout(()=>b.textContent='Copiar la huella',2500)};
+
+// ---------- arranque
+async function baja(u,ver){const r=await fetch(u);if(!r.ok)throw Error(u);if(!ver||!r.body)return r.json();const l=r.body.getReader(),t=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;t.push(value);n+=value.length;$('carga').textContent=`Cargando los pozos… ${nf(n/1024)} KB`}return JSON.parse(await new Blob(t).text())}
+async function arranca(x){Object.assign(E,x||{});tema();
+  try{[W,MAPA,EX]=await Promise.all([baja('pozos.json',1),baja('mapa.json'),baja('examen.json')])}catch(e){$('ficha').innerHTML='<h2>No se pudieron cargar los pozos</h2><p>Revisá la conexión y recargá la página.</p>';return}
+  const op=(t,l)=>`<option value="">${t}</option>`+l.map(a=>`<option>${esc(a)}</option>`).join(''),un=k=>[...new Set(W.map(p=>p[k]))].sort((a,b)=>a.localeCompare(b,'es'));
+  $('yac').innerHTML=op('Todos los yacimientos',un('a'));$('ope').innerHTML=op('Todas las operadoras',un('o'));
+  filtra(1);if(!W.some(p=>p.id===E.sel))E.sel=W.filter(p=>p.p3&&p.v===3).sort((a,b)=>b.pt-a.pt)[0]?.id;elige(E.sel);plata();pronos();dibD();obsD.observe($('disp'));
+  let anc=0;const obsM=new ResizeObserver(()=>{if(cv.clientWidth!==anc){anc=cv.clientWidth;encuadra(vis.length?vis:W)}else pide()});obsM.observe(cv);
+  document.fonts?.ready.then(pide);const re=()=>{tema();pide()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);const obsT=new MutationObserver(re);obsT.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}
+window.claude?.hot?.snapshot?.(()=>({...E}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(d=>arranca(d));else arranca(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

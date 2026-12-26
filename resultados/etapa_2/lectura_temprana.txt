@@ -1,0 +1,97 @@
+
+==============================================================================
+A. DESARROLLO: pozos que arrancaron de 2021-01 a 2026-04
+==============================================================================
+  datos hasta 2019-03 | 2,013 pozos horizontales de petróleo | con arranque falso de 2 meses o más: 9%
+  Se ve el pozo producir k meses y se predice, por metro de rama, lo que va a dar en los 3 meses que siguen.
+  En cada semestre el modelo aprende solo de lo que ya se conocía al empezar ese semestre.
+
+  ▸ 1 mes a la vista: 1405 pozos
+               error_tipico_pct  sesgo_pct  orden  tercio_alto_vs_bajo_pct
+metodo                                                                    
+promedio_area             23.06      12.54   0.16                    14.89
+sin_ver_nada              21.79       4.67   0.32                    32.49
+regla_simple              27.51       2.41   0.57                    63.87
+modelo                    17.78       5.44   0.60                    74.27
+
+  ▸ 2 meses a la vista: 1404 pozos
+               error_tipico_pct  sesgo_pct  orden  tercio_alto_vs_bajo_pct
+metodo                                                                    
+promedio_area             24.46      17.31   0.13                    21.80
+sin_ver_nada              23.14       8.31   0.28                    46.65
+regla_simple              24.28       7.97   0.57                    70.00
+modelo                    18.15       9.94   0.66                    95.93
+
+  ▸ 3 meses a la vista: 1404 pozos
+               error_tipico_pct  sesgo_pct  orden  tercio_alto_vs_bajo_pct
+metodo                                                                    
+promedio_area             26.63      22.28   0.12                    22.80
+sin_ver_nada              26.56       4.98   0.25                    41.37
+regla_simple              19.10       7.68   0.68                    92.28
+modelo                    16.95      10.02   0.75                   127.04
+
+  Regla escrita antes de correr: se congela el método con menor error típico a 3 meses → modelo
+
+==============================================================================
+B. EXAMEN A CIEGAS: arranques desde 2026-05, nunca evaluados
+==============================================================================
+  Vale el caso de 3 meses a la vista. Se aprueba si se cumplen las tres (escritas antes de correr):
+    1) se equivoca menos que el modelo que no ve la producción, y no por azar
+    2) orden de 0,50 o más
+    3) el rango del 80% contiene entre el 70% y el 90% de los pozos
+
+  ▸ 3 meses a la vista: aprende de 1626 | examen 31 pozos, 6 yacimientos, arranques 2026-05 a 2026-06
+               error_tipico_pct  sesgo_pct  orden  tercio_alto_vs_bajo_pct
+metodo                                                                    
+promedio_area             29.58      22.32  -0.08                   -35.63
+sin_ver_nada              28.85       3.20   0.19                     9.51
+regla_simple              17.95      18.63   0.85                   193.44
+modelo                    12.72       7.79   0.90                   200.12
+     modelo: orden 0.90 (rango 90%: 0.82 a 0.93) | rango 80% contuvo 84%
+     1) le sirve ver la producción: ✓ | 2) ordena: ✓ | 3) rango honesto: ✓  →  APROBADO   ← ESTE VALE
+
+  ▸ 2 meses a la vista: aprende de 1658 | examen 57 pozos, 11 yacimientos, arranques 2026-05 a 2026-07
+               error_tipico_pct  sesgo_pct  orden  tercio_alto_vs_bajo_pct
+metodo                                                                    
+promedio_area             30.65      21.97   0.24                    22.08
+sin_ver_nada              26.51       8.12   0.47                    88.17
+regla_simple              31.32      19.65   0.70                   142.80
+modelo                    21.13      13.21   0.75                   155.53
+     modelo: orden 0.75 (rango 90%: 0.59 a 0.88) | rango 80% contuvo 67%
+     1) le sirve ver la producción: ✗ | 2) ordena: ✓ | 3) rango honesto: ✗  →  NO APROBADO
+
+  ▸ 1 mes a la vista: aprende de 1675 | examen 101 pozos, 14 yacimientos, arranques 2026-05 a 2026-08
+               error_tipico_pct  sesgo_pct  orden  tercio_alto_vs_bajo_pct
+metodo                                                                    
+promedio_area             25.02      14.79   0.17                    16.21
+sin_ver_nada              26.04       2.50   0.30                    45.42
+regla_simple              33.76       4.66   0.58                    77.92
+modelo                    22.78       0.41   0.57                    75.78
+     modelo: orden 0.57 (rango 90%: 0.43 a 0.65) | rango 80% contuvo 66%
+     1) le sirve ver la producción: ✗ | 2) ordena: ✓ | 3) rango honesto: ✗  →  NO APROBADO
+
+==============================================================================
+C. PRONÓSTICOS CON FECHA: qué van a dar los pozos jóvenes de 2019-04 a 2019-06
+==============================================================================
+  80 pozos | verde = tercio de arriba por metro contra los pozos de los últimos 30 meses, rojo = tercio de abajo
+  archivo: reports/pronosticos_tempranos_2026-12-26.csv
+  huella digital (SHA-256): a1c0ea060c243a3c4ae05099a9a05f11998ef77e89881bfcb6c77160a183d0a8
+  Se pueden controlar cuando se publique la producción de 2019-06.
+
+semaforo                 amarillo  rojo  verde  All
+yacimiento                                         
+BAJO DEL CHOIQUE                1     0     10   11
+BANDURRIA SUR                   1     5      0    6
+COIRON AMARGO SUR ESTE          2     1      0    3
+CRUZ DE LORENA                  0     0      5    5
+EL TRAPIAL ESTE                 3     3      0    6
+LA AMARGA CHICA                10     4      1   15
+LA ANGOSTURA SUR I              4     4      4   12
+LA ANGOSTURA SUR II             4     0      4    8
+LOMA CAMPANA-LLL                1     3      0    4
+LOMA JARILLOSA ESTE             1     2      0    3
+RINCON DE ARANDA - RIGI         2     2      0    4
+SIERRAS BLANCAS                 0     0      3    3
+All                            29    24     27   80
+
+✓ Celda 15 terminada en 0.9 min. Reporte: reports/lectura_temprana.txt

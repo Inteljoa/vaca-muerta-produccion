@@ -1,0 +1,47 @@
+
+==============================================================================
+1. MAPAS OFICIALES DE LA PROVINCIA DEL NEUQUÉN
+==============================================================================
+  Pozos_VM: 3,506 elementos
+  VM_Distribucion_Fluidos: 5 elementos
+
+==============================================================================
+2. UNIÓN CON NUESTROS POZOS
+==============================================================================
+  pozos nuestros: 3,300 | encontrados en la base provincial: 3,235 (98.0%)
+  con perfiles eléctricos archivados en la provincia: 499 (existen, pero no se bajan de la web)
+  pozos dentro de alguna ventana de fluido: 3,276
+
+  ¿El mapa oficial coincide con lo que producen los pozos? (GOR = m³ de gas por m³ de petróleo, primer año)
+                  pozos  con_gor  gor_mediano  pct_petroliferos
+ventana                                                        
+PETRÓLEO NEGRO     1366     1118         97.0             100.0
+PETRÓLEO VOLATIL   1015      887        218.0              99.0
+GAS CONDENSADO      191      158       1281.0              39.0
+GAS HÚMEDO          135      109       6354.0               1.0
+GAS SECO            569      292      54015.0               0.0
+
+==============================================================================
+3. MAPAS GEOLÓGICOS CONSTRUIDOS CON LOS POZOS (proceso gaussiano)
+==============================================================================
+  R² al azar = predecir un pozo con vecinos cerca | R² zona nueva = predecir un yacimiento entero nunca visto
+  (1 = perfecto, 0 = no mejor que el promedio, negativo = peor que el promedio)
+
+              mapa  pozos  r2_al_azar  r2_zona_nueva  error_mediano_zona_nueva  cobertura_80_zona_nueva
+nivel_aterrizaje_m   1503       0.889          0.709                    35.308                    0.832
+           log_gor   2588       0.964          0.910                     0.218                    0.802
+     presion_por_m   1486       0.548          0.169                     0.198                    0.745
+
+  nivel_aterrizaje_m: 2.9**2 * Matern(length_scale=36.5, nu=1.5) + WhiteKernel(noise_level=0.0803)
+  log_gor: 1.22**2 * Matern(length_scale=20.3, nu=1.5) + WhiteKernel(noise_level=0.0162)
+  presion_por_m: 1.56**2 * Matern(length_scale=20.9, nu=1.5) + WhiteKernel(noise_level=0.446)
+
+  Estos mapas usan TODOS los pozos: sirven para mirar. Para entrenar, la Celda 12 los rehace con lo conocido en cada fecha.
+
+==============================================================================
+4. POZOS PARA UN EXAMEN NUEVO
+==============================================================================
+  arranques desde 2025-11 (el test final viejo ya se usó): 468 pozos
+  último arranque en los datos: 2026-09
+
+✓ Celda 11 terminada en 0.8 min. Guardado: data_model/geologia_pozo.parquet | Reporte: reports/geologia.txt

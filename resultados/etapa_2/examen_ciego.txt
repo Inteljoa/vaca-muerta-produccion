@@ -1,0 +1,94 @@
+
+==============================================================================
+A. ÚLTIMA DECISIÓN: ¿aprender del total producido, o del producido por día abierto?
+==============================================================================
+  Un pozo puede rendir poco porque la roca es mala o porque estuvo cerrado. Descontar los días cerrados podría mostrar mejor la roca.
+  Regla escrita antes de correr: se adopta "por día" solo si mejora a la vez el R² por metro y el orden. Si no, queda "total".
+  La geología no pasó la regla de la Celda 12, así que el modelo congelado NO la usa.
+  Se decide con pozos de 2021-01 a 2025-10. Medida: petróleo de los primeros 6 meses (Q6).
+
+  2021-01: aprende de 385, predice 60
+  2021-07: aprende de 429, predice 113
+  2022-01: aprende de 498, predice 82
+  2022-07: aprende de 609, predice 119
+  2023-01: aprende de 694, predice 89
+  2023-07: aprende de 822, predice 147
+  2024-01: aprende de 906, predice 137
+  2024-07: aprende de 1049, predice 158
+  2025-01: aprende de 1207, predice 189
+  2025-07: aprende de 1355, predice 145
+
+         error_mediano_pct  sesgo_pct  R2_total  R2_por_metro  orden_spearman  tercio_alto_vs_bajo_pct
+modelo                                                                                                
+base                23.067     12.091     0.004        -0.106           0.171                   14.534
+total               20.585      4.549     0.151         0.057           0.429                   39.166
+por_dia             19.355      6.269     0.180         0.090           0.494                   46.335
+
+  → queda congelado: modelo de roca + diseño + época + operadora, aprendiendo por día abierto.
+
+==============================================================================
+B. EXAMEN A CIEGAS: pozos que arrancaron desde 2025-11, nunca evaluados
+==============================================================================
+  Se aprueba si se cumplen las tres (escritas antes de correr):
+    1) le gana al método simple (promedio del área por metro) y esa ventaja no se explica por azar
+    2) el orden (Spearman) es de 0,30 o más
+    3) el rango del 80% contiene entre el 70% y el 90% de los pozos
+
+  aprende con 1482 pozos arrancados hasta 2025-05 | examen: 167 pozos, 20 yacimientos, arranques 2025-11 a 2026-04
+
+  ▸ PRÓXIMOS POZOS: 167 pozos
+        error_mediano_pct  sesgo_pct  R2_total  R2_por_metro  orden_spearman  tercio_alto_vs_bajo_pct
+modelo                                                                                               
+base               25.502     21.807    -0.069        -0.075           0.267                   31.926
+modelo             27.124     14.707     0.053         0.048           0.193                   41.620
+     ventaja en R² por metro +0.122 (rango 90%: -0.036 a +0.308) | orden 0.19 (rango 90%: -0.00 a 0.40) | rango 80% contuvo 66%
+     1) gana al simple: ✗ | 2) ordena: ✗ | 3) rango honesto: ✗  →  NO APROBADO
+
+  ▸ TIERRA NUEVA (se esconde el yacimiento entero): 167 pozos
+        error_mediano_pct  sesgo_pct  R2_total  R2_por_metro  orden_spearman  tercio_alto_vs_bajo_pct
+modelo                                                                                               
+base               22.105     13.727    -0.031        -0.036          -0.295                  -24.449
+modelo             28.038      1.757    -0.080        -0.086          -0.097                    1.106
+     ventaja en R² por metro -0.050 (rango 90%: -0.671 a +0.104) | orden -0.10 (rango 90%: -0.31 a 0.25) | rango 80% contuvo 66%
+     1) gana al simple: ✗ | 2) ordena: ✗ | 3) rango honesto: ✗  →  NO APROBADO
+
+  Por yacimiento (m³ de petróleo por metro de rama en 6 meses, mediana; 5 pozos o más):
+
+                       pozos  real  predicho  error_pct
+area                                                   
+BAJO DEL CHOIQUE          11  15.6      10.2      -35.0
+LA ANGOSTURA SUR I        17   9.8       8.3      -15.4
+MATA MORA NORTE            8   9.5       6.6      -30.9
+BAJADA DEL PALO OESTE     17   8.7      10.0       15.0
+RINCON DE ARANDA          19   8.2       9.4       15.2
+LA AMARGA CHICA           22   7.5       9.1       20.5
+BANDURRIA SUR             21   7.3       8.7       19.2
+LOMA CAMPANA-LLL          17   7.1       8.3       15.9
+
+==============================================================================
+C. PRONÓSTICOS CON FECHA: primer año de los pozos que todavía no lo completaron
+==============================================================================
+  300 pozos de petróleo, arranques 2025-11 a 2026-09. El modelo no mira lo que ya produjeron.
+  aprende con 1662 pozos | P50 mediano 44,102 m³ | archivo: reports/pronosticos_2026-12-26.csv
+  huella digital (SHA-256): 80d4069eb0555f122db0e4f9aca70511bfe8ff92c997ea48d692b2332d37c439
+  Si alguien cambia un solo número del archivo, la huella cambia.
+
+                               pozos  rama_m      p10      p50      p90
+yacimiento                                                             
+BAJO DEL CHOIQUE                  26  3304.0  35862.0  54704.0  85556.0
+LA ANGOSTURA SUR I                28  3514.0  34377.0  50145.0  74012.0
+LOMA CAMPANA-LLL                  33  3593.0  35112.0  50075.0  71415.0
+CRUZ DE LORENA                     7  3480.0  34486.0  49792.0  71890.0
+BAJADA DEL PALO ESTE               5  3474.0  33302.0  48434.0  70441.0
+LA ANGOSTURA SUR II                6  3276.0  30568.0  46422.0  70500.0
+LA AMARGA CHICA                   38  3184.0  31534.0  45002.0  64568.0
+BANDURRIA SUR                     38  3076.0  30651.0  44076.0  63262.0
+BAJADA DEL PALO OESTE             21  2943.0  27660.0  40047.0  57981.0
+RINCON DE ARANDA                  29  2503.0  26495.0  38090.0  55073.0
+COIRON AMARGO SUR ESTE            14  3046.0  25425.0  37238.0  54498.0
+MATA MORA NORTE                   11  2840.0  23721.0  35556.0  53298.0
+EL TRAPIAL ESTE                   12  3239.0  24176.0  34999.0  50666.0
+LOMA JARILLOSA ESTE                5  2563.0  22791.0  34998.0  53743.0
+LINDERO ATRAVESADO OCCIDENTAL      5  3551.0  21374.0  31608.0  46742.0
+
+✓ Celda 13 terminada en 1.0 min. Reporte: reports/examen_ciego.txt

@@ -1,0 +1,228 @@
+
+==============================================================================
+0. CHEQUEOS PREVIOS
+==============================================================================
+  último mes completo: 2026-11 | tablas construidas: 2026-12-26 17:43
+  ✓ no hay archivos pendientes en data_raw
+  ⚠ hueco de datos en 12 meses (2023-01 a 2023-12): en los pozos sin dato esos meses quedan como "no observados", no como cero
+
+==============================================================================
+1. UNIVERSO VACA MUERTA (embudo de filtros)
+==============================================================================
+                                      paso  pozos  petroleo  gas  otro
+            Vaca Muerta en Cuenca Neuquina   3804      2653  795   356
+                        con producción > 0   3611      2602  777   232
+                   recurso no convencional   3497      2544  757   196
+arrancó en 2006 o después (curva completa)   3398      2483  755   160
+
+==============================================================================
+2. CURVAS MENSUALES ALINEADAS AL MES 1 (primer mes con producción)
+==============================================================================
+  X: (3398, 60, 4) = (pozos, meses desde el arranque, [petróleo m³, gas miles de m³, agua m³, tef días])
+  celdas observadas 66.7% | reportadas 66.6% | meses observados por pozo: mediana 47
+
+==============================================================================
+3. OBJETIVOS (Q = acumulado de los primeros N meses) Y TIPO DE FLUIDO
+==============================================================================
+  Corte por GOR = 1,000 m³ de gas por m³ de petróleo (solo decide los pozos declarados "otro")
+  Tipo declarado (filas) vs. clasificación por GOR (columnas):
+col_0             gas  petroleo   All
+fluido_declarado                     
+gas               721        34   755
+otro               78        82   160
+petroleo          102      2381  2483
+All               901      2497  3398
+
+  Q12 petroleo : 2,149 pozos | mediana 31.2 mil m³ | p10 3.5 | p90 54.5 | con Q12 = 0: 4
+  Q12 gas      : 745 pozos | mediana 77.5 millones de m³ | p10 11.1 | p90 132.5 | con Q12 = 0: 0
+  pozos con Q12 / Q24 / Q36 observables: 2,894 / 2,424 / 2,018
+
+==============================================================================
+4. VARIABLES POR POZO (solo información disponible antes de producir)
+==============================================================================
+  pozos que cambiaron de operadora después del arranque: 272
+  con fractura: 3,105 de 3,398 | fractura informada >60 días DESPUÉS del arranque (se descarta por fuga): 14
+  con trayectoria: 1,660 | orientación de la rama (0° = norte-sur, 90° = este-oeste): mediana 168°, p10 0°, p90 180° | linealidad mediana 0.998
+  histograma de orientación (bins de 15°): {Interval(0, 15, closed='right'): 789, Interval(15, 30, closed='right'): 6, Interval(30, 45, closed='right'): 2, Interval(45, 60, closed='right'): 0, Interval(60, 75, closed='right'): 2, Interval(75, 90, closed='right'): 0, Interval(90, 105, closed='right'): 0, Interval(105, 120, closed='right'): 0, Interval(120, 135, closed='right'): 2, Interval(135, 150, closed='right'): 1, Interval(150, 165, closed='right'): 13, Interval(165, 180, closed='right'): 845}
+  rama final (fractura, o trayectoria si falta): 2,765 pozos | mediana 2,587 m
+
+==============================================================================
+5. VECINDARIO (solo pozos que arrancaron ANTES: sin fuga)
+==============================================================================
+                        count  mean   std    min    10%   50%  90%  max
+n_previos_500m        3.4e+03  1.42   2.3      0      0     0    4   13
+n_previos_1km         3.4e+03  3.78   4.6      0      0     2   11   22
+n_previos_3km         3.4e+03  20.1  21.1      0      0    14   51  135
+dist_previo_km        3.4e+03  1.72  6.46      0 0.0298 0.695 3.37  243
+vec_n                3.21e+03  4.71 0.933      1      4     5    5    5
+vec_dist_km          3.21e+03  2.44  2.09 0.0239  0.445  1.78 5.57 9.75
+vec_logq12_boe       3.21e+03    12  1.04   6.49   10.4  12.3 13.2 13.7
+vec_logq12_pet       3.21e+03   8.7  2.88      0    3.8  9.87 10.7 11.3
+vec_logq12_gas       3.21e+03  8.56  1.54      0   6.95  8.25 11.2   12
+vec_logq12_boe_por_m 2.73e+03   4.8 0.475  0.276   4.28  4.73 5.57 5.89
+
+==============================================================================
+6. PARTICIONES: test final reservado + bloques temporales y espaciales
+==============================================================================
+  TEST FINAL (se usa UNA sola vez, al final del proyecto): arranques 2025-01 a 2025-12
+fluido      gas  petroleo   All
+split                          
+dev         669      1755  2424
+sin_q12      88       416   504
+test_final   76       394   470
+All         833      2565  3398
+
+  Bloques temporales (dev):
+     bloque 0:  404 pozos | 2006-03 a 2015-09 | petróleo 353 | gas 51
+     bloque 1:  404 pozos | 2015-09 a 2018-10 | petróleo 250 | gas 154
+     bloque 2:  404 pozos | 2018-10 a 2021-06 | petróleo 255 | gas 149
+     bloque 3:  404 pozos | 2021-06 a 2022-10 | petróleo 282 | gas 122
+     bloque 4:  404 pozos | 2022-10 a 2024-01 | petróleo 296 | gas 108
+     bloque 5:  404 pozos | 2024-01 a 2024-12 | petróleo 319 | gas 85
+
+  Bloques espaciales (todos):
+     región 0: 1655 pozos | petróleo 1653 | gas 2 | áreas: {'LA AMARGA CHICA': 355, 'LOMA CAMPANA-LLL': 310, 'BANDURRIA SUR': 234, 'LOMA CAMPANA': 188}
+     región 1:  941 pozos | petróleo 248 | gas 693 | áreas: {'LOMA CAMPANA-LLL': 227, 'FORTIN DE PIEDRA': 196, 'LA CALERA': 124, 'AGUADA PICHANA ESTE VACA MUERTA': 100}
+     región 2:  358 pozos | petróleo 225 | gas 133 | áreas: {'EL OREJANO': 90, 'BAJO DEL CHOIQUE': 56, 'EL TRAPIAL ESTE': 40, 'BAJO DEL TORO NORTE': 30}
+     región 3:    9 pozos | petróleo 9 | gas 0 | áreas: {'PUESTO ROJAS': 8, 'VEGA GRANDE': 1}
+     región 4:  435 pozos | petróleo 430 | gas 5 | áreas: {'LA ANGOSTURA SUR I': 84, 'LINDERO ATRAVESADO OCCIDENTAL': 68, 'MATA MORA NORTE': 60, 'LOMA CAMPANA-LLL': 51}
+
+==============================================================================
+7. LÍNEA BASE DE LA TESIS: mediana histórica de log(Q12) por área
+==============================================================================
+  Cada bloque se predice usando solo pozos cuyo Q12 ya se conocía (arranque ≥12 meses antes del bloque).
+  La tesis reporta R² = 0,471 en su holdout (universo distinto: solo gas).
+  fluido  bloque   desde   hasta  n_train  n_valid  r2_log  mae_log  error_pct_mediano
+petroleo       1 2015-09 2018-10      203      250  -1.585    1.310             77.343
+petroleo       2 2018-10 2021-06      536      252  -5.547    1.567             80.236
+petroleo       3 2021-06 2022-10      772      282  -2.512    0.976             46.600
+petroleo       4 2022-10 2024-01      939      296  -3.955    0.752             38.294
+petroleo       5 2024-01 2024-12     1215      319  -1.504    0.576             35.370
+     gas       1 2015-11 2018-10       32      154  -4.406    1.904             81.144
+     gas       2 2018-10 2021-05      128      149   0.101    0.934             56.263
+     gas       3 2021-06 2022-10      320      122   0.090    0.533             34.630
+     gas       4 2022-11 2023-12      406      108   0.091    0.425             29.116
+     gas       5 2024-01 2024-12      496       85   0.268    0.355             22.056
+
+  Promedio ± desvío por fluido:
+         r2_log        mae_log        error_pct_mediano        
+           mean    std    mean    std              mean     std
+fluido                                                         
+gas      -0.771  2.033   0.830  0.641            44.642  24.077
+petroleo -3.021  1.723   1.036  0.404            55.568  21.618
+
+==============================================================================
+8. CHEQUEO FÍSICO: correlación de Spearman con log(Q12), solo dev
+==============================================================================
+
+  petroleo (1,751 pozos):
+     ✓ rama_m_final               rho = +0.563  (esperado +, n = 1,339)
+     ✓ n_etapas                   rho = +0.787  (esperado +, n = 1,649)
+     ✓ arena_t                    rho = +0.793  (esperado +, n = 1,649)
+     ✓ agua_m3                    rho = +0.792  (esperado +, n = 1,647)
+     ✓ arena_t_por_m              rho = +0.400  (esperado +, n = 1,321)
+     ✓ etapas_por_km              rho = +0.397  (esperado +, n = 1,321)
+     ✓ anio_inicio                rho = +0.647  (esperado +, n = 1,751)
+     ✓ vec_logq12_boe             rho = +0.568  (esperado +, n = 1,605)
+     ✗ n_previos_500m             rho = +0.157  (esperado -, n = 1,751)
+     ✗ dist_previo_km             rho = -0.087  (esperado +, n = 1,750)
+     · profundidad_vertical_mt    rho = +0.065  (esperado ?, n = 997)
+     · presion_max_psi            rho = +0.562  (esperado ?, n = 1,646)
+
+  gas (669 pozos):
+     ✓ rama_m_final               rho = +0.597  (esperado +, n = 608)
+     ✓ n_etapas                   rho = +0.683  (esperado +, n = 630)
+     ✓ arena_t                    rho = +0.661  (esperado +, n = 630)
+     ✓ agua_m3                    rho = +0.667  (esperado +, n = 630)
+     ✓ arena_t_por_m              rho = +0.399  (esperado +, n = 568)
+     ✓ etapas_por_km              rho = +0.519  (esperado +, n = 568)
+     ✓ anio_inicio                rho = +0.511  (esperado +, n = 669)
+     ✓ vec_logq12_boe             rho = +0.626  (esperado +, n = 632)
+     ✗ n_previos_500m             rho = +0.076  (esperado -, n = 669)
+     ✗ dist_previo_km             rho = -0.076  (esperado +, n = 669)
+     · profundidad_vertical_mt    rho = -0.225  (esperado ?, n = 530)
+     · presion_max_psi            rho = +0.176  (esperado ?, n = 629)
+
+==============================================================================
+9. CURVA DE APRENDIZAJE EN RESULTADOS (medianas por año de arranque)
+==============================================================================
+
+  petroleo (Q12 en mil m³; por cada 1.000 m de rama):
+             pozos    q12   rama_m  q12_por_1000m
+anio_inicio                                      
+2006             1   0.64      NaN            NaN
+2011             3   1.65      NaN            NaN
+2012            17   1.70   265.00          18.27
+2013            59   3.41   436.00          12.27
+2014           159   4.32  1131.70          11.51
+2015           169   3.55  1260.95          10.86
+2016            76  16.94  1410.55          13.31
+2017            62  17.47  1476.30          11.84
+2018            85  27.01  2000.00          13.56
+2019           112  32.28  2292.00          15.91
+2020            72  34.46  2207.00          16.60
+2021           175  37.99  2536.00          15.82
+2022           204  39.01  2583.00          15.24
+2023           240  37.45  2705.25          14.44
+2024           321  36.02  2876.50          13.03
+2025           394  39.23  3067.00          12.91
+
+  gas (Q12 en MMm³; por cada 1.000 m de rama):
+             pozos     q12  rama_m  q12_por_1000m
+anio_inicio                                      
+2007             1    1.07     NaN            NaN
+2012             6    1.62     NaN            NaN
+2013            10    0.91   407.0           1.79
+2014            17   10.94   985.2          25.44
+2015            23   17.34  1096.9          27.70
+2016            36   17.55  1276.4          21.60
+2017            39   53.77  1640.3          29.41
+2018           102   79.36  2000.0          38.77
+2019            74   65.81  2037.6          30.56
+2020            16   66.70  2087.5          33.83
+2021            85   99.50  2501.5          38.02
+2022            84  100.54  2600.5          38.31
+2023            91   97.94  2792.5          36.02
+2024            85   89.55  2800.0          31.40
+2025            76   82.50  2808.5          28.88
+
+==============================================================================
+10. GUARDADO
+==============================================================================
+  Cobertura de variables en dev (% no nulo):
+     tiempo                         anio_inicio=100 | t_continuo=100 | mes_calendario=100
+     ubicacion                      lon=100 | lat=100 | areayacimiento=100 | areapermisoconcesion=100 | provincia=100 | profundidad_m=95 | cota_m=100
+     operador                       empresa_inicio=100
+     completacion                   rama_m=94 | rama_m_final=80 | n_etapas=94 | arena_t=94 | arena_nac_t=94 | arena_imp_t=94 | agua_m3=94 | co2_m3=94 | presion_max_psi=94 | potencia_hp=94 | tipo_terminacion=94 | es_horizontal=94 | arena_t_por_m=78 | agua_m3_por_m=78 | etapas_por_km=78 | espaciado_etapas_m=78 | arena_t_por_etapa=94 | agua_m3_por_etapa=94 | frac_arena_importada=94 | dias_fractura=94 | registros_campania=94 | tiene_fractura=100
+     trayectoria                    largo_rama_horizontal_mt=63 | profundidad_final_total_mt=63 | profundidad_vertical_mt=63 | pnl_md=63 | pnl_tvd=63 | unidad_intervalo_navegacion=63 | detalle_unidad_intervalo_navegacion=57 | tipopozo_tray=63 | desplaz_boca_fondo_m=63 | orientacion_rama_deg=63 | orient_sin2=63 | orient_cos2=63 | linealidad_rama=63 | tiene_trayectoria=100
+     perforacion                    dias_perforacion=97 | equipo_perforacion=99 | empresa_perforadora=100 | capacidad_equipo=80
+     vecindario                     n_previos_500m=100 | n_previos_1km=100 | n_previos_3km=100 | dist_previo_km=100 | vec_n=92 | vec_dist_km=92 | vec_logq12_boe=92 | vec_logq12_pet=92 | vec_logq12_gas=92 | vec_logq12_boe_por_m=74
+     post_terminacion_posible_fuga  ensayo_pet_inicial=100 | ensayo_gas_inicial=100 | ensayo_agua_inicial=100 | dias_term_a_prod=98 | meses_frac_a_prod=94
+  ✓ vm_pozos.parquet (3,398 pozos × 100 columnas) | curvas_vm.npz (3398, 60, 4) | _config.json
+
+==============================================================================
+11. CURVAS DE TODO EL PAÍS (para el preentrenamiento enmascarado)
+==============================================================================
+  XA: (49063, 251, 4) | 0.20 GB | celdas observadas 73.5% | reportadas 73.3%
+  pozos que ya producían antes de 2006 (curva empieza a mitad de vida): 29,583
+  pozos por cuenca: {'GOLFO SAN JORGE': 24533, 'NEUQUINA': 21158, 'CUYANA': 1812, 'AUSTRAL': 1338, 'NOROESTE': 220, 'NORESTE': 2}
+  pozos por tipo de recurso: {'CONVENCIONAL': 43948, 'NO CONVENCIONAL': 5074, 'SIN RESERVORIO': 40, 'NO DISCRIMINADO': 1}
+  celdas dentro del hueco marcadas como no observadas: 392,459
+  ✓ curvas_pais.npz: 69 MB | 9s
+
+  Archivos en data_model:
+     _config.json                     0.0 MB
+     curvas_pais.npz                 68.5 MB
+     curvas_vm.npz                    1.6 MB
+     etapa2_predicciones.parquet       0.3 MB
+     examen_ciego.parquet             0.0 MB
+     geologia_pozo.parquet            0.2 MB
+     mapa_roca_petroleo.parquet       0.2 MB
+     roca_diseno_operadora.parquet       0.1 MB
+     tarea_A_oof.parquet              0.1 MB
+     tarea_A_test_gas.parquet         0.0 MB
+     tarea_A_test_petroleo.parquet       0.0 MB
+     tarea_B_predicciones_base.parquet       0.2 MB
+     vm_pozos.parquet                 1.7 MB
+
+✓ Celda 4 terminada en 0.3 min. Reporte: /content/drive/MyDrive/VacaMuerta/reports/dataset_modelado.txt
